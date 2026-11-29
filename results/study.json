@@ -1,0 +1,124 @@
+{
+  "identity": "0af20450e8a2ae5c38ad30ec4fa2718ecb56c77993849306b93eedff8700b0f9",
+  "groups": {
+    "E01": [
+      "b9668c7b9de2c25a",
+      "a18f6375c9a16e16",
+      "557041bd7f26f9e2",
+      "d2befab79b812442",
+      "7f8f35c845f6b11c",
+      "09357ea3a9579f8a",
+      "d86a815a55412281",
+      "cae16d0b53c40a80"
+    ],
+    "E02": [
+      "babffad034220a53",
+      "09357ea3a9579f8a",
+      "be51767b6005b5fd",
+      "55feb6b58abad16a",
+      "59f58aa88a58894a",
+      "e5ace8e04d908613",
+      "a9f3c4e63be97429",
+      "c8c4d9725dae45bb",
+      "34400fb1b8144dea"
+    ],
+    "E03": [
+      "4d14846dbc9d6baf",
+      "09357ea3a9579f8a",
+      "3daf718c78c0ac63"
+    ],
+    "E04": [
+      "c9d0231755d7e56e",
+      "09357ea3a9579f8a",
+      "aefd0629c580fd6e"
+    ],
+    "E05": [
+      "09357ea3a9579f8a",
+      "85d245b0e0e149ad"
+    ],
+    "confirmation": [
+      "8cb25af44724b7d3",
+      "4dc180487436d31e",
+      "5152ab6672985de4",
+      "1205a0875b90cf0b",
+      "6400fe50210c36a0",
+      "bb80b43fb53afdea"
+    ],
+    "E06": [
+      "0eb094bd94b51f61",
+      "5071d5e2721c1b99",
+      "6f96ccd63fa5c994",
+      "1205a0875b90cf0b",
+      "6400fe50210c36a0",
+      "bb80b43fb53afdea",
+      "bdd58ef4dd128c1b",
+      "9f0a3140f3fcb96c",
+      "6f11c90ee641d2cc"
+    ],
+    "E07": [
+      "1205a0875b90cf0b",
+      "2d6062703f01dee9",
+      "920f65cbabc24c20",
+      "44177d6408af5b4f"
+    ],
+    "E08": [
+      "1205a0875b90cf0b",
+      "6400fe50210c36a0",
+      "bb80b43fb53afdea",
+      "a56d00af27f3d5a1",
+      "86b23766cfd86c9e",
+      "a8ac488e4b530069",
+      "920f65cbabc24c20",
+      "b94ac92426010ec6",
+      "44a36e061f1f2c27",
+      "a89ddf99b997a525",
+      "2f392eb7f7e46d9a",
+      "6c29ba7d6c0bc378"
+    ],
+    "final_training": [
+      "bdd58ef4dd128c1b",
+      "9f0a3140f3fcb96c",
+      "6f11c90ee641d2cc",
+      "df98c275d3e3e06e",
+      "ec9c365baf473b66",
+      "809306d6b322d770"
+    ]
+  },
+  "failed_groups": {
+    "E01": [
+      "70e4f71ef4659dbd"
+    ],
+    "E02": [],
+    "E03": [],
+    "E04": [],
+    "E05": [],
+    "confirmation": [],
+    "E06": [],
+    "E07": [],
+    "E08": [],
+    "final_training": []
+  },
+  "base_selected": {
+    "train_size": 30000,
+    "seed": 42,
+    "epochs": 10,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "optimizer": "adam",
+    "temperature": 0.05,
+    "embedding_size": 256,
+    "number_of_layers": 4,
+    "number_of_heads": 8,
+    "feedforward_size": 1024,
+    "dropout": 0.1,
+    "weight_decay": 0.01,
+    "query_length": 64,
+    "code_length": 256,
+    "scheduler": "warmup_cosine",
+    "warmup_fraction": 0.05,
+    "augmentation": 0,
+    "hard_negatives": false,
+    "patience": 0,
+    "capacity": "medium"
+  }
+}

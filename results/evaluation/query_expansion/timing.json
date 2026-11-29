@@ -1,0 +1,40 @@
+{
+  "device": "cuda",
+  "validation": {
+    "generation": {
+      "new_generation_seconds": 270.6875593000441,
+      "uncached_queries": 997,
+      "expanded_queries": 976,
+      "alternatives": 1947,
+      "skipped_long_queries": 3,
+      "cache_file": "cache_544c515a7a70a5fe.json"
+    },
+    "neural_seconds": {
+      "bdd58ef4dd128c1b": 1.598465099988971,
+      "9f0a3140f3fcb96c": 0.585342500009574,
+      "6f11c90ee641d2cc": 0.5967320000054315,
+      "df98c275d3e3e06e": 0.588831500033848,
+      "ec9c365baf473b66": 0.5891865000012331,
+      "809306d6b322d770": 0.5899003999656998
+    }
+  },
+  "test": {
+    "generation": {
+      "new_generation_seconds": 265.5409571999917,
+      "uncached_queries": 996,
+      "expanded_queries": 973,
+      "alternatives": 1932,
+      "skipped_long_queries": 4,
+      "cache_file": "cache_544c515a7a70a5fe.json"
+    },
+    "neural_seconds": {
+      "bdd58ef4dd128c1b": 0.5960002999636345,
+      "9f0a3140f3fcb96c": 0.5947840000153519,
+      "6f11c90ee641d2cc": 0.598006299987901,
+      "df98c275d3e3e06e": 0.5546078000334091,
+      "ec9c365baf473b66": 0.5573938000015914,
+      "809306d6b322d770": 0.5522991999750957
+    }
+  },
+  "scope": "generation wall time for uncached queries; neural batched encoding and scoring, not online latency"
+}

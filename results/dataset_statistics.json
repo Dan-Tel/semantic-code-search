@@ -1,0 +1,218 @@
+{
+  "train": {
+    "scanned": 121015,
+    "invalid": 16037,
+    "duplicates": 4978,
+    "repository_overlap": 0,
+    "repositories": 13627,
+    "pairs": 100000,
+    "query_words_mean": 30.1463,
+    "code_chars_mean": 936.48417,
+    "query_token_lengths": {
+      "mean": 58.57377,
+      "median": 32.0,
+      "p95": 184.0,
+      "max": 5987,
+      "reference_limit": 64,
+      "truncation_rate": 0.23793,
+      "bin_edges": [
+        0,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        5988
+      ],
+      "counts": [
+        21108,
+        28218,
+        26383,
+        15171,
+        6287,
+        2114,
+        558,
+        131,
+        30
+      ]
+    },
+    "code_token_lengths": {
+      "mean": 275.97454,
+      "median": 136.0,
+      "p95": 751.0,
+      "max": 1036723,
+      "reference_limit": 256,
+      "truncation_rate": 0.25043,
+      "bin_edges": [
+        0,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        1036724
+      ],
+      "counts": [
+        0,
+        110,
+        14247,
+        32840,
+        27653,
+        15757,
+        6480,
+        2071,
+        842
+      ]
+    }
+  },
+  "validation": {
+    "scanned": 1232,
+    "invalid": 159,
+    "duplicates": 73,
+    "repository_overlap": 0,
+    "repositories": 93,
+    "pairs": 1000,
+    "query_words_mean": 24.814,
+    "code_chars_mean": 903.124,
+    "query_token_lengths": {
+      "mean": 45.477,
+      "median": 30.0,
+      "p95": 130.29999999999973,
+      "max": 821,
+      "reference_limit": 64,
+      "truncation_rate": 0.163,
+      "bin_edges": [
+        0,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        2049
+      ],
+      "counts": [
+        205,
+        314,
+        314,
+        114,
+        39,
+        10,
+        4,
+        0,
+        0
+      ]
+    },
+    "code_token_lengths": {
+      "mean": 262.162,
+      "median": 137.5,
+      "p95": 789.05,
+      "max": 16876,
+      "reference_limit": 256,
+      "truncation_rate": 0.247,
+      "bin_edges": [
+        0,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        16877
+      ],
+      "counts": [
+        0,
+        2,
+        120,
+        339,
+        291,
+        148,
+        71,
+        22,
+        7
+      ]
+    }
+  },
+  "test": {
+    "scanned": 1355,
+    "invalid": 210,
+    "duplicates": 145,
+    "repository_overlap": 0,
+    "repositories": 146,
+    "pairs": 1000,
+    "query_words_mean": 29.674,
+    "code_chars_mean": 1064.245,
+    "query_token_lengths": {
+      "mean": 62.36,
+      "median": 32.0,
+      "p95": 186.0,
+      "max": 3372,
+      "reference_limit": 64,
+      "truncation_rate": 0.234,
+      "bin_edges": [
+        0,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        3373
+      ],
+      "counts": [
+        208,
+        282,
+        272,
+        136,
+        78,
+        17,
+        4,
+        1,
+        2
+      ]
+    },
+    "code_token_lengths": {
+      "mean": 290.719,
+      "median": 152.0,
+      "p95": 743.05,
+      "max": 10588,
+      "reference_limit": 256,
+      "truncation_rate": 0.286,
+      "bin_edges": [
+        0,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        10589
+      ],
+      "counts": [
+        0,
+        0,
+        128,
+        299,
+        284,
+        190,
+        68,
+        16,
+        15
+      ]
+    }
+  }
+}

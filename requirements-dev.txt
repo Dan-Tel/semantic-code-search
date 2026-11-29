@@ -1,5 +1,2 @@
 -r requirements.txt
-
-ipykernel
-jupyter
-pytest
+pytest==9.0.2

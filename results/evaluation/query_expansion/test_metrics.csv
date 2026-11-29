@@ -1,0 +1,4 @@
+split,method,recall_at_1,recall_at_5,recall_at_10,mrr,queries,candidates
+test,TF-IDF,0.482,0.72,0.79,0.5881178750467944,1000,1000
+test,original,0.487,0.756,0.809,0.6037183228690038,1000,1000
+test,mean_25,0.494,0.768,0.82,0.6126864168852206,1000,1000

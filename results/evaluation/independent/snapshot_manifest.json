@@ -1,0 +1,21 @@
+{
+  "dataset": "code-search-net/code_search_net",
+  "language": "javascript",
+  "revision": "bd0cf261e357a3eb5c8fba490d23ec1a1cd59555",
+  "split": "test",
+  "seed": 2027,
+  "shuffle_buffer": 1000,
+  "size": 1000,
+  "original_manifest_sha256": "9d7bba53e417af476d66187af91279f024fc447ca3f132ff242ae2846a645740",
+  "e15_selection_sha256": "9da3e6a266dc50c8f2c0ad083da6992ceb1c3f83d473f5b6dd3d4ad295dffb6e",
+  "statistics": {
+    "scanned": 2436,
+    "invalid": 308,
+    "repository_overlap": 0,
+    "duplicate": 1128,
+    "repositories": 204,
+    "pairs_from_old_test_repositories": 652
+  },
+  "snapshot_sha256": "bf596dc4a4d6b73f078df9367327b356c09f68f887938e37484d369fdf7a97a0",
+  "exclusions": "IDs, whitespace-normalized code, case/space-normalized queries from all previous snapshots; train/validation repositories; E10 query text. Old test repositories may recur; semantic clones not ruled out."
+}

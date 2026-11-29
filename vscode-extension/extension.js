@@ -14,7 +14,7 @@ function runBackend(python, root, args, ask, output, token) {
       ["-m", "scripts.search_for_vscode", ...args],
       {
         cwd: root,
-        timeout: ask ? 360000 : 180000,
+        timeout: 600000,
         maxBuffer: 16 * 1024 * 1024,
         env: {
           ...process.env,
@@ -98,7 +98,7 @@ async function showAnswer(query, payload, repository) {
 async function showResults(payload, repository, beside) {
   const items = payload.results.map((result, index) => ({
     label: `$(symbol-method) ${index + 1}. ${result.name}`,
-    description: `cosine ${result.score.toFixed(4)}`,
+    description: `similarity ${result.score.toFixed(4)}`,
     detail:
       `${path.relative(repository, result.path)}:` +
       `${result.start_line}-${result.end_line}`,
@@ -106,7 +106,7 @@ async function showResults(payload, repository, beside) {
   }));
 
   const selected = await vscode.window.showQuickPick(items, {
-    title: `Results — ${payload.function_count} indexed functions`,
+    title: `Results — ${payload.retrieval_mode || "single"} · ${payload.function_count} functions`,
     placeHolder: "Select a function to open its source",
     matchOnDetail: true,
     ignoreFocusOut: true,
@@ -245,6 +245,8 @@ function activate(context) {
       query.trim(),
       "--top-k",
       String(config.get("topK", 5)),
+      "--mode",
+      config.get("retrievalMode", "final"),
     ];
 
     if (ask) {
@@ -265,7 +267,7 @@ function activate(context) {
           location: vscode.ProgressLocation.Notification,
           title: ask
             ? "Asking local Qwen and searching your code…"
-            : "Searching with your encoder…",
+            : "Indexing and searching code…",
           cancellable: true,
         },
         (_, token) => runBackend(python, root, args, ask, output, token),
@@ -275,7 +277,7 @@ function activate(context) {
 
       if (!payload.results.length) {
         vscode.window.showInformationMessage(
-          "No supported functions found in .ts files.",
+          "No supported functions found in JS/TS files.",
         );
         return;
       }
@@ -283,7 +285,9 @@ function activate(context) {
       output.appendLine(
         `Query: ${query}\n` +
           `Functions: ${payload.function_count} | ` +
-          `Device: ${payload.device} | Epoch: ${payload.epoch}`,
+          `Device: ${payload.device} | Mode: ${payload.retrieval_mode} | ` +
+          `Chunks: ${payload.chunk_count ?? "n/a"} | Epoch: ${payload.epoch ?? "n/a"}\n` +
+          `Query alternatives: ${JSON.stringify(payload.alternatives || [])}`,
       );
 
       for (const warning of payload.warnings || []) {

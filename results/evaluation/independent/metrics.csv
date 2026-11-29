@@ -1,0 +1,5 @@
+suite,query_type,model,recall_at_1,recall_at_5,recall_at_10,mrr,queries,candidates
+independent,original,TF-IDF,0.478,0.737,0.814,0.5962827485455694,1000,1000
+independent,original,E13 Ensemble,0.515,0.757,0.837,0.6237795623845298,1000,1000
+independent,original,E14 Ensemble + Chunking,0.512,0.75,0.838,0.6230652463239486,1000,1000
+independent,original,E15 Final Neural System,0.52,0.77,0.853,0.6319733247826101,1000,1000

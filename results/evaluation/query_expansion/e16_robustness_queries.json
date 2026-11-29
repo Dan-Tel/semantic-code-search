@@ -1,0 +1,2643 @@
+[
+  {
+    "id": "ea7842a1bc6c47eecd028c190af540e44bb41c37618c13c67bbac4dd86f84dd3",
+    "query": "Apply fixes to source code depending on whichever errors can be fixed. @param {String} sourceCode Code to fix @param {Array} errorMessages Error objects that describe the error and possibly how to fix it.",
+    "alternatives": [
+      "Fix source code based on error messages",
+      "Apply fixes to source code using error messages"
+    ]
+  },
+  {
+    "id": "ea7842a1bc6c47eecd028c190af540e44bb41c37618c13c67bbac4dd86f84dd3",
+    "query": "Apply the available corrections to source code and retain unresolved errors.",
+    "alternatives": [
+      "Apply corrections to source code and leave unresolved errors",
+      "Fix code with available corrections while keeping unresolved issues"
+    ]
+  },
+  {
+    "id": "ea7842a1bc6c47eecd028c190af540e44bb41c37618c13c67bbac4dd86f84dd3",
+    "query": "How can I automatically repair the errors that have a fix without applying conflicting edits?",
+    "alternatives": [
+      "Automatically fix fixable errors without conflicting edits",
+      "Repair fixable errors without applying conflicting changes"
+    ]
+  },
+  {
+    "id": "ea7842a1bc6c47eecd028c190af540e44bb41c37618c13c67bbac4dd86f84dd3",
+    "query": "Patch a program using compatible diagnostic suggestions and keep the outstanding issues.",
+    "alternatives": [
+      "Apply compatible diagnostic suggestions as a patch and keep unresolved issues",
+      "Patch code with compatible suggestions while retaining unresolved problems"
+    ]
+  },
+  {
+    "id": "a1ad040effe778577d4942b6573ecdb84fbbca0b340e50b3c48b340a4c9f32da",
+    "query": "Checks the type annotation of the parameters of a function/method or the constructor of a class as expressions",
+    "alternatives": [
+      "Check parameter type annotations in function or class constructor",
+      "Analyze type annotations of function parameters or class constructor"
+    ]
+  },
+  {
+    "id": "a1ad040effe778577d4942b6573ecdb84fbbca0b340e50b3c48b340a4c9f32da",
+    "query": "Validate parameter type annotations as expressions for functions, methods and constructors.",
+    "alternatives": [
+      "Validate type annotations for function parameters as expressions",
+      "Check parameter type annotations as expressions for functions and constructors"
+    ]
+  },
+  {
+    "id": "a1ad040effe778577d4942b6573ecdb84fbbca0b340e50b3c48b340a4c9f32da",
+    "query": "Where do we check the declared types of callable parameters in an expression context?",
+    "alternatives": [
+      "Check declared types of callable parameters in expression context",
+      "Determine parameter types in expression context for callable parameters"
+    ]
+  },
+  {
+    "id": "a1ad040effe778577d4942b6573ecdb84fbbca0b340e50b3c48b340a4c9f32da",
+    "query": "Treat the declared kinds of routine inputs as value references for compiler checking.",
+    "alternatives": [
+      "Treat routine input types as value references for compiler checks",
+      "Use declared input types as value references for compiler validation"
+    ]
+  },
+  {
+    "id": "3644f89eae3852298cbebe790e2842c22c437694f853fb74eb91adc787e163a4",
+    "query": "A breadcrumb is used to show hierarchy between content.",
+    "alternatives": [
+      "Breadcrumb component for content hierarchy",
+      "Show content hierarchy with breadcrumbs"
+    ]
+  },
+  {
+    "id": "3644f89eae3852298cbebe790e2842c22c437694f853fb74eb91adc787e163a4",
+    "query": "Render a breadcrumb showing the hierarchy of content.",
+    "alternatives": [
+      "Display a breadcrumb trail for content hierarchy",
+      "Show content hierarchy through a breadcrumb navigation"
+    ]
+  },
+  {
+    "id": "3644f89eae3852298cbebe790e2842c22c437694f853fb74eb91adc787e163a4",
+    "query": "How do I display a navigation trail showing where a page sits in the site structure?",
+    "alternatives": [
+      "Show page location in site structure through navigation trail",
+      "Display site structure navigation trail for a page"
+    ]
+  },
+  {
+    "id": "3644f89eae3852298cbebe790e2842c22c437694f853fb74eb91adc787e163a4",
+    "query": "Show the visitor a sequence of ancestor destinations separated by markers.",
+    "alternatives": [
+      "Show ancestor destinations with markers",
+      "Display a sequence of ancestor destinations separated by markers"
+    ]
+  },
+  {
+    "id": "913eeba500327a31878ec7d3c287a8b76576041c1c91165ef314f3b98a8f59a3",
+    "query": "Removes specified className from specified DOM element. @method removeClass @static @param {Object} obj DOM element like object to add handler to.",
+    "alternatives": [
+      "Remove a class from a DOM element",
+      "Remove specified class from a DOM element using a method"
+    ]
+  },
+  {
+    "id": "913eeba500327a31878ec7d3c287a8b76576041c1c91165ef314f3b98a8f59a3",
+    "query": "Remove a named CSS class from a DOM element.",
+    "alternatives": [
+      "Remove a CSS class from an element",
+      "Delete a specific class from a DOM element"
+    ]
+  },
+  {
+    "id": "913eeba500327a31878ec7d3c287a8b76576041c1c91165ef314f3b98a8f59a3",
+    "query": "How can I take a particular class off an HTML element without disturbing its other classes?",
+    "alternatives": [
+      "Remove a class from an HTML element without affecting others",
+      "Take off a specific class from an element while keeping others"
+    ]
+  },
+  {
+    "id": "913eeba500327a31878ec7d3c287a8b76576041c1c91165ef314f3b98a8f59a3",
+    "query": "Strip one whitespace-delimited styling label from a page node.",
+    "alternatives": [
+      "Remove a styling label from a page node",
+      "Strip a whitespace-delimited styling label from a node"
+    ]
+  },
+  {
+    "id": "6225431f95c4b0daed2d68825da546ae9922d7fbe22bebb7dadc31393f5cc7ae",
+    "query": "NOTE: per all properties on the Window object must be own-properties. That is why we assign everything inside of the constructor, instead of using a shared prototype. You can verify this in e.g. Firefox or Internet Explorer, which do a good job with Web IDL compliance.",
+    "alternatives": []
+  },
+  {
+    "id": "6225431f95c4b0daed2d68825da546ae9922d7fbe22bebb7dadc31393f5cc7ae",
+    "query": "Initialize the Window API with properties defined directly on each instance rather than its prototype.",
+    "alternatives": [
+      "Initialize Window API with instance properties",
+      "Define Window API properties on instances"
+    ]
+  },
+  {
+    "id": "6225431f95c4b0daed2d68825da546ae9922d7fbe22bebb7dadc31393f5cc7ae",
+    "query": "Where is the browser window built so that its members belong to the instance itself?",
+    "alternatives": [
+      "Where is the browser window instance built?",
+      "Build browser window with instance members"
+    ]
+  },
+  {
+    "id": "6225431f95c4b0daed2d68825da546ae9922d7fbe22bebb7dadc31393f5cc7ae",
+    "query": "Set up a browser global with individually attached members instead of inherited ones.",
+    "alternatives": [
+      "Create browser global with individual members",
+      "Attach members directly to browser global"
+    ]
+  },
+  {
+    "id": "4c9882549774c7e5561f10a33d6f0b94a2e9a45f9e21f632376e0d73db74cfbd",
+    "query": "This is a local function that creates the new replacement representing the mutation. Used to save code further down.",
+    "alternatives": [
+      "Create mutation replacement function",
+      "Generate replacement for mutation"
+    ]
+  },
+  {
+    "id": "4c9882549774c7e5561f10a33d6f0b94a2e9a45f9e21f632376e0d73db74cfbd",
+    "query": "Create a replacement object for an existing mutation targeting a manifest file.",
+    "alternatives": [
+      "Replace a mutation targeting a manifest file",
+      "Create a replacement object for a manifest mutation"
+    ]
+  },
+  {
+    "id": "4c9882549774c7e5561f10a33d6f0b94a2e9a45f9e21f632376e0d73db74cfbd",
+    "query": "How do I reuse the details of a change while pointing it at another manifest?",
+    "alternatives": [
+      "Reuse change details for a different manifest",
+      "How to reuse change details for another manifest"
+    ]
+  },
+  {
+    "id": "4c9882549774c7e5561f10a33d6f0b94a2e9a45f9e21f632376e0d73db74cfbd",
+    "query": "Build a fresh edit descriptor for a different configuration document using the previous payload.",
+    "alternatives": [
+      "Create a new edit descriptor for a different config document",
+      "Build a new edit descriptor for a different configuration document"
+    ]
+  },
+  {
+    "id": "ba8ba0ec4cfcae4f3f43ffbe670d89fef3b1e1bee54d9adfaa1c8ed4f9a96725",
+    "query": "Inserts multiple rows in a table limiting the amount of parallel requests. Note that here is a built-in method in the driver <code>executeConcurrent()</code> that allows you to execute multiple simultaneous requests using an Array or a Stream. Check out execute-concurrent-array.js for more information. You can also use existing libraries to limit concurrency in a loop, for example: - -",
+    "alternatives": [
+      "Insert rows with limited concurrency",
+      "Concurrent row insertion with parallel requests"
+    ]
+  },
+  {
+    "id": "ba8ba0ec4cfcae4f3f43ffbe670d89fef3b1e1bee54d9adfaa1c8ed4f9a96725",
+    "query": "Insert many database rows while restricting the number of concurrent requests.",
+    "alternatives": [
+      "Insert database rows with request limits",
+      "Insert many database rows with concurrent request limits"
+    ]
+  },
+  {
+    "id": "ba8ba0ec4cfcae4f3f43ffbe670d89fef3b1e1bee54d9adfaa1c8ed4f9a96725",
+    "query": "How can I write a large batch of records without sending too many requests at once?",
+    "alternatives": [
+      "Write large batches of records with limited requests",
+      "Write large batches of records without overwhelming the server"
+    ]
+  },
+  {
+    "id": "ba8ba0ec4cfcae4f3f43ffbe670d89fef3b1e1bee54d9adfaa1c8ed4f9a96725",
+    "query": "Populate a database in bulk with a bounded number of outstanding operations.",
+    "alternatives": [
+      "Bulk insert database records with limited operations",
+      "Populate database with bulk data and limited outstanding operations"
+    ]
+  },
+  {
+    "id": "7be07510e91d2ee306931b4a8e9eb1ee224e4bce196b90dcfe8c4dfb92065ca4",
+    "query": "Simple Promiseify function that takes a Node API and return a version that supports promises. We use promises instead of synchronized functions to make the process less I/O bound and faster. It also simplifies the code.",
+    "alternatives": [
+      "Promiseify Node API for async operations",
+      "Convert Node API to promise-based version"
+    ]
+  },
+  {
+    "id": "7be07510e91d2ee306931b4a8e9eb1ee224e4bce196b90dcfe8c4dfb92065ca4",
+    "query": "Wrap a callback-based Node API so it returns a Promise.",
+    "alternatives": [
+      "Convert Node callback API to Promise",
+      "Wrap Node callback API with Promise"
+    ]
+  },
+  {
+    "id": "7be07510e91d2ee306931b4a8e9eb1ee224e4bce196b90dcfe8c4dfb92065ca4",
+    "query": "How can I use a Node-style error-first callback function with async and await?",
+    "alternatives": [
+      "Use Node callback with async/await",
+      "Integrate Node callback with async/await"
+    ]
+  },
+  {
+    "id": "7be07510e91d2ee306931b4a8e9eb1ee224e4bce196b90dcfe8c4dfb92065ca4",
+    "query": "Adapt a routine that signals completion through a handler into an awaitable result.",
+    "alternatives": [
+      "Convert handler-based routine to awaitable result",
+      "Adapt handler-based routine into awaitable result"
+    ]
+  },
+  {
+    "id": "f130ea8c89888de5bf8d3ccbbf94dd0c3dea7596fdee41e6aff9ac850de239d1",
+    "query": "merge plugins from the DB with ones from strider.json. The latter overrides the former",
+    "alternatives": [
+      "Merge plugins from strider.json into DB plugins with overrides",
+      "Combine plugins from database and strider.json file, with the latter taking precedence"
+    ]
+  },
+  {
+    "id": "f130ea8c89888de5bf8d3ccbbf94dd0c3dea7596fdee41e6aff9ac850de239d1",
+    "query": "Combine database plugins with file-based plugins, giving the file configuration precedence.",
+    "alternatives": [
+      "Merge database and file plugins, prioritizing file config",
+      "Combine plugins with file settings taking precedence"
+    ]
+  },
+  {
+    "id": "f130ea8c89888de5bf8d3ccbbf94dd0c3dea7596fdee41e6aff9ac850de239d1",
+    "query": "How do I merge the two plugin lists so that entries from strider.json win on duplicate IDs?",
+    "alternatives": [
+      "Merge plugin lists with strider.json entries overriding duplicates",
+      "How to merge plugins so strider.json entries take priority"
+    ]
+  },
+  {
+    "id": "f130ea8c89888de5bf8d3ccbbf94dd0c3dea7596fdee41e6aff9ac850de239d1",
+    "query": "Unify stored and locally declared extensions, preferring the latter when identifiers clash.",
+    "alternatives": [
+      "Unify extensions with local declarations taking priority",
+      "Merge extensions with local ones preferred on conflict"
+    ]
+  },
+  {
+    "id": "b4c4eeea457dbab158a6f43051509c261d2f144c0c5a8fa7df9cfe62438c312a",
+    "query": "(public) test primality with certainty >= 1-.5^t",
+    "alternatives": [
+      "Test primality with certainty >= 1-.5^t",
+      "How to test if a number is prime with a certain level of confidence"
+    ]
+  },
+  {
+    "id": "b4c4eeea457dbab158a6f43051509c261d2f144c0c5a8fa7df9cfe62438c312a",
+    "query": "Determine whether a big integer is probably prime with the documented confidence bound.",
+    "alternatives": [
+      "Check if a big integer is probably prime with confidence bound",
+      "Determine primality of large integer with confidence level"
+    ]
+  },
+  {
+    "id": "b4c4eeea457dbab158a6f43051509c261d2f144c0c5a8fa7df9cfe62438c312a",
+    "query": "How can I check if a large number is likely to be prime using a configurable certainty level?",
+    "alternatives": [
+      "Check if large number is likely prime with configurable certainty",
+      "Verify large number's primality with adjustable certainty"
+    ]
+  },
+  {
+    "id": "b4c4eeea457dbab158a6f43051509c261d2f144c0c5a8fa7df9cfe62438c312a",
+    "query": "Screen an integer for compositeness with an adjustable probabilistic guarantee.",
+    "alternatives": [
+      "Test integer for compositeness with adjustable probability",
+      "Check integer for non-prime with configurable probability"
+    ]
+  },
+  {
+    "id": "860ecf92b2da09a2c378ff73504638e34ed218698e9c73da45233aa333e42878",
+    "query": "Randomizes whatever colors are currently being used.",
+    "alternatives": [
+      "Randomize current color scheme",
+      "Change colors to random values"
+    ]
+  },
+  {
+    "id": "860ecf92b2da09a2c378ff73504638e34ed218698e9c73da45233aa333e42878",
+    "query": "Shuffle the colors already assigned to the current items.",
+    "alternatives": [
+      "Randomize colors of current items",
+      "Shuffle existing colors of items"
+    ]
+  },
+  {
+    "id": "860ecf92b2da09a2c378ff73504638e34ed218698e9c73da45233aa333e42878",
+    "query": "How can I rearrange the existing palette without introducing new colors?",
+    "alternatives": [
+      "Rearrange existing palette without adding new colors",
+      "Reorder current palette without introducing new colors"
+    ]
+  },
+  {
+    "id": "860ecf92b2da09a2c378ff73504638e34ed218698e9c73da45233aa333e42878",
+    "query": "Permute the currently displayed hues among their slots.",
+    "alternatives": [
+      "Permute hues in their slots",
+      "Rearrange the displayed hues among their slots"
+    ]
+  },
+  {
+    "id": "273d2f1f86ac97f7c842061563c28e44edbd9750f2e376a9e5e36637e6dc0aec",
+    "query": "Returns the effective arguments for an expression that works like a function invocation. If 'node' is a CallExpression or a NewExpression, then its argument list is returned. If 'node' is a TaggedTemplateExpression, a new argument list is constructed from the substitution expressions, where the first element of the list is `undefined`. If 'node' is a Decorator, the argument list will be `undefined`, and its arguments and types will be supplied from calls to `getEffectiveArgumentCount` and `getEffectiveArgumentType`.",
+    "alternatives": [
+      "Get effective arguments for function-like expressions",
+      "Determine the effective arguments for expressions that behave like function invocations, handling CallExpression, NewExpression, TaggedTemplateExpression, and Decorator cases"
+    ]
+  },
+  {
+    "id": "273d2f1f86ac97f7c842061563c28e44edbd9750f2e376a9e5e36637e6dc0aec",
+    "query": "Compute effective invocation arguments for ordinary calls, constructors and tagged templates, leaving decorators undefined.",
+    "alternatives": [
+      "Compute invocation arguments for calls and constructors",
+      "Determine effective arguments for ordinary calls and templates"
+    ]
+  },
+  {
+    "id": "273d2f1f86ac97f7c842061563c28e44edbd9750f2e376a9e5e36637e6dc0aec",
+    "query": "How can I obtain the arguments for different call-like syntax nodes, including template tags and decorators?",
+    "alternatives": [
+      "Get arguments for call-like syntax nodes",
+      "Find arguments for call syntax, templates, and decorators"
+    ]
+  },
+  {
+    "id": "273d2f1f86ac97f7c842061563c28e44edbd9750f2e376a9e5e36637e6dc0aec",
+    "query": "Derive the inputs of callable syntax, synthesizing entries for interpolated literals and deferring annotation invocations.",
+    "alternatives": [
+      "Extract inputs for callable syntax",
+      "Determine callable syntax inputs with interpolated literals"
+    ]
+  },
+  {
+    "id": "945189d93a5015622b232d45a1c7ae6ae86cb403d8b7f89fccaed4ce00b6279c",
+    "query": "Insert a jquery element at a specific position",
+    "alternatives": [
+      "Insert jQuery element at specific position",
+      "Add jQuery element to a specific location in the DOM"
+    ]
+  },
+  {
+    "id": "945189d93a5015622b232d45a1c7ae6ae86cb403d8b7f89fccaed4ce00b6279c",
+    "query": "Insert a jQuery element at a requested child index.",
+    "alternatives": [
+      "Insert jQuery element at child index",
+      "Add element to specific child position"
+    ]
+  },
+  {
+    "id": "945189d93a5015622b232d45a1c7ae6ae86cb403d8b7f89fccaed4ce00b6279c",
+    "query": "How can I put an element at a chosen spot among matching children?",
+    "alternatives": [
+      "Place element among matching children",
+      "Insert element at specific child location"
+    ]
+  },
+  {
+    "id": "945189d93a5015622b232d45a1c7ae6ae86cb403d8b7f89fccaed4ce00b6279c",
+    "query": "Place a page node at an ordinal location within a parent's filtered offspring.",
+    "alternatives": [
+      "Position page node in filtered offspring",
+      "Insert page node at ordinal location in parent"
+    ]
+  },
+  {
+    "id": "666bf932a2bd7fee16c246958933940f2c36f99338681f7a40a031944d0d3f44",
+    "query": "Finds the highest element in the tree we can find that starts at the provided position. The element must be a direct child of some node list in the tree. This way after we return it, we can easily return its next sibling in the list.",
+    "alternatives": [
+      "Find highest element in tree from position",
+      "Get the highest element in the tree starting at a given position"
+    ]
+  },
+  {
+    "id": "666bf932a2bd7fee16c246958933940f2c36f99338681f7a40a031944d0d3f44",
+    "query": "Locate the outermost list element beginning at the supplied position in a syntax tree.",
+    "alternatives": [
+      "Find outermost list element from position",
+      "Locate list element starting at given position"
+    ]
+  },
+  {
+    "id": "666bf932a2bd7fee16c246958933940f2c36f99338681f7a40a031944d0d3f44",
+    "query": "How do I find the highest node at an offset that belongs directly to a list of siblings?",
+    "alternatives": [
+      "Find highest sibling node at given offset",
+      "Locate the topmost node in a sibling list at a specific offset"
+    ]
+  },
+  {
+    "id": "666bf932a2bd7fee16c246958933940f2c36f99338681f7a40a031944d0d3f44",
+    "query": "Find the shallowest matching syntax entry at a given starting offset within an ordered collection.",
+    "alternatives": [
+      "Find shallowest syntax match at offset",
+      "Find the closest syntax entry starting at a given offset"
+    ]
+  },
+  {
+    "id": "6c250855c4fffc5d1019d85c8adf1c63d867762bf1d2318164e67074bdf44ce7",
+    "query": "Gets all scripts defined in config.xml with the specified type and platforms.",
+    "alternatives": [
+      "Get scripts of specified type from config.xml",
+      "Retrieve scripts by type and platform from config.xml"
+    ]
+  },
+  {
+    "id": "6c250855c4fffc5d1019d85c8adf1c63d867762bf1d2318164e67074bdf44ce7",
+    "query": "Read hook scripts of a given type and platform from config.xml.",
+    "alternatives": [
+      "Read hook scripts from config.xml",
+      "Retrieve hook scripts for a specific type and platform"
+    ]
+  },
+  {
+    "id": "6c250855c4fffc5d1019d85c8adf1c63d867762bf1d2318164e67074bdf44ce7",
+    "query": "Where can I get the paths of scripts configured for a particular Cordova hook and platform?",
+    "alternatives": [
+      "Get script paths for a Cordova hook and platform",
+      "Find scripts configured for a specific Cordova hook and platform"
+    ]
+  },
+  {
+    "id": "6c250855c4fffc5d1019d85c8adf1c63d867762bf1d2318164e67074bdf44ce7",
+    "query": "Resolve lifecycle executable locations declared in an XML project configuration for selected environments.",
+    "alternatives": [
+      "Resolve lifecycle paths for selected environments",
+      "Find executable locations for lifecycle events in XML config"
+    ]
+  },
+  {
+    "id": "e2a62390a94724af1bbfa2aba35cf1424ecdc25df0889d952a30bb019ea496f6",
+    "query": "Compiles the JavaScript target.",
+    "alternatives": [
+      "Compile JavaScript target",
+      "Build JavaScript output"
+    ]
+  },
+  {
+    "id": "e2a62390a94724af1bbfa2aba35cf1424ecdc25df0889d952a30bb019ea496f6",
+    "query": "Compile the JavaScript output target.",
+    "alternatives": [
+      "Compile JavaScript output",
+      "Generate JavaScript output target"
+    ]
+  },
+  {
+    "id": "e2a62390a94724af1bbfa2aba35cf1424ecdc25df0889d952a30bb019ea496f6",
+    "query": "Where is the build command that produces the JavaScript artifact?",
+    "alternatives": [
+      "Find build command for JavaScript artifact",
+      "Locate the command that produces JavaScript output"
+    ]
+  },
+  {
+    "id": "e2a62390a94724af1bbfa2aba35cf1424ecdc25df0889d952a30bb019ea496f6",
+    "query": "Invoke the toolchain to generate a browser script rather than WebAssembly.",
+    "alternatives": [
+      "Generate browser script instead of WebAssembly",
+      "Invoke toolchain to produce browser script"
+    ]
+  },
+  {
+    "id": "aac9e84140f1e4f258a9ee66728b1381ed2b22ff070d46ab6cbd314ebd6d7ddb",
+    "query": "Calculate the value of keyProvider @param {string | string[] | function} keyProvider",
+    "alternatives": [
+      "Calculate keyProvider value",
+      "Determine keyProvider value based on input"
+    ]
+  },
+  {
+    "id": "aac9e84140f1e4f258a9ee66728b1381ed2b22ff070d46ab6cbd314ebd6d7ddb",
+    "query": "Resolve a key provider into an array of validated private keys.",
+    "alternatives": [
+      "Convert key provider to validated private keys array",
+      "Transform key provider into array of verified private keys"
+    ]
+  },
+  {
+    "id": "aac9e84140f1e4f258a9ee66728b1381ed2b22ff070d46ab6cbd314ebd6d7ddb",
+    "query": "How do I handle a key supplied directly, through a function or a promise, and make sure it is valid?",
+    "alternatives": [
+      "Validate key from function or promise",
+      "Ensure key is valid when provided through function or promise"
+    ]
+  },
+  {
+    "id": "aac9e84140f1e4f258a9ee66728b1381ed2b22ff070d46ab6cbd314ebd6d7ddb",
+    "query": "Normalize credential material from deferred or immediate sources into a checked collection.",
+    "alternatives": [
+      "Normalize credentials from deferred or immediate sources",
+      "Convert credential material into validated collection"
+    ]
+  },
+  {
+    "id": "7469bb7549738644d7928340bc645a3e14b1403a3e4c84f3e6962b2a665c72f5",
+    "query": "A message can contain a list of items.",
+    "alternatives": [
+      "Message can include multiple items",
+      "A message may contain a collection of items"
+    ]
+  },
+  {
+    "id": "7469bb7549738644d7928340bc645a3e14b1403a3e4c84f3e6962b2a665c72f5",
+    "query": "Render a list of items within a message component.",
+    "alternatives": [
+      "Display list of items in message component",
+      "Show multiple items within message component"
+    ]
+  },
+  {
+    "id": "7469bb7549738644d7928340bc645a3e14b1403a3e4c84f3e6962b2a665c72f5",
+    "query": "How can I display several entries inside a message rather than plain text?",
+    "alternatives": [
+      "Show multiple entries in message",
+      "Display several entries in message component"
+    ]
+  },
+  {
+    "id": "7469bb7549738644d7928340bc645a3e14b1403a3e4c84f3e6962b2a665c72f5",
+    "query": "Present multiple records together within a notification body.",
+    "alternatives": [
+      "Show multiple records in notification body",
+      "Display multiple records within notification"
+    ]
+  },
+  {
+    "id": "e320b49393a8199573557ab420a936ace5aa0174022a6eea2461abe944ed2f96",
+    "query": "/--- API Constructs a new server that you can call .listen() on, in the various forms node supports. You need to first assign some handlers to the various LDAP operations however. The options object currently only takes a certificate/private key, and a bunyan logger handle. This object exposes the following events: - 'error' - 'close' @param {Object} options (optional) parameterization object.",
+    "alternatives": [
+      "Creating an LDAP server with handler and options",
+      "Setting up an LDAP server with certificate and logger"
+    ]
+  },
+  {
+    "id": "e320b49393a8199573557ab420a936ace5aa0174022a6eea2461abe944ed2f96",
+    "query": "Construct an LDAP server supporting ordinary or TLS connections and operation handlers.",
+    "alternatives": [
+      "Build LDAP server with TLS and operation handlers",
+      "Create LDAP server supporting TLS and standard connections"
+    ]
+  },
+  {
+    "id": "e320b49393a8199573557ab420a936ace5aa0174022a6eea2461abe944ed2f96",
+    "query": "How do I initialize an LDAP service with optional certificates and logging before it starts listening?",
+    "alternatives": [
+      "Initialize LDAP service with optional certs and logging",
+      "Set up LDAP service with certificates and logging before starting"
+    ]
+  },
+  {
+    "id": "e320b49393a8199573557ab420a936ace5aa0174022a6eea2461abe944ed2f96",
+    "query": "Set up a directory-protocol endpoint with optional encrypted transport and request dispatch.",
+    "alternatives": [
+      "Configure a directory-protocol endpoint with optional encryption and request routing",
+      "Set up a directory protocol endpoint that supports encrypted transport and request dispatch"
+    ]
+  },
+  {
+    "id": "e9ab71427d8714f086a3259ba888bcbcc8b7b939ba00e63c54a478b9bb6500a7",
+    "query": "Creates a new Index instance. @classdesc Describes a CQL index. @param {String} name @param {String} target @param {Number|String} kind @param {Object} options @alias module:metadata~Index",
+    "alternatives": [
+      "Create Index class with name, target, kind, and options",
+      "How to create an Index instance with parameters name, target, kind, and options"
+    ]
+  },
+  {
+    "id": "e9ab71427d8714f086a3259ba888bcbcc8b7b939ba00e63c54a478b9bb6500a7",
+    "query": "Initialize metadata for a CQL index with a name, target, kind and options.",
+    "alternatives": [
+      "Initialize CQL index metadata with name, target, kind, and options",
+      "Create a CQL index metadata object with specified name, target, kind, and configuration"
+    ]
+  },
+  {
+    "id": "e9ab71427d8714f086a3259ba888bcbcc8b7b939ba00e63c54a478b9bb6500a7",
+    "query": "How do I create an object describing a Cassandra index and its configuration?",
+    "alternatives": [
+      "Create a Cassandra index object with its configuration details",
+      "Generate an object representing a Cassandra index and its settings"
+    ]
+  },
+  {
+    "id": "e9ab71427d8714f086a3259ba888bcbcc8b7b939ba00e63c54a478b9bb6500a7",
+    "query": "Represent a database lookup structure with its designated field, category and settings.",
+    "alternatives": [
+      "Define a database lookup structure with field, category, and settings",
+      "Model a database lookup with designated field, category, and configuration"
+    ]
+  },
+  {
+    "id": "7809051d8331a0210d4462ec58b5c7e7d2374b2658862f67dfa02cf6ce301604",
+    "query": "Add an extra underscore to identifiers that start with two underscores to avoid issues with magic names like '__proto__'",
+    "alternatives": [
+      "Add underscore to magic names",
+      "Avoid magic names by adding underscore"
+    ]
+  },
+  {
+    "id": "7809051d8331a0210d4462ec58b5c7e7d2374b2658862f67dfa02cf6ce301604",
+    "query": "Prefix identifiers beginning with two underscores with one more underscore.",
+    "alternatives": [
+      "Add an extra underscore to identifiers starting with two underscores",
+      "Escape identifiers beginning with two underscores by adding another underscore"
+    ]
+  },
+  {
+    "id": "7809051d8331a0210d4462ec58b5c7e7d2374b2658862f67dfa02cf6ce301604",
+    "query": "How do I escape names that start with double underscores to avoid special JavaScript properties?",
+    "alternatives": [
+      "Escape names starting with double underscores to avoid JavaScript reserved properties",
+      "Format names with double underscores to prevent special JavaScript property behavior"
+    ]
+  },
+  {
+    "id": "7809051d8331a0210d4462ec58b5c7e7d2374b2658862f67dfa02cf6ce301604",
+    "query": "Prepend a third underline character to a name whose first two characters are already underlines.",
+    "alternatives": [
+      "Add a third underscore to names starting with two underscores",
+      "Escape names with double underscores by appending a third underscore"
+    ]
+  },
+  {
+    "id": "a6cdabc1dc4320fe6f38c5d50aeeb830222113a10583bc12208210aa788f290d",
+    "query": "Comparator function to pass to Array.sort @param {Object} firstCap first capability @param {Object} secondCap second capability",
+    "alternatives": [
+      "Sort capabilities using a comparator function",
+      "Compare two capabilities for sorting purposes"
+    ]
+  },
+  {
+    "id": "a6cdabc1dc4320fe6f38c5d50aeeb830222113a10583bc12208210aa788f290d",
+    "query": "Compare two capabilities for sorting.",
+    "alternatives": [
+      "Compare two sorting capabilities for functionality and performance",
+      "Evaluate two sorting capabilities in terms of their features and efficiency"
+    ]
+  },
+  {
+    "id": "a6cdabc1dc4320fe6f38c5d50aeeb830222113a10583bc12208210aa788f290d",
+    "query": "How do I order capability objects alphabetically by their names?",
+    "alternatives": [
+      "Sort capability objects alphabetically by name",
+      "How to sort capability objects by their names in alphabetical order"
+    ]
+  },
+  {
+    "id": "a6cdabc1dc4320fe6f38c5d50aeeb830222113a10583bc12208210aa788f290d",
+    "query": "Provide a three-way ordering for feature descriptors based on their labels.",
+    "alternatives": [
+      "Implement three-way ordering for feature descriptors by label",
+      "Provide a three-way comparison for feature descriptors based on their labels"
+    ]
+  },
+  {
+    "id": "4b3a96ee3095375be289c671ecbd7985e18de946286e81c7712448e718af1812",
+    "query": "Add all required runtime events",
+    "alternatives": [
+      "Add necessary runtime events",
+      "Register all required runtime events"
+    ]
+  },
+  {
+    "id": "4b3a96ee3095375be289c671ecbd7985e18de946286e81c7712448e718af1812",
+    "query": "Register the required runtime input event listeners.",
+    "alternatives": [
+      "Register event listeners for runtime input",
+      "Attach input event listeners for runtime operations"
+    ]
+  },
+  {
+    "id": "4b3a96ee3095375be289c671ecbd7985e18de946286e81c7712448e718af1812",
+    "query": "Where do I attach the mouse and touch handlers needed during interaction?",
+    "alternatives": [
+      "Attach mouse and touch handlers for interaction",
+      "Where to place mouse and touch event handlers during interaction"
+    ]
+  },
+  {
+    "id": "4b3a96ee3095375be289c671ecbd7985e18de946286e81c7712448e718af1812",
+    "query": "Subscribe the document to ongoing pointer movement, release and cancellation notifications.",
+    "alternatives": [
+      "Subscribe document to pointer events",
+      "Subscribe to pointer movement, release, and cancellation events"
+    ]
+  },
+  {
+    "id": "519be1843ef2dc85f718de63cb1717f5850477b21249633a0beae7ab2c984ced",
+    "query": "Records movement for the last 100ms @param {number} x",
+    "alternatives": [
+      "Track movement over 100ms",
+      "Record x position movement"
+    ]
+  },
+  {
+    "id": "519be1843ef2dc85f718de63cb1717f5850477b21249633a0beae7ab2c984ced",
+    "query": "Maintain movement samples from the most recent 100 milliseconds.",
+    "alternatives": [
+      "Capture movement samples for the last 100 milliseconds",
+      "Store movement samples from the last 100 milliseconds"
+    ]
+  },
+  {
+    "id": "519be1843ef2dc85f718de63cb1717f5850477b21249633a0beae7ab2c984ced",
+    "query": "How can I keep only the last tenth of a second of pointer positions?",
+    "alternatives": [
+      "Keep the last tenth of a second of pointer positions",
+      "Store the most recent 100 milliseconds of pointer positions"
+    ]
+  },
+  {
+    "id": "519be1843ef2dc85f718de63cb1717f5850477b21249633a0beae7ab2c984ced",
+    "query": "Retain a short rolling history of coordinate readings, expiring stale entries.",
+    "alternatives": [
+      "Maintain a rolling history of coordinates",
+      "Keep a short history of coordinate readings with expiration"
+    ]
+  },
+  {
+    "id": "81152f19cbf2db29abf8ce298efa2d4030c79c8b2888902dc7a62a466ee1b973",
+    "query": "Stops and removes all web socket handlers that are listening in scope of the currect session. @param {Object} server - The instance of NodeJs HTTP server, which hosts Appium",
+    "alternatives": [
+      "Remove all WebSocket handlers for current session",
+      "Stop and clean up WebSocket listeners"
+    ]
+  },
+  {
+    "id": "81152f19cbf2db29abf8ce298efa2d4030c79c8b2888902dc7a62a466ee1b973",
+    "query": "Remove all WebSocket handlers associated with the current session.",
+    "alternatives": [
+      "Remove WebSocket handlers for the current session",
+      "How to remove all WebSocket handlers associated with the current session"
+    ]
+  },
+  {
+    "id": "81152f19cbf2db29abf8ce298efa2d4030c79c8b2888902dc7a62a466ee1b973",
+    "query": "How can I clean up the socket routes that belong to an ended Appium session?",
+    "alternatives": [
+      "Clean up socket routes for an ended Appium session",
+      "How to clean up socket routes that belong to an ended Appium session"
+    ]
+  },
+  {
+    "id": "81152f19cbf2db29abf8ce298efa2d4030c79c8b2888902dc7a62a466ee1b973",
+    "query": "Unregister every persistent connection endpoint tied to a particular interaction context.",
+    "alternatives": [
+      "Unregister all persistent connection endpoints for an interaction context",
+      "How to unregister every persistent connection endpoint tied to a particular interaction context"
+    ]
+  },
+  {
+    "id": "35d7f9baef0320dec3c3536b15d5e4efb8e35b40dbd552b24f2d0fe49e15e1d0",
+    "query": "Searching function @param {string} arguments[0] Name of the table to search for @param {string} arguments[1] [Location of the database file] (Optional) @param {string} arguments[2] Name of the column/key to match @param {object} arguments[3] The part of the value of the key that is being lookup @param {function} arguments[4] Callback function function search(tableName, field, keyword, callback) {",
+    "alternatives": [
+      "Search database table with column and keyword",
+      "Database search function with table, field, keyword, and callback"
+    ]
+  },
+  {
+    "id": "35d7f9baef0320dec3c3536b15d5e4efb8e35b40dbd552b24f2d0fe49e15e1d0",
+    "query": "Search a JSON-backed table by a specified field and partial value.",
+    "alternatives": [
+      "Search JSON table by field and partial value",
+      "How to search a JSON-backed table by a specified field and partial value"
+    ]
+  },
+  {
+    "id": "35d7f9baef0320dec3c3536b15d5e4efb8e35b40dbd552b24f2d0fe49e15e1d0",
+    "query": "How do I find records matching a keyword in a column of my file-based database?",
+    "alternatives": [
+      "Find records matching a keyword in a column of a file-based database",
+      "How to find records matching a keyword in a column of my file-based database"
+    ]
+  },
+  {
+    "id": "35d7f9baef0320dec3c3536b15d5e4efb8e35b40dbd552b24f2d0fe49e15e1d0",
+    "query": "Look up entries in a locally stored collection using a fragment of an attribute's contents.",
+    "alternatives": [
+      "Look up entries in a local collection using an attribute fragment",
+      "How to look up entries in a locally stored collection using a fragment of an attribute's contents"
+    ]
+  },
+  {
+    "id": "c9a5bf43b7d49edee791e0057d505d7a713b95fdc20099e59bc8434a65af4c35",
+    "query": "Allows to store prepared queries and retrieval by query or query id. @param {Number} maxPrepared @param {Function} logger @constructor",
+    "alternatives": [
+      "Store and retrieve prepared queries",
+      "Prepared query manager with max limit and logger"
+    ]
+  },
+  {
+    "id": "c9a5bf43b7d49edee791e0057d505d7a713b95fdc20099e59bc8434a65af4c35",
+    "query": "Initialize a store for prepared queries indexed by query text and ID.",
+    "alternatives": [
+      "Initialize a store for prepared queries indexed by text and ID",
+      "How to initialize a store for prepared queries indexed by query text and ID"
+    ]
+  },
+  {
+    "id": "c9a5bf43b7d49edee791e0057d505d7a713b95fdc20099e59bc8434a65af4c35",
+    "query": "Where can I set up a bounded cache that can find prepared statements by either their text or identifier?",
+    "alternatives": [
+      "Set up a bounded cache for prepared statements by text or ID",
+      "How to set up a bounded cache that can find prepared statements by either their text or identifier"
+    ]
+  },
+  {
+    "id": "c9a5bf43b7d49edee791e0057d505d7a713b95fdc20099e59bc8434a65af4c35",
+    "query": "Create storage for reusable database statements with two lookup mappings.",
+    "alternatives": [
+      "Create reusable database statements with two lookup mappings",
+      "How to create storage for reusable database statements with two lookup mappings"
+    ]
+  },
+  {
+    "id": "27e7d5abe9e57399e9b9713233e5b3415b5e83be152c799b08cbd73bab68f2d5",
+    "query": "Translate native top level events into event types. @param {string} topLevelType",
+    "alternatives": [
+      "Translate top level events to event types",
+      "Convert native top level events to event types"
+    ]
+  },
+  {
+    "id": "27e7d5abe9e57399e9b9713233e5b3415b5e83be152c799b08cbd73bab68f2d5",
+    "query": "Map native top-level composition events to their internal event types.",
+    "alternatives": [
+      "Map native composition events to internal event types",
+      "How to map native top-level composition events to their internal event types"
+    ]
+  },
+  {
+    "id": "27e7d5abe9e57399e9b9713233e5b3415b5e83be152c799b08cbd73bab68f2d5",
+    "query": "How do I translate browser composition start, update and end notifications into framework events?",
+    "alternatives": [
+      "Translate browser composition events to framework events",
+      "How to convert browser composition start, update, and end events into framework events"
+    ]
+  },
+  {
+    "id": "27e7d5abe9e57399e9b9713233e5b3415b5e83be152c799b08cbd73bab68f2d5",
+    "query": "Convert input-method lifecycle signals into the corresponding synthetic categories.",
+    "alternatives": [
+      "Convert input-method signals to synthetic categories",
+      "How to translate input-method lifecycle signals into synthetic categories"
+    ]
+  },
+  {
+    "id": "ce65489d1b614de0f599cbb6b2480acb28e7a0c53b9032ce5d92eb889862092c",
+    "query": "Attempt to update code on the fly, fall back to a hard reload.",
+    "alternatives": [
+      "Update code dynamically or reload",
+      "Attempt to update code in real-time with fallback"
+    ]
+  },
+  {
+    "id": "ce65489d1b614de0f599cbb6b2480acb28e7a0c53b9032ce5d92eb889862092c",
+    "query": "Try hot-updating the code and use a full reload if the update fails.",
+    "alternatives": [
+      "Try hot-updating code with full reload on failure",
+      "How to attempt hot-updating code and use full reload if it fails"
+    ]
+  },
+  {
+    "id": "ce65489d1b614de0f599cbb6b2480acb28e7a0c53b9032ce5d92eb889862092c",
+    "query": "How can I apply changes without refreshing the page unless hot replacement fails?",
+    "alternatives": [
+      "Apply changes without page refresh unless hot replacement fails",
+      "How to apply changes without refreshing the page unless hot replacement fails"
+    ]
+  },
+  {
+    "id": "ce65489d1b614de0f599cbb6b2480acb28e7a0c53b9032ce5d92eb889862092c",
+    "query": "Attempt to swap live modules in place, resorting to restarting the document when necessary.",
+    "alternatives": [
+      "Swap live modules in place or restart document if needed",
+      "How to attempt to swap live modules in place and restart document when necessary"
+    ]
+  },
+  {
+    "id": "02ffa5db67a7b2bc34b3718d10dcc63834addacd3628e569df9fca8f61399da0",
+    "query": "Clear numeric filters. @method @private @param {string|SearchParameters.clearCallback} [attribute] optional string or function - If not given, means to clear all the filters. - If `string`, means to clear all refinements for the `attribute` named filter. - If `function`, means to clear all the refinements that return truthy values.",
+    "alternatives": [
+      "Clear filters for a specific attribute or all filters",
+      "How to clear numeric filters in a search method"
+    ]
+  },
+  {
+    "id": "02ffa5db67a7b2bc34b3718d10dcc63834addacd3628e569df9fca8f61399da0",
+    "query": "Clear numeric refinements globally, by attribute, or according to a predicate.",
+    "alternatives": [
+      "Clear numeric refinements globally or by attribute",
+      "How to clear numeric refinements globally, by attribute, or according to a predicate"
+    ]
+  },
+  {
+    "id": "02ffa5db67a7b2bc34b3718d10dcc63834addacd3628e569df9fca8f61399da0",
+    "query": "How do I remove number-based search filters for a field or for entries matching a condition?",
+    "alternatives": [
+      "Remove numeric filters from a field or entries meeting a condition",
+      "How to eliminate number-based search filters for a field or entries under a condition"
+    ]
+  },
+  {
+    "id": "02ffa5db67a7b2bc34b3718d10dcc63834addacd3628e569df9fca8f61399da0",
+    "query": "Discard quantitative search constraints selectively or wipe the entire collection.",
+    "alternatives": [
+      "Remove specific quantitative constraints or clear all search filters",
+      "Discard selective quantitative search constraints or reset the entire collection"
+    ]
+  },
+  {
+    "id": "03c5c06ef54456abc868c9fc013a466cc3bddbb8b988c5552cb1a882e1adf145",
+    "query": "Wraps an AndroidManifest file",
+    "alternatives": [
+      "Wrap AndroidManifest file",
+      "Encapsulate AndroidManifest file"
+    ]
+  },
+  {
+    "id": "03c5c06ef54456abc868c9fc013a466cc3bddbb8b988c5552cb1a882e1adf145",
+    "query": "Wrap an AndroidManifest XML file and validate its root element.",
+    "alternatives": [
+      "Wrap and validate the AndroidManifest XML root element",
+      "How to wrap an AndroidManifest file and check its root element"
+    ]
+  },
+  {
+    "id": "03c5c06ef54456abc868c9fc013a466cc3bddbb8b988c5552cb1a882e1adf145",
+    "query": "How can I load an Android manifest into an object for further processing?",
+    "alternatives": [
+      "Load AndroidManifest into an object for processing",
+      "How to parse an AndroidManifest file into an object"
+    ]
+  },
+  {
+    "id": "03c5c06ef54456abc868c9fc013a466cc3bddbb8b988c5552cb1a882e1adf145",
+    "query": "Parse the mobile application's declaration document and reject an unexpected outer tag.",
+    "alternatives": [
+      "Validate the manifest's outer tag and reject it if unexpected",
+      "How to parse the Android manifest and reject an unexpected outer tag"
+    ]
+  },
+  {
+    "id": "0eea912141eb8d8bb0418626f742324e18312f1a77693161f4591db6b863d4e5",
+    "query": "███████╗ █████╗ ██╗██╗ ███████╗███████╗ ██████╗ ██████╗██╗ ██╗███████╗████████╗ ██╔════╝██╔══██╗██║██║ ██╔════╝██╔════╝██╔═══██╗██╔════╝██║ ██╔╝██╔════╝╚══██╔══╝ ███████╗███████║██║██║ ███████╗███████╗██║ ██║██║ █████╔╝ █████╗ ██║ ╚════██║██╔══██║██║██║ ╚════██║╚════██║██║ ██║██║ ██╔═██╗ ██╔══╝ ██║ ███████║██║ ██║██║███████╗███████║███████║╚██████╔╝╚██████╗██║ ██╗███████╗ ██║ ╚══════╝╚═╝ ╚═╝╚═╝╚══════╝╚══════╝╚══════╝ ╚═════╝ ╚═════╝╚═╝ ╚═╝╚══════╝ ╚═╝ SailsSocket A wrapper for an underlying Socket instance that communicates directly to the Socket.io server running inside of Sails. If no `socket` option is provied, SailsSocket will function as a mock. It will queue socket requests and event handler bindings, replaying them when the raw underlying socket actually connects. This is handy when we don't necessarily have the valid configuration to know WHICH SERVER to talk to yet, etc. It is also used by `io.socket` for your convenience. @constructor @api private ---------------------------------------------------------------------- Note: This constructor should not be used directly. To obtain a `SailsSocket` instance of your very own, run: ``` var mySocket = io.sails.connect(); ``` ----------------------------------------------------------------------",
+    "alternatives": [
+      "SailsSocket wrapper for Socket.io communication",
+      "SailsSocket is a wrapper for a Socket instance that connects to the Socket.io server inside Sails. It acts as a mock if no socket is provided and replays queued requests when the socket connects."
+    ]
+  },
+  {
+    "id": "0eea912141eb8d8bb0418626f742324e18312f1a77693161f4591db6b863d4e5",
+    "query": "Construct a Sails socket wrapper with deferred event registration and connection settings.",
+    "alternatives": [
+      "Create a Sails socket wrapper with deferred events and settings",
+      "How to build a Sails socket wrapper with delayed event registration"
+    ]
+  },
+  {
+    "id": "0eea912141eb8d8bb0418626f742324e18312f1a77693161f4591db6b863d4e5",
+    "query": "How can I create a Sails client wrapper before the underlying socket is connected?",
+    "alternatives": [
+      "Initialize a Sails client wrapper before socket connection",
+      "How to create a Sails client wrapper prior to socket connection"
+    ]
+  },
+  {
+    "id": "0eea912141eb8d8bb0418626f742324e18312f1a77693161f4591db6b863d4e5",
+    "query": "Initialize a proxy for a real-time transport that can hold subscriptions until connectivity is available.",
+    "alternatives": [
+      "Set up a proxy for real-time transport with subscription hold",
+      "How to create a proxy for real-time transport that holds subscriptions until connected"
+    ]
+  },
+  {
+    "id": "29a0d210e97489ed1f2b342556ff79421d58035702b0fb4a11938ceb09970162",
+    "query": "Checks the type annotation of an accessor declaration or property declaration as an expression if it is a type reference to a type with a value declaration.",
+    "alternatives": [
+      "Check type annotations for accessor or property declarations",
+      "How to validate type references in accessor or property declarations"
+    ]
+  },
+  {
+    "id": "29a0d210e97489ed1f2b342556ff79421d58035702b0fb4a11938ceb09970162",
+    "query": "Check the type annotation of a property or accessor as an expression where applicable.",
+    "alternatives": [
+      "Check property or accessor type annotations in expressions",
+      "Verify type annotations for properties or accessors in expression contexts"
+    ]
+  },
+  {
+    "id": "29a0d210e97489ed1f2b342556ff79421d58035702b0fb4a11938ceb09970162",
+    "query": "Where does the compiler check declared member types in a value context?",
+    "alternatives": [
+      "Where does the compiler validate member types in value contexts?",
+      "When does the compiler check member types in value contexts?"
+    ]
+  },
+  {
+    "id": "29a0d210e97489ed1f2b342556ff79421d58035702b0fb4a11938ceb09970162",
+    "query": "Inspect class member type syntax for references usable at runtime.",
+    "alternatives": [
+      "Analyze class member type syntax for runtime references",
+      "Examine class member type syntax for runtime usability"
+    ]
+  },
+  {
+    "id": "a288880737d6ee32d7d53ebbafa60ae13ca88ea67f0008bb463b3c44096e555e",
+    "query": "Checks if specified DOM element has specified class. @method hasClass @static @param {Object} obj DOM element like object to add handler to.",
+    "alternatives": [
+      "check if element has class",
+      "element has class method"
+    ]
+  },
+  {
+    "id": "a288880737d6ee32d7d53ebbafa60ae13ca88ea67f0008bb463b3c44096e555e",
+    "query": "Determine whether a DOM element has a particular CSS class.",
+    "alternatives": [
+      "Check if a DOM element has a specific CSS class",
+      "Determine if a DOM element contains a particular CSS class"
+    ]
+  },
+  {
+    "id": "a288880737d6ee32d7d53ebbafa60ae13ca88ea67f0008bb463b3c44096e555e",
+    "query": "How do I check if a specific class is present on an HTML element?",
+    "alternatives": [
+      "Check if a class is present on an HTML element",
+      "How to verify a class exists on an HTML element"
+    ]
+  },
+  {
+    "id": "a288880737d6ee32d7d53ebbafa60ae13ca88ea67f0008bb463b3c44096e555e",
+    "query": "Test a page node's whitespace-separated styling labels for an exact entry.",
+    "alternatives": [
+      "Check if a specific styling label exists in a page node's whitespace-separated list",
+      "Verify presence of an exact styling label in a page node's whitespace-separated list"
+    ]
+  },
+  {
+    "id": "6992ed1b1cb780b960207c0f2c0750bfd95aff91b6ec0f21c1ba68458af210c3",
+    "query": "Fire listeners attached to specified event. @private",
+    "alternatives": [
+      "Fire event listeners privately",
+      "Trigger listeners attached to a specific event privately"
+    ]
+  },
+  {
+    "id": "6992ed1b1cb780b960207c0f2c0750bfd95aff91b6ec0f21c1ba68458af210c3",
+    "query": "Invoke the listeners registered for a specified event.",
+    "alternatives": [
+      "Trigger all listeners registered for a specific event",
+      "Call all callbacks subscribed to a particular event"
+    ]
+  },
+  {
+    "id": "6992ed1b1cb780b960207c0f2c0750bfd95aff91b6ec0f21c1ba68458af210c3",
+    "query": "How can I dispatch an event to all callbacks subscribed to it?",
+    "alternatives": [
+      "How to trigger all callbacks for a specific event",
+      "Dispatch an event to all subscribed callbacks"
+    ]
+  },
+  {
+    "id": "6992ed1b1cb780b960207c0f2c0750bfd95aff91b6ec0f21c1ba68458af210c3",
+    "query": "Notify the handlers associated with a named signal, forwarding its payload.",
+    "alternatives": [
+      "Trigger signal handlers with payload",
+      "Notify signal handlers with payload"
+    ]
+  },
+  {
+    "id": "088617be85a148adc62264e22c4e98819bc3a71eb7d02e5882232ff754a3407d",
+    "query": "/* Watch files and repeat drill Add a watcher, call main wrapper to repeat cycle",
+    "alternatives": [
+      "Implement file watcher to trigger repeat cycle",
+      "Add file watcher and repeat main wrapper"
+    ]
+  },
+  {
+    "id": "088617be85a148adc62264e22c4e98819bc3a71eb7d02e5882232ff754a3407d",
+    "query": "Watch JavaScript files and rerun the main routine when they change or are removed.",
+    "alternatives": [
+      "Watch JS files and rerun main on changes",
+      "Monitor JS files for changes and rerun"
+    ]
+  },
+  {
+    "id": "088617be85a148adc62264e22c4e98819bc3a71eb7d02e5882232ff754a3407d",
+    "query": "How do I automatically repeat a task whenever a JS file changes or disappears?",
+    "alternatives": [
+      "Automate task on JS file changes",
+      "Run task automatically when JS files change"
+    ]
+  },
+  {
+    "id": "088617be85a148adc62264e22c4e98819bc3a71eb7d02e5882232ff754a3407d",
+    "query": "Monitor program files for edits or deletions and trigger another execution cycle.",
+    "alternatives": [
+      "Monitor files for edits and trigger execution",
+      "Watch for file edits and restart process"
+    ]
+  },
+  {
+    "id": "641735ea079e7d58ba866a03b71af365c06d8dab081c6457f9f08d495102f4e5",
+    "query": "Adds the listeners required when requesting data from the server.",
+    "alternatives": [
+      "Attach listeners for server data requests",
+      "Set up event listeners for server communication"
+    ]
+  },
+  {
+    "id": "641735ea079e7d58ba866a03b71af365c06d8dab081c6457f9f08d495102f4e5",
+    "query": "Register listeners for successful and failed server data requests.",
+    "alternatives": [
+      "Register success and error callbacks",
+      "Subscribe to server request callbacks"
+    ]
+  },
+  {
+    "id": "641735ea079e7d58ba866a03b71af365c06d8dab081c6457f9f08d495102f4e5",
+    "query": "Where can I subscribe a component to data arrival and request failure notifications?",
+    "alternatives": [
+      "Subscribe component to data notifications",
+      "Register for data arrival and request failure"
+    ]
+  },
+  {
+    "id": "641735ea079e7d58ba866a03b71af365c06d8dab081c6457f9f08d495102f4e5",
+    "query": "Attach callbacks for response delivery and errors associated with a particular UI instance.",
+    "alternatives": [
+      "Attach callbacks for UI response and errors",
+      "Register UI instance for response and error handling"
+    ]
+  },
+  {
+    "id": "f71693980ddfa57e0bb6435f5f9124e888ee2e3c8ce971e924c23f31444fdc41",
+    "query": "Transform token names to formats expected by Sassdoc for descriptions and aliases @param {Object} - token metadata",
+    "alternatives": [
+      "Convert token names to Sassdoc format for descriptions and aliases",
+      "Map token names to Sassdoc-compatible formats for documentation"
+    ]
+  },
+  {
+    "id": "f71693980ddfa57e0bb6435f5f9124e888ee2e3c8ce971e924c23f31444fdc41",
+    "query": "Convert token names in descriptions and aliases into Sassdoc-compatible notation.",
+    "alternatives": [
+      "Convert token names to Sassdoc format",
+      "Transform token names into Sassdoc-compatible notation"
+    ]
+  },
+  {
+    "id": "f71693980ddfa57e0bb6435f5f9124e888ee2e3c8ce971e924c23f31444fdc41",
+    "query": "How can I make design-token references use the naming format expected by Sassdoc?",
+    "alternatives": [
+      "Convert design-token references to Sassdoc naming format",
+      "How to align design-token naming with Sassdoc expectations"
+    ]
+  },
+  {
+    "id": "f71693980ddfa57e0bb6435f5f9124e888ee2e3c8ce971e924c23f31444fdc41",
+    "query": "Rewrite symbolic design identifiers in documentation metadata into the required stylesheet notation.",
+    "alternatives": [
+      "Transform design identifiers to stylesheet notation",
+      "Rewrite design metadata to match stylesheet syntax"
+    ]
+  },
+  {
+    "id": "9a41215bc2268e95721a9fd2fe9f146dc8481a1939e29199e56c6f81772152c1",
+    "query": "processes a single child of the batch",
+    "alternatives": [
+      "process one child from batch",
+      "handle a single child in batch processing"
+    ]
+  },
+  {
+    "id": "9a41215bc2268e95721a9fd2fe9f146dc8481a1939e29199e56c6f81772152c1",
+    "query": "Process one child of a batched SQL query tree.",
+    "alternatives": [
+      "Process individual SQL query tree child",
+      "Handle single child in batched SQL query"
+    ]
+  },
+  {
+    "id": "9a41215bc2268e95721a9fd2fe9f146dc8481a1939e29199e56c6f81772152c1",
+    "query": "How do I handle a child relationship when resolving batched database results?",
+    "alternatives": [
+      "Resolve child relationships in batched SQL results",
+      "Manage child relationships in batched database queries"
+    ]
+  },
+  {
+    "id": "9a41215bc2268e95721a9fd2fe9f146dc8481a1939e29199e56c6f81772152c1",
+    "query": "Traverse a nested relation and resolve its portion of grouped retrieval work.",
+    "alternatives": [
+      "Traverse nested relations in grouped retrieval",
+      "Resolve nested relations in grouped query results"
+    ]
+  },
+  {
+    "id": "ce5bd7a341036470e917048acb05eb5cc06f662856bc9f7f3c374089989a91e7",
+    "query": "Based heavily on the abstract 'Quote'/'QuoteJSONString' operation from ECMA-262 (24.3.2.2), but augmented for a few select characters (e.g. lineSeparator, paragraphSeparator, nextLine) Note that this doesn't actually wrap the input in double quotes.",
+    "alternatives": [
+      "Implement quote operation similar to ECMA-262's QuoteJSONString with additional characters",
+      "Create a quote function that handles specific characters like lineSeparator and paragraphSeparator"
+    ]
+  },
+  {
+    "id": "ce5bd7a341036470e917048acb05eb5cc06f662856bc9f7f3c374089989a91e7",
+    "query": "Escape a string according to JSON quoting rules with extra Unicode separators, without adding quotes.",
+    "alternatives": [
+      "Escape string with JSON Unicode separators",
+      "Format string for JSON with Unicode escaping"
+    ]
+  },
+  {
+    "id": "ce5bd7a341036470e917048acb05eb5cc06f662856bc9f7f3c374089989a91e7",
+    "query": "How can I make text safe for the inside of a JSON string without surrounding it with quotation marks?",
+    "alternatives": [
+      "Make text safe for JSON string without quotes",
+      "Escape text for JSON without surrounding quotes"
+    ]
+  },
+  {
+    "id": "ce5bd7a341036470e917048acb05eb5cc06f662856bc9f7f3c374089989a91e7",
+    "query": "Replace special characters with their encoded representations while leaving off the enclosing delimiters.",
+    "alternatives": [
+      "Encode special characters without delimiters",
+      "Replace special characters without enclosing quotes"
+    ]
+  },
+  {
+    "id": "4dd23c947f7e9d1390423689b6c55456c3abf397d5c300b8f6ecd033ef297b6d",
+    "query": "Define new wrapper class. @param {Function} BaseEvent The base wrapper class. @param {Object} proto The prototype of the original event. @returns {Function} The defined wrapper class.",
+    "alternatives": [
+      "Create a wrapper class for an event",
+      "Define a new class that wraps an existing event class"
+    ]
+  },
+  {
+    "id": "4dd23c947f7e9d1390423689b6c55456c3abf397d5c300b8f6ecd033ef297b6d",
+    "query": "Define a new event wrapper class extending a base wrapper and exposing original event members.",
+    "alternatives": [
+      "Create a new event wrapper class that extends a base wrapper and exposes original event members.",
+      "How to create an event wrapper class that inherits from a base wrapper and exposes original event members?"
+    ]
+  },
+  {
+    "id": "4dd23c947f7e9d1390423689b6c55456c3abf397d5c300b8f6ecd033ef297b6d",
+    "query": "How do I create an event wrapper that inherits existing behavior and forwards additional properties?",
+    "alternatives": [
+      "Create an event wrapper that inherits existing behavior and forwards additional properties.",
+      "How to create an event wrapper that inherits existing behavior and forwards additional properties?"
+    ]
+  },
+  {
+    "id": "4dd23c947f7e9d1390423689b6c55456c3abf397d5c300b8f6ecd033ef297b6d",
+    "query": "Build a derived adapter that exposes members from the underlying notification object.",
+    "alternatives": [
+      "How to build a derived adapter that exposes members from the underlying notification object?"
+    ]
+  },
+  {
+    "id": "591ce088dad09681131f619ef69d7cbc608191b6eb441d04baf525bccaa59ee0",
+    "query": "Computes current device orientation quaternion from device orientation API Tait-Bryan angles. @private @param {Number} alpha - Alpha angle (in degrees) @param {Number} beta - Beta angle (in degrees) @param {Number} gamma - Gamma angle (in degrees)",
+    "alternatives": [
+      "Convert Tait-Bryan angles to quaternion for device orientation",
+      "Get device orientation quaternion from Tait-Bryan angles"
+    ]
+  },
+  {
+    "id": "591ce088dad09681131f619ef69d7cbc608191b6eb441d04baf525bccaa59ee0",
+    "query": "Calculate the device orientation quaternion from Tait-Bryan angles with world and screen corrections.",
+    "alternatives": [
+      "Calculate device orientation quaternion from Tait-Bryan angles with world and screen corrections.",
+      "How to calculate device orientation quaternion from Tait-Bryan angles with world and screen corrections?"
+    ]
+  },
+  {
+    "id": "591ce088dad09681131f619ef69d7cbc608191b6eb441d04baf525bccaa59ee0",
+    "query": "How can I turn the phone's alpha, beta and gamma readings into an orientation that accounts for screen rotation?",
+    "alternatives": [
+      "Convert phone's alpha, beta, and gamma readings into orientation accounting for screen rotation.",
+      "How to convert phone's alpha, beta, and gamma readings into orientation accounting for screen rotation?"
+    ]
+  },
+  {
+    "id": "591ce088dad09681131f619ef69d7cbc608191b6eb441d04baf525bccaa59ee0",
+    "query": "Represent handset attitude as a four-component rotation adjusted for display and reference frame.",
+    "alternatives": [
+      "How to represent handset attitude as a four-component rotation adjusted for display and reference frame?"
+    ]
+  },
+  {
+    "id": "bf0a01df810e170ed59b40932d7ed202ce0f8fb217d7cc81a85ee9875c102ec4",
+    "query": "Remove a button provided its id",
+    "alternatives": [
+      "Remove button by ID",
+      "Delete button based on its identifier"
+    ]
+  },
+  {
+    "id": "bf0a01df810e170ed59b40932d7ed202ce0f8fb217d7cc81a85ee9875c102ec4",
+    "query": "Remove a button with the specified identifier.",
+    "alternatives": [
+      "How to remove a button with the specified identifier from the UI?"
+    ]
+  },
+  {
+    "id": "bf0a01df810e170ed59b40932d7ed202ce0f8fb217d7cc81a85ee9875c102ec4",
+    "query": "How do I delete a particular button from the current collection using its ID?",
+    "alternatives": [
+      "Delete a particular button from the current collection using its ID.",
+      "How to delete a particular button from the current collection using its ID?"
+    ]
+  },
+  {
+    "id": "bf0a01df810e170ed59b40932d7ed202ce0f8fb217d7cc81a85ee9875c102ec4",
+    "query": "Discard one matching UI control and refresh the remaining controls.",
+    "alternatives": [
+      "Remove a UI control and refresh the remaining elements",
+      "Remove a UI control and update the rest of the interface"
+    ]
+  },
+  {
+    "id": "d96024408b96e7e2a6988eb63897905601779032be1bfa8e002f35a5b5283a80",
+    "query": "Exclude a value from a \"normal\" facet @method @param {string} facet attribute to apply the exclusion on @param {string} value value of the attribute (will be converted to string)",
+    "alternatives": [
+      "Exclude value from normal facet",
+      "Remove value from a facet filter"
+    ]
+  },
+  {
+    "id": "d96024408b96e7e2a6988eb63897905601779032be1bfa8e002f35a5b5283a80",
+    "query": "Exclude a specified value from a conjunctive search facet.",
+    "alternatives": [
+      "Exclude a value from a conjunctive facet search",
+      "Remove a value from a conjunction-based search filter"
+    ]
+  },
+  {
+    "id": "d96024408b96e7e2a6988eb63897905601779032be1bfa8e002f35a5b5283a80",
+    "query": "How can I filter out a value from an ordinary faceted search attribute?",
+    "alternatives": [
+      "Filter out a value from a faceted search attribute",
+      "Exclude a specific value from a standard faceted search"
+    ]
+  },
+  {
+    "id": "d96024408b96e7e2a6988eb63897905601779032be1bfa8e002f35a5b5283a80",
+    "query": "Add a negative constraint for a selected category member in an AND-style filter.",
+    "alternatives": [
+      "Add a negative filter for a selected category member",
+      "Apply a negative constraint to a selected category in an AND filter"
+    ]
+  },
+  {
+    "id": "e53eacb629fa20e9a8b6b2466e0365e8eb5b09856dfbcfa9a77f40b0fdbb29f7",
+    "query": "(public) this^e % m (HAC 14.85)",
+    "alternatives": []
+  },
+  {
+    "id": "e53eacb629fa20e9a8b6b2466e0365e8eb5b09856dfbcfa9a77f40b0fdbb29f7",
+    "query": "Compute modular exponentiation for a big integer.",
+    "alternatives": [
+      "Perform modular exponentiation on a large integer",
+      "Calculate modular exponentiation for big numbers"
+    ]
+  },
+  {
+    "id": "e53eacb629fa20e9a8b6b2466e0365e8eb5b09856dfbcfa9a77f40b0fdbb29f7",
+    "query": "How do I calculate a large number raised to a power modulo another number efficiently?",
+    "alternatives": [
+      "Efficiently compute a large number raised to a power modulo another number",
+      "Calculate large exponent modulo efficiently"
+    ]
+  },
+  {
+    "id": "e53eacb629fa20e9a8b6b2466e0365e8eb5b09856dfbcfa9a77f40b0fdbb29f7",
+    "query": "Find the remainder of repeated multiplication by a base using an efficient exponentiation algorithm.",
+    "alternatives": [
+      "Compute modular exponentiation efficiently for large numbers",
+      "Use an efficient algorithm to calculate repeated multiplication modulo"
+    ]
+  },
+  {
+    "id": "e24fccb71fabb6b0bfa2ee3ae4fb01a287321e0fe10b43622dce661d21f009a7",
+    "query": "Helper function to compare two matches to determine which is better. Matches are first ordered by kind (so all prefix matches always beat all substring matches). Then, if the match is a camel case match, the relative weights of the match are used to determine which is better (with a greater weight being better). Then if the match is of the same type, then a case sensitive match is considered better than an insensitive one.",
+    "alternatives": [
+      "Compare matches based on type and weight",
+      "Determine better match between two matches"
+    ]
+  },
+  {
+    "id": "e24fccb71fabb6b0bfa2ee3ae4fb01a287321e0fe10b43622dce661d21f009a7",
+    "query": "Rank two search matches by match kind, camel-case weight and case sensitivity.",
+    "alternatives": [
+      "Rank search results by match type, camel case, and case sensitivity",
+      "Sort search matches based on match kind, camel-case weight, and case sensitivity"
+    ]
+  },
+  {
+    "id": "e24fccb71fabb6b0bfa2ee3ae4fb01a287321e0fe10b43622dce661d21f009a7",
+    "query": "How do I decide which text match is better, preferring prefixes and exact capitalization?",
+    "alternatives": [
+      "How to prioritize text matches based on prefixes and exact capitalization",
+      "Determine the best text match by giving preference to prefixes and exact capitalization"
+    ]
+  },
+  {
+    "id": "e24fccb71fabb6b0bfa2ee3ae4fb01a287321e0fe10b43622dce661d21f009a7",
+    "query": "Order competing text hits by match category, naming-pattern strength and letter-case fidelity.",
+    "alternatives": [
+      "Sort text matches by category, naming pattern strength, and case accuracy",
+      "Order text matches according to their category, naming pattern strength, and letter-case fidelity"
+    ]
+  },
+  {
+    "id": "3f8cc53f181005fe85bddc88836e9798ffc579afd2df453158d86f3acc54724b",
+    "query": "Checks a type reference node as an expression.",
+    "alternatives": [
+      "Check type reference node as expression",
+      "Validate type reference node in expression context"
+    ]
+  },
+  {
+    "id": "3f8cc53f181005fe85bddc88836e9798ffc579afd2df453158d86f3acc54724b",
+    "query": "Check a type reference syntax node as an expression.",
+    "alternatives": [
+      "Check if a type reference syntax node is used as an expression",
+      "Verify if a type reference syntax node is treated as an expression"
+    ]
+  },
+  {
+    "id": "3f8cc53f181005fe85bddc88836e9798ffc579afd2df453158d86f3acc54724b",
+    "query": "Where does the compiler resolve a type reference for use as a runtime value?",
+    "alternatives": [
+      "Where does the compiler resolve type references for runtime use",
+      "Determine the runtime resolution location of type references"
+    ]
+  },
+  {
+    "id": "3f8cc53f181005fe85bddc88836e9798ffc579afd2df453158d86f3acc54724b",
+    "query": "Identify compile-time type aliases that refer to actual runtime symbols.",
+    "alternatives": [
+      "Find compile-time type aliases that correspond to runtime symbols",
+      "Identify type aliases defined at compile time that refer to runtime symbols"
+    ]
+  },
+  {
+    "id": "5ecb6e22e2963b1bc720e410ed51cef9cdbdc963f3e9979da7ded68933245d96",
+    "query": "Gets the requested texture (a PIXI.Texture) via its path @method _getTexture @private @param {RenderPixi} render @param {string} imagePath @return {PIXI.Texture} texture",
+    "alternatives": [
+      "Retrieve texture from image path in PIXI",
+      "Get PIXI texture using image path"
+    ]
+  },
+  {
+    "id": "5ecb6e22e2963b1bc720e410ed51cef9cdbdc963f3e9979da7ded68933245d96",
+    "query": "Retrieve a PIXI texture by image path, creating and caching it if needed.",
+    "alternatives": [
+      "Get a PIXI texture by image path, creating and caching it if necessary",
+      "Retrieve a PIXI texture from an image path, creating and caching it if needed"
+    ]
+  },
+  {
+    "id": "5ecb6e22e2963b1bc720e410ed51cef9cdbdc963f3e9979da7ded68933245d96",
+    "query": "How can I load an image texture only once and reuse it on later requests?",
+    "alternatives": [
+      "Load an image texture once and reuse it on subsequent requests",
+      "How to load an image texture only once and reuse it later"
+    ]
+  },
+  {
+    "id": "5ecb6e22e2963b1bc720e410ed51cef9cdbdc963f3e9979da7ded68933245d96",
+    "query": "Fetch a renderable bitmap asset from a resource location using a memoized lookup.",
+    "alternatives": [
+      "Fetch a bitmap asset from a resource location using memoized lookup",
+      "Get a renderable bitmap asset from a resource location with memoization"
+    ]
+  },
+  {
+    "id": "0f195029a53f335ac5b1f55ccfca35740b45e8438f9859516f43fbe7b871019d",
+    "query": "Adds a refinement on a disjunctive facet. @method @param {string} facet attribute to apply the faceting on @param {string} value value of the attribute (will be converted to string)",
+    "alternatives": [
+      "Add disjunctive facet refinement",
+      "Refine a disjunctive facet with attribute and value"
+    ]
+  },
+  {
+    "id": "0f195029a53f335ac5b1f55ccfca35740b45e8438f9859516f43fbe7b871019d",
+    "query": "Add a refinement value to a disjunctive facet.",
+    "alternatives": [
+      "Add refinement value to disjunctive facet",
+      "How to add a refinement value to a disjunctive facet"
+    ]
+  },
+  {
+    "id": "0f195029a53f335ac5b1f55ccfca35740b45e8438f9859516f43fbe7b871019d",
+    "query": "How do I select another value in an OR-based search facet?",
+    "alternatives": [
+      "Select another value in OR-based search facet",
+      "How to select another value in an OR-based search facet"
+    ]
+  },
+  {
+    "id": "0f195029a53f335ac5b1f55ccfca35740b45e8438f9859516f43fbe7b871019d",
+    "query": "Include an additional permitted category member in an alternative-based filter.",
+    "alternatives": [
+      "Add permitted category member to alternative-based filter",
+      "How to include an additional permitted category member in an alternative-based filter"
+    ]
+  },
+  {
+    "id": "b07c062a6dbd824001c1f48ef7f555460472b0cb4aad2053651717893340e0cd",
+    "query": "getSemanticDiagnostiscs return array of Diagnostics. If '-d' is not enabled, only report semantic errors If '-d' enabled, report both semantic and emitter errors",
+    "alternatives": [
+      "getSemanticDiagnostics returns diagnostics array",
+      "semantic diagnostics include emitter errors when -d is enabled"
+    ]
+  },
+  {
+    "id": "b07c062a6dbd824001c1f48ef7f555460472b0cb4aad2053651717893340e0cd",
+    "query": "Return semantic diagnostics for a file, including declaration emit errors when enabled.",
+    "alternatives": [
+      "Return semantic diagnostics for a file with declaration emit errors",
+      "How to return semantic diagnostics for a file including declaration emit errors"
+    ]
+  },
+  {
+    "id": "b07c062a6dbd824001c1f48ef7f555460472b0cb4aad2053651717893340e0cd",
+    "query": "How can I get the compiler's meaning-related errors for one source file rather than the entire project?",
+    "alternatives": [
+      "Get compiler's meaning-related errors for a single file",
+      "How to retrieve compiler's meaning-related errors for one source file"
+    ]
+  },
+  {
+    "id": "b07c062a6dbd824001c1f48ef7f555460472b0cb4aad2053651717893340e0cd",
+    "query": "Collect type-checking problems for a document and include declaration-generation issues when requested.",
+    "alternatives": [
+      "Collect type-checking problems for a document with declaration issues",
+      "How to collect type-checking problems for a document including declaration-generation issues"
+    ]
+  },
+  {
+    "id": "190845c8967907f8410880fd12c5869a7a2c9b6ba15313a7519351e9c9b77a5e",
+    "query": "Parse the Accept-Charset header.",
+    "alternatives": [
+      "Parse Accept-Charset header",
+      "How to parse the Accept-Charset HTTP header"
+    ]
+  },
+  {
+    "id": "190845c8967907f8410880fd12c5869a7a2c9b6ba15313a7519351e9c9b77a5e",
+    "query": "Parse an HTTP Accept-Charset header into valid charset entries.",
+    "alternatives": [
+      "Parse HTTP Accept-Charset header into valid charset entries",
+      "How to parse an HTTP Accept-Charset header into valid charset entries"
+    ]
+  },
+  {
+    "id": "190845c8967907f8410880fd12c5869a7a2c9b6ba15313a7519351e9c9b77a5e",
+    "query": "How do I read the character encodings a client says it accepts?",
+    "alternatives": [
+      "Read client's accepted character encodings",
+      "How to read the character encodings a client says it accepts"
+    ]
+  },
+  {
+    "id": "190845c8967907f8410880fd12c5869a7a2c9b6ba15313a7519351e9c9b77a5e",
+    "query": "Interpret the comma-separated list of acceptable text encodings in an HTTP request.",
+    "alternatives": [
+      "Parse comma-separated text encodings from HTTP request",
+      "Convert HTTP request's text encodings list into usable format"
+    ]
+  },
+  {
+    "id": "bb1aeaf7be06301ef95b876e91f3d30192ef74520cc8fa71a4b6d58c34dfacad",
+    "query": "A rail is used to show accompanying content outside the boundaries of the main view of a site.",
+    "alternatives": [
+      "Rail for out-of-bound content",
+      "Show additional content outside main view"
+    ]
+  },
+  {
+    "id": "bb1aeaf7be06301ef95b876e91f3d30192ef74520cc8fa71a4b6d58c34dfacad",
+    "query": "Render a rail for supplementary content beside the main site view.",
+    "alternatives": [
+      "Create a rail for additional content next to main view",
+      "Add supplementary content rail beside main site layout"
+    ]
+  },
+  {
+    "id": "bb1aeaf7be06301ef95b876e91f3d30192ef74520cc8fa71a4b6d58c34dfacad",
+    "query": "How do I display supporting material outside the main page column?",
+    "alternatives": [
+      "Show supporting material in a separate column",
+      "Display additional content outside main page column"
+    ]
+  },
+  {
+    "id": "bb1aeaf7be06301ef95b876e91f3d30192ef74520cc8fa71a4b6d58c34dfacad",
+    "query": "Place auxiliary information in a lateral region of a web layout.",
+    "alternatives": [
+      "Place auxiliary info in a sidebar of web layout",
+      "Add lateral region for extra information in layout"
+    ]
+  },
+  {
+    "id": "4158695b77bc780e8046baa7e8e0e7b0afc7350bdc98443141e72fda6916fd28",
+    "query": "Operations are used to wrap changes in such a way that each change won't have to update the cursor and display (which would be awkward, slow, and error-prone), but instead updates are batched and then all combined and executed at once.",
+    "alternatives": [
+      "Batch updates to avoid frequent DOM changes",
+      "Wrap changes to batch updates and execute them together"
+    ]
+  },
+  {
+    "id": "4158695b77bc780e8046baa7e8e0e7b0afc7350bdc98443141e72fda6916fd28",
+    "query": "Start an editor operation that batches changes and delays display updates.",
+    "alternatives": [
+      "Begin batch editing mode with delayed updates",
+      "Start editor operation that groups changes"
+    ]
+  },
+  {
+    "id": "4158695b77bc780e8046baa7e8e0e7b0afc7350bdc98443141e72fda6916fd28",
+    "query": "How can I group multiple editor changes so the cursor and screen are refreshed only once?",
+    "alternatives": [
+      "Group multiple edits for single refresh",
+      "Batch editor changes to refresh once"
+    ]
+  },
+  {
+    "id": "4158695b77bc780e8046baa7e8e0e7b0afc7350bdc98443141e72fda6916fd28",
+    "query": "Open a transaction-like scope that accumulates document modifications before repainting.",
+    "alternatives": [
+      "Start transaction scope for document changes",
+      "Create editing scope that accumulates changes"
+    ]
+  },
+  {
+    "id": "fbda8ae624e1f5f3b589e329a969425f5d8f9e78e51b0d930b761f60e5253a18",
+    "query": "Returns a list of plugins which the given plugin depends on, for which it is the only dependent. In other words, if the given plugin were deleted, these dangling dependencies should be deleted too.",
+    "alternatives": [
+      "Find plugins with no other dependents",
+      "Get plugins that are only dependent on the given plugin"
+    ]
+  },
+  {
+    "id": "fbda8ae624e1f5f3b589e329a969425f5d8f9e78e51b0d930b761f60e5253a18",
+    "query": "Find plugin dependencies that would become orphaned if the specified plugin were removed.",
+    "alternatives": [
+      "Identify orphaned plugins from dependency list",
+      "Find plugins that would be orphaned if specified plugin is removed"
+    ]
+  },
+  {
+    "id": "fbda8ae624e1f5f3b589e329a969425f5d8f9e78e51b0d930b761f60e5253a18",
+    "query": "How do I identify dependencies that no other installed plugin needs before uninstalling one?",
+    "alternatives": [
+      "Find unused dependencies before uninstalling a plugin",
+      "Identify dependencies not required by other plugins before removal"
+    ]
+  },
+  {
+    "id": "fbda8ae624e1f5f3b589e329a969425f5d8f9e78e51b0d930b761f60e5253a18",
+    "query": "Determine which supporting extensions can be discarded because they have no remaining consumers.",
+    "alternatives": [
+      "Find unused extensions with no remaining users",
+      "Determine extensions that can be removed as they are no longer needed"
+    ]
+  },
+  {
+    "id": "b3dd42023f9660c241ef0272287c9cb968c2666b17b77214b5a7b1383324959b",
+    "query": "Un-assign drop event from DOM nodes @function",
+    "alternatives": [
+      "Remove drop event from DOM",
+      "Unbind drop event handler"
+    ]
+  },
+  {
+    "id": "b3dd42023f9660c241ef0272287c9cb968c2666b17b77214b5a7b1383324959b",
+    "query": "Detach drag-and-drop event handlers from DOM nodes.",
+    "alternatives": [
+      "Remove drag-and-drop event listeners from DOM elements",
+      "Detach event handlers for drag-and-drop from nodes"
+    ]
+  },
+  {
+    "id": "b3dd42023f9660c241ef0272287c9cb968c2666b17b77214b5a7b1383324959b",
+    "query": "How do I disable the drop handling previously attached to an element or a group of elements?",
+    "alternatives": [
+      "Disable previously attached drop handlers on elements",
+      "Remove drop event handlers from elements"
+    ]
+  },
+  {
+    "id": "b3dd42023f9660c241ef0272287c9cb968c2666b17b77214b5a7b1383324959b",
+    "query": "Unsubscribe page nodes from drag arrival, hover and release notifications.",
+    "alternatives": [
+      "Unsubscribe nodes from drag events",
+      "Remove drag event subscriptions from page nodes"
+    ]
+  },
+  {
+    "id": "b65b78a49ec1deb5c048fcadb9115851c2a05baf2ff8ab01e9388324b8f6bca4",
+    "query": "Return list of type parameters with duplicates removed (duplicate identifier errors are generated in the actual type checking functions).",
+    "alternatives": [
+      "Remove duplicate type parameters",
+      "Get unique type parameters list"
+    ]
+  },
+  {
+    "id": "b65b78a49ec1deb5c048fcadb9115851c2a05baf2ff8ab01e9388324b8f6bca4",
+    "query": "Return the distinct declared type parameters without duplicates.",
+    "alternatives": [
+      "Get distinct type parameters from a declaration",
+      "Extract unique type parameters from a declaration"
+    ]
+  },
+  {
+    "id": "b65b78a49ec1deb5c048fcadb9115851c2a05baf2ff8ab01e9388324b8f6bca4",
+    "query": "How do I collect a declaration's generic parameters without repeating the same type?",
+    "alternatives": [
+      "Collect unique generic parameters from a declaration",
+      "Extract non-repeating type parameters from a declaration"
+    ]
+  },
+  {
+    "id": "b65b78a49ec1deb5c048fcadb9115851c2a05baf2ff8ab01e9388324b8f6bca4",
+    "query": "Build a unique collection of generic placeholders from declaration syntax.",
+    "alternatives": [
+      "Create a unique collection of generic placeholders from syntax",
+      "Extract distinct generic placeholders from declaration syntax"
+    ]
+  },
+  {
+    "id": "24a49e6f79811f50c67a350d58c4ea0006692bf68c8844a51069fc2c0fc6d798",
+    "query": "Get row or rows that matched the given condition(s) in WHERE argument @param {string} FirstArgument Table name @param {string} SecondArgument Location of the database file (Optional) @param {object} ThirdArgument Collection of conditions to be met ``` { key1: value1, key2: value2, ... } ```",
+    "alternatives": [
+      "Query database for rows matching conditions",
+      "Get rows from table with given conditions"
+    ]
+  },
+  {
+    "id": "24a49e6f79811f50c67a350d58c4ea0006692bf68c8844a51069fc2c0fc6d798",
+    "query": "Retrieve table rows satisfying the supplied WHERE conditions.",
+    "alternatives": [
+      "Filter table rows based on WHERE conditions",
+      "Find table rows that match specified conditions"
+    ]
+  },
+  {
+    "id": "24a49e6f79811f50c67a350d58c4ea0006692bf68c8844a51069fc2c0fc6d798",
+    "query": "How can I fetch records from a JSON database using several field-value conditions?",
+    "alternatives": [
+      "Fetch JSON records with multiple field-value conditions",
+      "How to retrieve JSON data using multiple field-value filters"
+    ]
+  },
+  {
+    "id": "24a49e6f79811f50c67a350d58c4ea0006692bf68c8844a51069fc2c0fc6d798",
+    "query": "Select stored entries that satisfy a set of attribute equality constraints.",
+    "alternatives": [
+      "Select entries matching attribute equality constraints",
+      "Find stored entries that meet attribute equality criteria"
+    ]
+  },
+  {
+    "id": "47c2e1e80df032cb2e89d95054b9ecaadbf61523ce7656128f4d845347f40591",
+    "query": "A placeholder can contain have lines of text.",
+    "alternatives": [
+      "Find placeholder with multiple text lines",
+      "How to have a placeholder with multiple lines of text"
+    ]
+  },
+  {
+    "id": "47c2e1e80df032cb2e89d95054b9ecaadbf61523ce7656128f4d845347f40591",
+    "query": "Render a text line inside a placeholder component.",
+    "alternatives": [
+      "Insert text line into placeholder component",
+      "Display text line within a placeholder component"
+    ]
+  },
+  {
+    "id": "47c2e1e80df032cb2e89d95054b9ecaadbf61523ce7656128f4d845347f40591",
+    "query": "How can I show a skeleton loading line with a configurable length?",
+    "alternatives": [
+      "Show configurable length skeleton loading line",
+      "How to create a skeleton line with adjustable length"
+    ]
+  },
+  {
+    "id": "47c2e1e80df032cb2e89d95054b9ecaadbf61523ce7656128f4d845347f40591",
+    "query": "Display a horizontal dummy text strip while actual content is unavailable.",
+    "alternatives": [
+      "Show horizontal dummy text strip during loading",
+      "Display dummy text strip while content is loading"
+    ]
+  },
+  {
+    "id": "140dd62adcb29afa275f264886e84785a00448af5b43daab561466188125d018",
+    "query": "This executes only when we're leaving the Program node. At that time, we check whether the \"missing pragma on top\" error has already been reported or not. If not, we proceed to report it here. This happens when there are no pragma statements in the entire file. If there is one (but not on top of file), it gets reported by inspectPragmaStatement(). NOTE: A Pragma dir must exist at absolute top, even before pragma experimental.",
+    "alternatives": [
+      "Report missing pragma on top error when leaving Program node",
+      "How to report missing pragma on top error when exiting Program node"
+    ]
+  },
+  {
+    "id": "140dd62adcb29afa275f264886e84785a00448af5b43daab561466188125d018",
+    "query": "Report a missing top-of-file pragma when leaving the Program node if it has not already been reported.",
+    "alternatives": [
+      "Report missing top-of-file pragma on Program node exit",
+      "Detect missing pragma at start of file when leaving Program node"
+    ]
+  },
+  {
+    "id": "140dd62adcb29afa275f264886e84785a00448af5b43daab561466188125d018",
+    "query": "How can a linter detect that a file lacks a required pragma at the very beginning?",
+    "alternatives": [
+      "Detect missing required pragma at start of file",
+      "How to check for missing required pragma at file beginning"
+    ]
+  },
+  {
+    "id": "140dd62adcb29afa275f264886e84785a00448af5b43daab561466188125d018",
+    "query": "On exiting the syntax root, flag the absence of the mandatory leading compiler directive without duplicating a warning.",
+    "alternatives": [
+      "Flag missing compiler directive on syntax root exit without duplicate warning",
+      "Detect missing mandatory leading compiler directive when exiting syntax root"
+    ]
+  },
+  {
+    "id": "7434b6a67d403c1a4cd89311899dec1dd059220b361559f49f5ff1158909fd0c",
+    "query": "A list item can contain an icon.",
+    "alternatives": [
+      "List item with icon",
+      "Add an icon to a list item"
+    ]
+  },
+  {
+    "id": "7434b6a67d403c1a4cd89311899dec1dd059220b361559f49f5ff1158909fd0c",
+    "query": "Render an icon as part of a list item.",
+    "alternatives": [
+      "Show icon in list item",
+      "Display icon alongside list item"
+    ]
+  },
+  {
+    "id": "7434b6a67d403c1a4cd89311899dec1dd059220b361559f49f5ff1158909fd0c",
+    "query": "How do I put a vertically aligned symbol next to an entry in a list?",
+    "alternatives": [
+      "Align symbol vertically next to list entry",
+      "Place vertically aligned symbol beside list item"
+    ]
+  },
+  {
+    "id": "7434b6a67d403c1a4cd89311899dec1dd059220b361559f49f5ff1158909fd0c",
+    "query": "Display a pictogram alongside an enumerated UI entry.",
+    "alternatives": [
+      "Show pictogram with enumerated UI entry",
+      "Display icon next to numbered list item"
+    ]
+  },
+  {
+    "id": "500a61dbcacd89582e8fd5bca73466445ba97c15e610e74357c6b62a861c4731",
+    "query": "/* Algo to calculate position 1. center position for popup content : the center of the trigger will be the center of the content content so the popup content position will be like this : top => the y of the center for the trigger element : trigger.top + trigger.height/2 left => the x of the center for the trigger element : trigger.left + trigger.width/2 2. translate position according to the first position attribute passed in the function argument for example : position = 'left top' we need to handle the first argument in the position: 'left' => that's mean we need to translate the popup content according to the X axis by - content.width/2 3.translate position according to the first position attribute passed in the function argument for example : position = 'left top' the second argument 'top' => translate popup content by + content.height*4/5 4. check if calculated position is going out of bounds of wrapper box or not. If yes repeat 1-3 for next position enum. By default wrapper box is window element",
+    "alternatives": [
+      "Calculate popup position based on trigger element",
+      "Determine popup position using trigger and content dimensions"
+    ]
+  },
+  {
+    "id": "500a61dbcacd89582e8fd5bca73466445ba97c15e610e74357c6b62a861c4731",
+    "query": "Calculate popup coordinates from the trigger and content bounds, alignment and offsets.",
+    "alternatives": [
+      "Calculate popup position based on trigger and content",
+      "Determine popup coordinates from trigger and content"
+    ]
+  },
+  {
+    "id": "500a61dbcacd89582e8fd5bca73466445ba97c15e610e74357c6b62a861c4731",
+    "query": "How do I figure out where a popup should appear relative to the element that opened it?",
+    "alternatives": [
+      "Find popup position relative to trigger element",
+      "Calculate popup location based on trigger element"
+    ]
+  },
+  {
+    "id": "500a61dbcacd89582e8fd5bca73466445ba97c15e610e74357c6b62a861c4731",
+    "query": "Compute an overlay's screen location from anchor geometry, placement preference and spacing.",
+    "alternatives": [
+      "Compute overlay position from anchor geometry",
+      "Determine overlay location based on anchor placement"
+    ]
+  },
+  {
+    "id": "a1332eacda0ca40a0d0710e71779098960cbceb2967e76bbdd96d2d896d5cd0f",
+    "query": "a function for data manipulation AFTER its nested. this is only necessary when using the SQL pagination we have to interpret the slice that comes back and generate the Connection Object type",
+    "alternatives": [
+      "Data manipulation after nested query",
+      "Process SQL slice results into Connection Object"
+    ]
+  },
+  {
+    "id": "a1332eacda0ca40a0d0710e71779098960cbceb2967e76bbdd96d2d896d5cd0f",
+    "query": "Convert nested paginated SQL results into GraphQL connection objects.",
+    "alternatives": [
+      "Convert paginated SQL results to GraphQL connections",
+      "Transform nested paginated SQL data into GraphQL connection objects"
+    ]
+  },
+  {
+    "id": "a1332eacda0ca40a0d0710e71779098960cbceb2967e76bbdd96d2d896d5cd0f",
+    "query": "How can I transform the database slice into the connection structure expected by a paginated GraphQL field?",
+    "alternatives": [
+      "Convert database slice to GraphQL paginated connection structure",
+      "Transform database data into paginated GraphQL connection format"
+    ]
+  },
+  {
+    "id": "a1332eacda0ca40a0d0710e71779098960cbceb2967e76bbdd96d2d896d5cd0f",
+    "query": "Reshape nested result subsets into cursor-based API pagination records.",
+    "alternatives": [
+      "Reformat nested results for cursor-based pagination",
+      "Convert nested result subsets into cursor-based API pagination records"
+    ]
+  },
+  {
+    "id": "09e6f55fc06cf99cc1d09d879a17764896b51ef4a017ab4e2f16ed99db33b44a",
+    "query": "Current character is known to be a backslash. Check for Unicode escape of the form '\\uXXXX' and return code point value if valid Unicode escape is found. Otherwise return -1.",
+    "alternatives": [
+      "Check for Unicode escape sequence",
+      "Parse Unicode escape and return code point"
+    ]
+  },
+  {
+    "id": "09e6f55fc06cf99cc1d09d879a17764896b51ef4a017ab4e2f16ed99db33b44a",
+    "query": "Inspect a backslash-prefixed Unicode escape and return its value or minus one if invalid.",
+    "alternatives": [
+      "Parse backslash-prefixed Unicode escape and return value or -1 if invalid",
+      "Evaluate Unicode escape sequence and return its value or -1 on error"
+    ]
+  },
+  {
+    "id": "09e6f55fc06cf99cc1d09d879a17764896b51ef4a017ab4e2f16ed99db33b44a",
+    "query": "How do I peek at a four-digit Unicode escape without advancing the scanner?",
+    "alternatives": [
+      "Read four-digit Unicode escape without advancing scanner",
+      "Peek at Unicode escape sequence without consuming it"
+    ]
+  },
+  {
+    "id": "09e6f55fc06cf99cc1d09d879a17764896b51ef4a017ab4e2f16ed99db33b44a",
+    "query": "Recognize a hexadecimal character escape non-destructively and return its decoded number or a failure sentinel.",
+    "alternatives": [
+      "Decode hexadecimal character escape and return value or error",
+      "Non-destructively decode hexadecimal escape sequence and return number or failure"
+    ]
+  },
+  {
+    "id": "0069a0009b69ed4be8905cf0c59265e0711406aff3a3eebb5f243665a4539811",
+    "query": "Returns the list of all disjunctive facets refined @method @param {string} facet name of the attribute used for faceting @param {value} value value used for filtering",
+    "alternatives": [
+      "Get list of refined disjunctive facets",
+      "Retrieve refined facets based on attribute and value"
+    ]
+  },
+  {
+    "id": "0069a0009b69ed4be8905cf0c59265e0711406aff3a3eebb5f243665a4539811",
+    "query": "List the disjunctive facets that currently have refinements.",
+    "alternatives": [
+      "List facets with active disjunctive refinements",
+      "Identify disjunctive facets that have current refinements"
+    ]
+  },
+  {
+    "id": "0069a0009b69ed4be8905cf0c59265e0711406aff3a3eebb5f243665a4539811",
+    "query": "How do I find which OR-based search facets already have active filters?",
+    "alternatives": [
+      "Find OR-based facets with active filters",
+      "Determine which OR-based search facets have active filters"
+    ]
+  },
+  {
+    "id": "0069a0009b69ed4be8905cf0c59265e0711406aff3a3eebb5f243665a4539811",
+    "query": "Collect the alternative-selection categories constrained by current search settings.",
+    "alternatives": [
+      "Collect categories with active search constraints",
+      "Identify alternative-selection categories constrained by current search settings"
+    ]
+  },
+  {
+    "id": "dc808292420d6bec98d30a04c36383f5198025d070a1259a2f308190dc8ebe8e",
+    "query": "control active check & header check",
+    "alternatives": [
+      "control active and header check",
+      "check control active and header"
+    ]
+  },
+  {
+    "id": "dc808292420d6bec98d30a04c36383f5198025d070a1259a2f308190dc8ebe8e",
+    "query": "Check selected controls and update the header's partial-selection and related button state.",
+    "alternatives": [
+      "Update header's partial-selection and button state based on selected controls"
+    ]
+  },
+  {
+    "id": "dc808292420d6bec98d30a04c36383f5198025d070a1259a2f308190dc8ebe8e",
+    "query": "How do I reflect checked items in the group header and enable the appropriate action button?",
+    "alternatives": [
+      "Update group header and action button based on checked items",
+      "How to reflect checked items in the group header and enable the appropriate action button"
+    ]
+  },
+  {
+    "id": "dc808292420d6bec98d30a04c36383f5198025d070a1259a2f308190dc8ebe8e",
+    "query": "Synchronize a group's mixed-selection indicator and action availability with its chosen entries.",
+    "alternatives": [
+      "Sync group's mixed-selection indicator and action availability with selected entries"
+    ]
+  },
+  {
+    "id": "e536e4cedb4da3f97d420860e5df8c5e471b00652f1966079e551ea4887adc72",
+    "query": "Event handler for touch ends in IE / Edge. @private",
+    "alternatives": [
+      "touch end event handler for IE and Edge",
+      "handle touch end events in Internet Explorer and Edge"
+    ]
+  },
+  {
+    "id": "e536e4cedb4da3f97d420860e5df8c5e471b00652f1966079e551ea4887adc72",
+    "query": "Handle touch pointer release events in Internet Explorer or Edge.",
+    "alternatives": [
+      "Handle touch pointer release in Internet Explorer or Edge",
+      "How to handle touch pointer release events in Internet Explorer or Edge"
+    ]
+  },
+  {
+    "id": "e536e4cedb4da3f97d420860e5df8c5e471b00652f1966079e551ea4887adc72",
+    "query": "How do I clear tracked touch pointers when the last finger is lifted in older Microsoft browsers?",
+    "alternatives": [
+      "Clear tracked touch pointers when last finger is lifted in older Microsoft browsers",
+      "How to clear tracked touch pointers when the last finger is lifted in older Microsoft browsers"
+    ]
+  },
+  {
+    "id": "e536e4cedb4da3f97d420860e5df8c5e471b00652f1966079e551ea4887adc72",
+    "query": "Process the termination of a touchscreen contact and reset gesture state when none remain.",
+    "alternatives": [
+      "Process touchscreen contact termination and reset gesture state",
+      "How to process the termination of a touchscreen contact and reset gesture state"
+    ]
+  },
+  {
+    "id": "bdde7455b95560564d07f39a197510f098a8b4bc30a41d911ffd9ae40286e365",
+    "query": "Set up the mixin before the initial rendering occurs. Import methods from `ListenerMethods` and then make the call to `listenTo` with the arguments provided to the factory function",
+    "alternatives": [
+      "Setup mixin before rendering",
+      "Import ListenerMethods and call listenTo"
+    ]
+  },
+  {
+    "id": "bdde7455b95560564d07f39a197510f098a8b4bc30a41d911ffd9ae40286e365",
+    "query": "Initialize a listener mixin before rendering by importing its methods and subscribing to the given source.",
+    "alternatives": [
+      "Initialize listener mixin before rendering by importing methods and subscribing to source",
+      "How to initialize a listener mixin before rendering by importing its methods and subscribing to the given source"
+    ]
+  },
+  {
+    "id": "bdde7455b95560564d07f39a197510f098a8b4bc30a41d911ffd9ae40286e365",
+    "query": "How do I set up Reflux listening behavior before a component first renders?",
+    "alternatives": [
+      "Set up Reflux listening behavior before component first renders",
+      "How to set up Reflux listening behavior before a component first renders"
+    ]
+  },
+  {
+    "id": "bdde7455b95560564d07f39a197510f098a8b4bc30a41d911ffd9ae40286e365",
+    "query": "Install subscription helpers and attach an observer during UI initialization, rejecting conflicting members.",
+    "alternatives": [
+      "Install subscription helpers and attach observer during UI init, rejecting conflicting members",
+      "How to set up subscription helpers and observer during UI initialization while avoiding conflicting members"
+    ]
+  },
+  {
+    "id": "09662a168e85b6dd663f65e6dccbe882e9ef4519ea056f3df67a8a235a1d8487",
+    "query": "Gets platform details from a directory",
+    "alternatives": [
+      "Retrieve platform details from a directory",
+      "Get platform information from a directory structure"
+    ]
+  },
+  {
+    "id": "09662a168e85b6dd663f65e6dccbe882e9ef4519ea056f3df67a8a235a1d8487",
+    "query": "Retrieve Cordova platform details from a directory.",
+    "alternatives": [
+      "Get Cordova platform info from a directory",
+      "How to retrieve Cordova platform details from a directory"
+    ]
+  },
+  {
+    "id": "09662a168e85b6dd663f65e6dccbe882e9ef4519ea056f3df67a8a235a1d8487",
+    "query": "How can I read a local platform package to determine its name and version?",
+    "alternatives": [
+      "Read local platform package to get name and version",
+      "How to extract name and version from a local platform package"
+    ]
+  },
+  {
+    "id": "09662a168e85b6dd663f65e6dccbe882e9ef4519ea056f3df67a8a235a1d8487",
+    "query": "Identify a mobile build target and release from the package metadata at a filesystem location.",
+    "alternatives": [
+      "Find mobile build target and release from package metadata at filesystem location",
+      "How to identify mobile build target and release using package metadata from a filesystem location"
+    ]
+  },
+  {
+    "id": "f77034cc0e7c00025260c059173aa7b48e85095b4726610c895470808ce5aa91",
+    "query": "Succinct definitions of keyword token types",
+    "alternatives": [
+      "Definition of keyword token types",
+      "Brief explanation of keyword token types"
+    ]
+  },
+  {
+    "id": "f77034cc0e7c00025260c059173aa7b48e85095b4726610c895470808ce5aa91",
+    "query": "Define and register a keyword token type.",
+    "alternatives": [
+      "How to create a keyword token type and register it"
+    ]
+  },
+  {
+    "id": "f77034cc0e7c00025260c059173aa7b48e85095b4726610c895470808ce5aa91",
+    "query": "How do I create a token definition for a reserved word in a parser?",
+    "alternatives": [
+      "Create token definition for a reserved word in a parser",
+      "How to define a token for a reserved word in a parser"
+    ]
+  },
+  {
+    "id": "f77034cc0e7c00025260c059173aa7b48e85095b4726610c895470808ce5aa91",
+    "query": "Register a language's reserved lexeme as a distinct lexical category.",
+    "alternatives": [
+      "Register reserved lexeme as a distinct lexical category",
+      "How to register a language's reserved word as a separate lexical category"
+    ]
+  },
+  {
+    "id": "9ed136ad9dc7f609f0acfb3f01b677257619deb21d10a68c5ed896bb6dd0088a",
+    "query": "Require a brocfile via either ESM or TypeScript @param {String} brocfilePath The path to the brocfile",
+    "alternatives": [
+      "Require brocfile using ESM or TypeScript",
+      "How to require a brocfile via ESM or TypeScript"
+    ]
+  },
+  {
+    "id": "9ed136ad9dc7f609f0acfb3f01b677257619deb21d10a68c5ed896bb6dd0088a",
+    "query": "Load a Brocfile using ES modules or TypeScript support.",
+    "alternatives": [
+      "Load Brocfile with ES modules or TypeScript support",
+      "How to load a Brocfile using ES modules or TypeScript"
+    ]
+  },
+  {
+    "id": "9ed136ad9dc7f609f0acfb3f01b677257619deb21d10a68c5ed896bb6dd0088a",
+    "query": "How can I import a Broccoli build configuration that may be written in TypeScript?",
+    "alternatives": [
+      "Import Broccoli config in TypeScript",
+      "How to import Broccoli build config written in TypeScript"
+    ]
+  },
+  {
+    "id": "9ed136ad9dc7f609f0acfb3f01b677257619deb21d10a68c5ed896bb6dd0088a",
+    "query": "Load a build definition from either a typed source file or a modern module.",
+    "alternatives": [
+      "Load build definition from TypeScript or module",
+      "Load build definition from typed source or modern module"
+    ]
+  },
+  {
+    "id": "2107f4cef7fecca5971fe23c1de99d9a87695ec7069beebaca1f7b9ef23fb28b",
+    "query": "/* Builds the project with gradle. Returns a promise.",
+    "alternatives": [
+      "Build project using Gradle and return a promise",
+      "How to build a project with Gradle and return a promise"
+    ]
+  },
+  {
+    "id": "2107f4cef7fecca5971fe23c1de99d9a87695ec7069beebaca1f7b9ef23fb28b",
+    "query": "Build the project with Gradle and return a promise.",
+    "alternatives": [
+      "Build project with Gradle and return promise",
+      "Run Gradle build and get promise"
+    ]
+  },
+  {
+    "id": "2107f4cef7fecca5971fe23c1de99d9a87695ec7069beebaca1f7b9ef23fb28b",
+    "query": "How do I run the Gradle wrapper for a debug or release build asynchronously?",
+    "alternatives": [
+      "Run Gradle wrapper async for debug or release",
+      "Execute Gradle wrapper asynchronously for debug or release build"
+    ]
+  },
+  {
+    "id": "2107f4cef7fecca5971fe23c1de99d9a87695ec7069beebaca1f7b9ef23fb28b",
+    "query": "Launch the project's build tool with the selected mode and expose an awaitable completion.",
+    "alternatives": [
+      "Run build tool with selected mode and await",
+      "Launch build tool with mode and await completion"
+    ]
+  },
+  {
+    "id": "22775fbb04b847c2c8bf0353fba44f9bbc11f9317437ab02377d9e808d19a8c8",
+    "query": "build sass content to css @param content {string} the css content @param sourceFile {string} the scss file sourceFile",
+    "alternatives": [
+      "convert sass to css with content and source file",
+      "how to build sass content into css using source file"
+    ]
+  },
+  {
+    "id": "22775fbb04b847c2c8bf0353fba44f9bbc11f9317437ab02377d9e808d19a8c8",
+    "query": "Compile Sass source content into CSS.",
+    "alternatives": [
+      "Compile Sass to CSS",
+      "Convert Sass source to CSS"
+    ]
+  },
+  {
+    "id": "22775fbb04b847c2c8bf0353fba44f9bbc11f9317437ab02377d9e808d19a8c8",
+    "query": "How can I turn SCSS text into stylesheet output using its source file for context?",
+    "alternatives": [
+      "Convert SCSS text to stylesheet using source",
+      "Turn SCSS text into stylesheet with source context"
+    ]
+  },
+  {
+    "id": "22775fbb04b847c2c8bf0353fba44f9bbc11f9317437ab02377d9e808d19a8c8",
+    "query": "Translate preprocessor styling syntax into browser-ready rules, reporting compilation problems.",
+    "alternatives": [
+      "Translate preprocessor styling to browser rules",
+      "Compile styling syntax into browser-ready rules"
+    ]
+  },
+  {
+    "id": "fbe5efca83f0256feeed5083916fca4a2dafabdf4b9d91d934d0cbb3ffe9ea4c",
+    "query": "An item can contain content.",
+    "alternatives": []
+  },
+  {
+    "id": "fbe5efca83f0256feeed5083916fca4a2dafabdf4b9d91d934d0cbb3ffe9ea4c",
+    "query": "Render the content area of an item component.",
+    "alternatives": [
+      "Render item content area",
+      "Display the content section of an item component"
+    ]
+  },
+  {
+    "id": "fbe5efca83f0256feeed5083916fca4a2dafabdf4b9d91d934d0cbb3ffe9ea4c",
+    "query": "How can I show an item's heading, metadata, description and extra information?",
+    "alternatives": [
+      "Show item details",
+      "Display item heading, metadata, description, and extra info"
+    ]
+  },
+  {
+    "id": "fbe5efca83f0256feeed5083916fca4a2dafabdf4b9d91d934d0cbb3ffe9ea4c",
+    "query": "Present the main descriptive region of a UI entry, using supplied child elements when available.",
+    "alternatives": [
+      "Render main description area",
+      "Show UI entry's main descriptive region with child elements"
+    ]
+  },
+  {
+    "id": "dd62ae0b12cc84f80d06d2889acead53e27cf80c64e25a1a90edf99a986a8ed8",
+    "query": "Establish basic socket connection",
+    "alternatives": [
+      "Establish a basic socket connection",
+      "Initialize a socket connection"
+    ]
+  },
+  {
+    "id": "dd62ae0b12cc84f80d06d2889acead53e27cf80c64e25a1a90edf99a986a8ed8",
+    "query": "Establish a basic socket connection.",
+    "alternatives": [
+      "Create socket connection",
+      "Initialize a basic socket connection"
+    ]
+  },
+  {
+    "id": "dd62ae0b12cc84f80d06d2889acead53e27cf80c64e25a1a90edf99a986a8ed8",
+    "query": "How do I open a socket and report whether the connection succeeds or fails?",
+    "alternatives": [
+      "Open socket and check connection status",
+      "Establish socket connection and report success or failure"
+    ]
+  },
+  {
+    "id": "dd62ae0b12cc84f80d06d2889acead53e27cf80c64e25a1a90edf99a986a8ed8",
+    "query": "Set up the underlying network channel and handle its initial outcome.",
+    "alternatives": [
+      "Setup network channel and handle initial result",
+      "Initialize network connection and handle initial outcome"
+    ]
+  },
+  {
+    "id": "6aa90c8f0b7924dbe81e39e31488376c8f61c52d7f670c99885562e4689d64c3",
+    "query": "Track that `count` items were removed at `index`. @method removeItems @param index",
+    "alternatives": [
+      "Track removed items at a specific index",
+      "How to track the removal of items at a given index"
+    ]
+  },
+  {
+    "id": "6aa90c8f0b7924dbe81e39e31488376c8f61c52d7f670c99885562e4689d64c3",
+    "query": "Record the deletion of a specified number of array items at an index.",
+    "alternatives": [
+      "Record array item deletion",
+      "Log deletion of multiple array items at an index"
+    ]
+  },
+  {
+    "id": "6aa90c8f0b7924dbe81e39e31488376c8f61c52d7f670c99885562e4689d64c3",
+    "query": "How can I track that several entries were removed starting at a given position?",
+    "alternatives": [
+      "Track removal of multiple entries",
+      "Notify when several entries are removed starting at a position"
+    ]
+  },
+  {
+    "id": "6aa90c8f0b7924dbe81e39e31488376c8f61c52d7f670c99885562e4689d64c3",
+    "query": "Register a contiguous sequence deletion in an ordered edit history.",
+    "alternatives": [
+      "Remove a contiguous sequence from an ordered edit history",
+      "Delete a contiguous block from an ordered edit history"
+    ]
+  },
+  {
+    "id": "ac6a6c6bc2f1687c52570f34cce47eec58c5132ba607f3edaf805355b7f6d202",
+    "query": "Add a CSS class name to an element @param {Element} element Element to add class name to. @param {string} classToAdd Class name to add. @return {Element} The dom element with the added class name.",
+    "alternatives": [
+      "Add CSS class to element",
+      "Attach class to element"
+    ]
+  },
+  {
+    "id": "ac6a6c6bc2f1687c52570f34cce47eec58c5132ba607f3edaf805355b7f6d202",
+    "query": "Add a CSS class to a DOM element and return the element.",
+    "alternatives": [
+      "Add CSS class to DOM element and return it",
+      "Attach a CSS class to an HTML element and return the element"
+    ]
+  },
+  {
+    "id": "ac6a6c6bc2f1687c52570f34cce47eec58c5132ba607f3edaf805355b7f6d202",
+    "query": "How do I assign a new class to an HTML element without duplicating an existing one?",
+    "alternatives": [
+      "Replace existing class with new one on HTML element",
+      "Assign a new class to an HTML element without duplicating existing classes"
+    ]
+  },
+  {
+    "id": "ac6a6c6bc2f1687c52570f34cce47eec58c5132ba607f3edaf805355b7f6d202",
+    "query": "Attach a styling label to a page node and hand back the modified node.",
+    "alternatives": [
+      "Attach a styling label to a page node and return it",
+      "Modify a page node with a styling label and return the node"
+    ]
+  },
+  {
+    "id": "82f33b481fcaf89fe4ee2246da02d1d0f7d80b6fd03b50ca7a5699be18653822",
+    "query": "Remove a tag from the list of tag refinements @method @param {string} tag the tag to remove",
+    "alternatives": [
+      "Remove a tag from the tag refinements list",
+      "Remove a specified tag from the list of tag refinements"
+    ]
+  },
+  {
+    "id": "82f33b481fcaf89fe4ee2246da02d1d0f7d80b6fd03b50ca7a5699be18653822",
+    "query": "Remove a tag from the active tag refinements.",
+    "alternatives": [
+      "Remove a tag from active tag refinements",
+      "Deselect a tag from the active tag refinements"
+    ]
+  },
+  {
+    "id": "82f33b481fcaf89fe4ee2246da02d1d0f7d80b6fd03b50ca7a5699be18653822",
+    "query": "How can I undo a tag-based search filter that is currently selected?",
+    "alternatives": [
+      "Undo a tag-based search filter",
+      "Remove a selected tag-based search filter"
+    ]
+  },
+  {
+    "id": "82f33b481fcaf89fe4ee2246da02d1d0f7d80b6fd03b50ca7a5699be18653822",
+    "query": "Drop one chosen label from the search restriction settings.",
+    "alternatives": [
+      "Remove a label from search restriction settings",
+      "Delete a selected label from search restrictions"
+    ]
+  },
+  {
+    "id": "db50ae24e9fc89dbbf95f831167e082c461b7378ba45bb4a7d9a3f9c18c9f207",
+    "query": "Sort nodes of a hierarchical facet results @private",
+    "alternatives": [
+      "Sort hierarchical facet nodes",
+      "Private method for sorting facet results"
+    ]
+  },
+  {
+    "id": "db50ae24e9fc89dbbf95f831167e082c461b7378ba45bb4a7d9a3f9c18c9f207",
+    "query": "Recursively sort the nodes in hierarchical facet results.",
+    "alternatives": [
+      "Recursively sort hierarchical facet nodes",
+      "Sort nodes in hierarchical facet results recursively"
+    ]
+  },
+  {
+    "id": "db50ae24e9fc89dbbf95f831167e082c461b7378ba45bb4a7d9a3f9c18c9f207",
+    "query": "How can I apply a sorting function throughout every level of a nested search facet tree?",
+    "alternatives": [
+      "Sort nested search facets recursively",
+      "Apply sorting function to all levels of a nested facet tree"
+    ]
+  },
+  {
+    "id": "db50ae24e9fc89dbbf95f831167e082c461b7378ba45bb4a7d9a3f9c18c9f207",
+    "query": "Reorder descendants at each level of a categorized result hierarchy using a supplied ordering rule.",
+    "alternatives": [
+      "Reorder categorized results hierarchically",
+      "Sort descendants at each level using a custom rule"
+    ]
+  },
+  {
+    "id": "ad4001509adec9d547709114f5f152bc80158cbc62051c2c20ba2cce0cdeeab8",
+    "query": "/* Function returns Value.Unknown if indentation cannot be determined",
+    "alternatives": [
+      "Determine indentation level",
+      "How to return Value.Unknown if indentation cannot be determined"
+    ]
+  },
+  {
+    "id": "ad4001509adec9d547709114f5f152bc80158cbc62051c2c20ba2cce0cdeeab8",
+    "query": "Determine the actual indentation of the list item preceding a comma, or return Unknown.",
+    "alternatives": [
+      "Find indentation of previous list item",
+      "Determine indentation based on preceding entry"
+    ]
+  },
+  {
+    "id": "ad4001509adec9d547709114f5f152bc80158cbc62051c2c20ba2cce0cdeeab8",
+    "query": "How can I infer indentation from the preceding entry when formatting a comma-separated list?",
+    "alternatives": [
+      "Infer indentation from previous entry",
+      "Format comma-separated list with correct indentation"
+    ]
+  },
+  {
+    "id": "ad4001509adec9d547709114f5f152bc80158cbc62051c2c20ba2cce0cdeeab8",
+    "query": "Recover the whitespace alignment of the previous sequence member, using a sentinel if it cannot be inferred.",
+    "alternatives": [
+      "Recover whitespace alignment from previous item",
+      "Use sentinel for alignment if not inferable"
+    ]
+  },
+  {
+    "id": "108fb77d994cc6f41c1f3c6c009b9422c636e6f62e61dbeee406b1499381f155",
+    "query": "Remove all the numeric filter for a given (attribute, operator) @method @param {string} attribute attribute to set the filter on @param {string} [operator] operator of the filter (possible values: =, >, >=, <, <=, !=) @param {number} [number] the value to be removed",
+    "alternatives": [
+      "Clear numeric filter for attribute and operator",
+      "Remove number filter for specified attribute and operator"
+    ]
+  },
+  {
+    "id": "108fb77d994cc6f41c1f3c6c009b9422c636e6f62e61dbeee406b1499381f155",
+    "query": "Remove numeric search filters for an attribute, optionally restricted by operator and value.",
+    "alternatives": [
+      "Remove numeric filters for an attribute",
+      "Clear numeric search filters with optional constraints"
+    ]
+  },
+  {
+    "id": "108fb77d994cc6f41c1f3c6c009b9422c636e6f62e61dbeee406b1499381f155",
+    "query": "How can I clear a numeric filter for a field, either entirely or for a particular comparison?",
+    "alternatives": [
+      "Clear numeric filter for a field",
+      "Remove numeric filter with optional comparison"
+    ]
+  },
+  {
+    "id": "108fb77d994cc6f41c1f3c6c009b9422c636e6f62e61dbeee406b1499381f155",
+    "query": "Discard quantitative constraints on a property, optionally narrowing the removal to a comparator and operand.",
+    "alternatives": [
+      "Remove quantitative constraints on a property",
+      "Discard numeric filters with optional comparator"
+    ]
+  },
+  {
+    "id": "6a31b5c338256562e6e5f9757d449be3e54ec4896c9974d63ed7df6e18e1140f",
+    "query": "/* _ _ | |__ ___ __ _(_)_ __ ___ ___ _ _ _ __ ___ ___ | '_ \\ / _ \\/ _` | | '_ \\ / __|/ _ \\| | | | '__/ __/ _ \\ | |_) | __/ (_| | | | | | \\__ \\ (_) | |_| | | | (_| __/ |_.__/ \\___|\\__, |_|_| |_| |___/\\___/ \\__,_|_| \\___\\___| |___/ Takes the GraphQL resolveInfo and returns a hydrated Object with the data. @param {Object} resolveInfo - Contains the parsed GraphQL query, schema definition, and more. Obtained from the fourth argument to the resolver. @param {Object} context - An arbitrary object that gets passed to the `where` function. Useful for contextual infomation that influeces the `WHERE` condition, e.g. session, logged in user, localization. @param {dbCall} dbCall - A function that is passed the compiled SQL that calls the database and returns a promise of the data. @param {Object} [options] @param {Boolean} options.minify - Generate minimum-length column names in the results table. @param {String} options.dialect - The dialect of SQL your Database uses. Currently `'pg'`, `'oracle'`, `'mariadb'`, `'mysql'`, and `'sqlite3'` are supported. @param {Object} options.dialectModule - An alternative to options.dialect. You can provide a custom implementation of one of the supported dialects.",
+    "alternatives": [
+      "Hydrate GraphQL data from resolveInfo",
+      "Convert GraphQL resolveInfo into a hydrated object with data"
+    ]
+  },
+  {
+    "id": "6a31b5c338256562e6e5f9757d449be3e54ec4896c9974d63ed7df6e18e1140f",
+    "query": "Convert GraphQL resolver information into SQL, execute it and hydrate the returned data.",
+    "alternatives": [
+      "Convert GraphQL resolver to SQL and hydrate data",
+      "How to execute SQL from a GraphQL resolver and hydrate results"
+    ]
+  },
+  {
+    "id": "6a31b5c338256562e6e5f9757d449be3e54ec4896c9974d63ed7df6e18e1140f",
+    "query": "How do I fetch nested database data corresponding to a GraphQL query in a resolver?",
+    "alternatives": [
+      "Fetch nested database data for GraphQL resolver",
+      "Retrieve related database records in a GraphQL resolver"
+    ]
+  },
+  {
+    "id": "6a31b5c338256562e6e5f9757d449be3e54ec4896c9974d63ed7df6e18e1140f",
+    "query": "Translate an API selection tree into relational retrieval and reconstruct the requested object structure.",
+    "alternatives": [
+      "Map API selection tree to relational query",
+      "Convert API structure to relational database retrieval"
+    ]
+  },
+  {
+    "id": "155e9fa43db8838be667dc05e03583b0ae5d3370aac6ab6fa7f131f5121a33ed",
+    "query": "Serializes the type of a declaration to an appropriate JS constructor value. Used by the __metadata decorator for a class member.",
+    "alternatives": [
+      "Serialize declaration type to JS constructor",
+      "Convert declaration type to JS constructor value"
+    ]
+  },
+  {
+    "id": "155e9fa43db8838be667dc05e03583b0ae5d3370aac6ab6fa7f131f5121a33ed",
+    "query": "Serialize a declaration's type to a JavaScript constructor value for decorator metadata.",
+    "alternatives": [
+      "Convert type declaration to JavaScript constructor",
+      "Serialize type to constructor for decorator metadata"
+    ]
+  },
+  {
+    "id": "155e9fa43db8838be667dc05e03583b0ae5d3370aac6ab6fa7f131f5121a33ed",
+    "query": "How can the compiler emit runtime type information for a decorated class member?",
+    "alternatives": [
+      "Emit runtime type info for decorated class",
+      "How to get runtime type data from decorators"
+    ]
+  },
+  {
+    "id": "155e9fa43db8838be667dc05e03583b0ae5d3370aac6ab6fa7f131f5121a33ed",
+    "query": "Translate static declaration kinds into runtime constructor representations for reflection annotations.",
+    "alternatives": [
+      "Map declaration kinds to runtime constructors",
+      "Convert static declarations to runtime representations"
+    ]
+  },
+  {
+    "id": "dcd529b5b03d45bbccaaa03112d4e1316fee18bc13059d527095fa286a4139ef",
+    "query": "Persistent host tree mode An unfortunate fork of appendAllChildren because we have two different parent types.",
+    "alternatives": [
+      "Append children in host tree mode",
+      "Handle dual parent types in tree structure"
+    ]
+  },
+  {
+    "id": "dcd529b5b03d45bbccaaa03112d4e1316fee18bc13059d527095fa286a4139ef",
+    "query": "Append terminal host nodes from a Fiber subtree to a persistent container child set.",
+    "alternatives": [
+      "Append Fiber nodes to persistent container",
+      "Add terminal nodes to container in Fiber subtree"
+    ]
+  },
+  {
+    "id": "dcd529b5b03d45bbccaaa03112d4e1316fee18bc13059d527095fa286a4139ef",
+    "query": "How do I collect the rendered host children into a container in React's persistent mode?",
+    "alternatives": [
+      "Collect rendered children into container in React",
+      "How to gather host children into container in React"
+    ]
+  },
+  {
+    "id": "dcd529b5b03d45bbccaaa03112d4e1316fee18bc13059d527095fa286a4139ef",
+    "query": "Traverse the reconciliation tree, collecting native leaf output into a destination while skipping separate portal subtrees.",
+    "alternatives": [
+      "Collect native leaf outputs from reconciliation tree while ignoring portal subtrees",
+      "How to traverse reconciliation tree to gather native leaves and skip portal subtrees"
+    ]
+  }
+]

@@ -1,8 +1,10 @@
-datasets
-fsspec[http]==2026.6.0
-numpy
-scikit-learn
-tokenizers
-transformers
-tree-sitter
-tree-sitter-typescript
+# Install the appropriate torch wheel for your device first if needed (see README).
+torch==2.10.0
+numpy==2.3.5
+scikit-learn==1.8.0
+matplotlib==3.10.8
+PyYAML==6.0.3
+datasets==4.4.1
+tokenizers==0.22.2
+tree-sitter==0.25.2
+tree-sitter-typescript==0.23.2

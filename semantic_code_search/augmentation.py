@@ -1,59 +1,40 @@
-import json
+"""Replacement augmentation with stable pair IDs and deterministic epoch sampling."""
 import random
-from pathlib import Path
+from .data import read_json, query_key
 
 
 class QueryAugmentationDataset:
-    def __init__(self, pairs, paraphrases_path, seed=42):
-        self.pairs = pairs
-        self.random = random.Random(seed)
+    def __init__(self, pairs, entries, count, seed=42):
+        self.pairs, self.seed, self.epoch = pairs, seed, 0
+        by_id = {p['id']: i for i,p in enumerate(pairs)}
         self.variants = {}
+        for e in entries:
+            if e['id'] not in by_id: continue
+            i = by_id[e['id']]
+            if e['expected_query'] != pairs[i]['query'] or i in self.variants:
+                raise ValueError('Invalid augmentation entry')
+            variants = e['paraphrases']
+            if not variants or any(not isinstance(v,str) or not v.strip() for v in variants):
+                raise ValueError('Invalid paraphrase')
+            self.variants[i] = [pairs[i]['query'], *variants]
+            if len(self.variants) == count: break
+        if len(self.variants) != count:
+            raise ValueError(f'Only {len(self.variants)} eligible paraphrased pairs, need {count}. Run augment command.')
 
-        entries = json.loads(
-            Path(paraphrases_path).read_text(encoding="utf-8")
-        )
-
-        for entry in entries:
-            index = entry["index"]
-
-            if not 0 <= index < len(pairs):
-                raise ValueError(f"Invalid example index: {index}")
-
-            if index in self.variants:
-                raise ValueError(f"Duplicate example index: {index}")
-
-            original_query = pairs[index]["query"]
-
-            if original_query != entry["expected_query"]:
-                raise ValueError(
-                    f"Query mismatch at index {index}. "
-                    "Paraphrases belong to a different dataset."
-                )
-
-            paraphrases = entry["paraphrases"]
-
-            if not paraphrases or any(
-                not isinstance(text, str) or not text.strip()
-                for text in paraphrases
-            ):
-                raise ValueError(
-                    f"Invalid paraphrases at index {index}"
-                )
-
-            self.variants[index] = [
-                original_query,
-                *paraphrases,
-            ]
-
-    def __len__(self):
-        return len(self.pairs)
+    def __len__(self): return len(self.pairs)
 
     def __getitem__(self, index):
-        pair = dict(self.pairs[index])
-
+        p = dict(self.pairs[index])
         if index in self.variants:
-            pair["query"] = self.random.choice(
-                self.variants[index]
-            )
+            p['query'] = random.Random(f'{self.seed}:{self.epoch}:{index}').choice(self.variants[index])
+        return p
 
-        return pair
+
+def migrate_legacy(pairs, path):
+    by_index = {p['source_index']: p for p in pairs}
+    seen = set(); output = []
+    for e in read_json(path):
+        p = by_index.get(e['index'])
+        if not p or p['query'] != e['expected_query'] or p['id'] in seen: continue
+        seen.add(p['id']); output.append(dict(id=p['id'], expected_query=p['query'], paraphrases=e['paraphrases']))
+    return output

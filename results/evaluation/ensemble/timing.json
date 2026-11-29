@@ -1,0 +1,21 @@
+{
+  "device": "cuda",
+  "batch_size": 32,
+  "validation_encoding_seconds": {
+    "bdd58ef4dd128c1b": 1.0598720000125468,
+    "9f0a3140f3fcb96c": 0.3256884999573231,
+    "6f11c90ee641d2cc": 0.3248066999949515,
+    "df98c275d3e3e06e": 0.3183757999795489,
+    "ec9c365baf473b66": 0.32257469999603927,
+    "809306d6b322d770": 0.3166988000157289
+  },
+  "test_encoding_seconds": {
+    "bdd58ef4dd128c1b": 0.36393709998810664,
+    "9f0a3140f3fcb96c": 0.3505822000443004,
+    "6f11c90ee641d2cc": 0.3488729000091553,
+    "df98c275d3e3e06e": 0.3388187999953516,
+    "ec9c365baf473b66": 0.3723903000354767,
+    "809306d6b322d770": 0.35208040004363284
+  },
+  "scope": "batched query and code encoding plus similarity matrix; not single-query latency"
+}

@@ -8,18 +8,6 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
-SKIP_DIRECTORIES = {
-    ".git",
-    ".venv",
-    "venv",
-    "node_modules",
-    "dist",
-    "build",
-    "coverage",
-    ".next",
-    "__pycache__",
-    "vendor",
-}
 
 
 def main():
@@ -29,6 +17,8 @@ def main():
     parser.add_argument("--query", required=True)
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--ask", action="store_true")
+    parser.add_argument("--mode", choices=["final", "chunking", "single"], default="final")
+    parser.add_argument("--device", choices=["cpu", "cuda", "mps"])
     parser.add_argument("--ollama-model", default="qwen3:8b")
     parser.add_argument("--no-rewrite", action="store_true")
 
@@ -52,34 +42,8 @@ def main():
 
 
 def extract_workspace_functions(repository):
-    from semantic_code_search.parsing.typescript import extract_functions
-
-    functions = []
-
-    for directory, directories, filenames in os.walk(
-        repository,
-        followlinks=False,
-    ):
-        directories[:] = sorted(
-            name
-            for name in directories
-            if name not in SKIP_DIRECTORIES
-            and not name.startswith(".")
-        )
-
-        for filename in sorted(filenames):
-            path = Path(directory) / filename
-
-            if (
-                path.suffix != ".ts"
-                or filename.endswith(".d.ts")
-                or path.is_symlink()
-            ):
-                continue
-
-            functions.extend(extract_functions(path))
-
-    return functions
+    from semantic_code_search.parsing.typescript import extract_repository_functions
+    return extract_repository_functions(repository)
 
 
 def run_search(args, repository):
@@ -93,7 +57,13 @@ def run_search(args, repository):
             "device": None,
         }
 
-    search, checkpoint = load_function_search(ROOT, functions)
+    mode = getattr(args, "mode", "single")  # legacy CLI demo remains compatible
+    if mode == "single":
+        search, checkpoint = load_function_search(ROOT, functions)
+    else:
+        from scripts.final_search import FinalCodeSearch
+        search = FinalCodeSearch(ROOT, functions, mode=mode, device=getattr(args, "device", None))
+        checkpoint = {}
 
     search_query = args.query
     warnings = []
@@ -112,7 +82,7 @@ def run_search(args, repository):
         except Exception as error:
             warnings.append(f"Qwen initialization failed: {error}")
 
-        if llm is not None and not args.no_rewrite:
+        if llm is not None and not args.no_rewrite and mode != "final":
             try:
                 search_query = rewrite_query(llm, args.query)
             except Exception as error:
@@ -132,6 +102,9 @@ def run_search(args, repository):
         "function_count": len(functions),
         "device": str(search.device),
         "epoch": checkpoint.get("epoch"),
+        "retrieval_mode": mode,
+        "alternatives": getattr(search, "alternatives", []),
+        "chunk_count": getattr(search, "chunk_count", None),
     }
 
     if args.ask:

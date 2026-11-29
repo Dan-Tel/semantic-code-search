@@ -1,74 +1,20 @@
+"""Training with the original directional query-to-code InfoNCE objective."""
 import torch
 import torch.nn.functional as F
-
 from .tokenization import tokenize_batch
 
 
-def train_one_epoch(
-    model,
-    data_loader,
-    tokenizer,
-    optimizer,
-    device,
-    query_length,
-    code_length,
-    temperature
-):
-    model.train()
-
-    total_loss = 0.0
-    total_examples = 0
-
+def train_one_epoch(model, data_loader, tokenizer, optimizer, device, cfg, scheduler=None):
+    model.train(); total_loss=0.; total_examples=0; steps=0
     for batch in data_loader:
-        query_inputs = tokenize_batch(
-            tokenizer,
-            batch["query"],
-            query_length,
-            device
-        )
-
-        code_inputs = tokenize_batch(
-            tokenizer,
-            batch["code"],
-            code_length,
-            device
-        )
-
-        query_vectors = model(
-            query_inputs["input_ids"],
-            query_inputs["attention_mask"]
-        )
-
-        code_vectors = model(
-            code_inputs["input_ids"],
-            code_inputs["attention_mask"]
-        )
-
-        similarity_matrix = (
-            query_vectors @ code_vectors.T
-        )
-
-        logits = similarity_matrix / temperature
-        batch_size = logits.size(0)
-
-        labels = torch.arange(
-            batch_size,
-            device=device
-        )
-
-        loss = F.cross_entropy(
-            logits,
-            labels
-        )
-
-        optimizer.zero_grad()
-        loss.backward()
-        optimizer.step()
-
-        total_loss += loss.item() * batch_size
-        total_examples += batch_size
-
-    if total_examples == 0:
-        raise ValueError("Training dataset is empty")
-
-    return total_loss / total_examples
+        q=tokenize_batch(tokenizer,batch['query'],cfg['query_length'],device)
+        c=tokenize_batch(tokenizer,batch['code'],cfg['code_length'],device)
+        qv=model(q['input_ids'],q['attention_mask']); cv=model(c['input_ids'],c['attention_mask'])
+        logits=qv @ cv.T / cfg['temperature']; n=logits.shape[0]
+        loss=F.cross_entropy(logits,torch.arange(n,device=device))
+        if not torch.isfinite(loss): raise FloatingPointError('Non-finite training loss')
+        optimizer.zero_grad(set_to_none=True); loss.backward(); optimizer.step()
+        if scheduler is not None: scheduler.step()
+        total_loss+=loss.item()*n; total_examples+=n; steps+=1
+    if not total_examples: raise ValueError('Empty training set')
+    return total_loss/total_examples,steps

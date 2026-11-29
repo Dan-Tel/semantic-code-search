@@ -1,0 +1,749 @@
+[
+  {
+    "id": "ea7842a1bc6c47eecd028c190af540e44bb41c37618c13c67bbac4dd86f84dd3",
+    "original": "Apply fixes to source code depending on whichever errors can be fixed. @param {String} sourceCode Code to fix @param {Array} errorMessages Error objects that describe the error and possibly how to fix it.",
+    "code": "function(sourceCode, errorMessages) {\n        let fixedSourceCode = \"\", fixes = [], fixesApplied = [], remainingMessages = [];\n        let cursor = Number.NEGATIVE_INFINITY;\n\n        function attemptFix(fix) {\n            let start = fix.range [0], end = fix.range [1];\n\n            // If this fix overlaps with the previous one or has negaive range, return.\n            // Note that when cursor === start, its NOT an overlap since when source code in range\n            // [i, j] is being edited, the code covered is actually from i to j-1.\n            if (cursor > start || start > end) {\n                return false;\n            }\n\n            fixedSourceCode += sourceCode.slice(Math.max(0, cursor), Math.max(0, start));\n            fixedSourceCode += fix.text;\n            cursor = end;\n            return true;\n        }\n\n        // Segregate errors that can be fixed from those that can't for sure.\n        errorMessages.forEach(function(msg) {\n            if (msg.fix) {\n                // If msg.fix is an Array of fix packets, merge them into a single fix packet.\n                try {\n                    msg.fix = mergeFixes(msg.fix, sourceCode);\n                } catch (e) {\n                    throw new Error(\"An error occured while applying fix of rule \\\"\"\n\t\t\t\t\t\t+ msg.ruleName + \"\\\" for error \\\"\" + msg.message + \"\\\": \" + e.message);\n                }\n\n                return fixes.push(msg);\n            }\n\n            remainingMessages.push(msg);\n        });\n\n        // Fixes will be applied in top-down approach. The fix that arrives first (line-wise, followed by column-wise)\n        // gets applied first. But if current fix is applied successfully & the next one overlaps the current one,\n        // then the next one is simply skipped. Hence, it is NOT guranteed that all fixes will be applied.\n        fixes.sort(compareMessagesByFixRange).forEach(function(msg) {\n            if (attemptFix(msg.fix)) {\n                return fixesApplied.push(msg);\n            }\n\n            remainingMessages.push(msg);\n        });\n\n        fixedSourceCode += sourceCode.slice(Math.max(0, cursor));\n        remainingMessages.sort(compareMessagesByLocation);\n\n        return {\n            fixesApplied: fixesApplied,\n            fixedSourceCode: fixedSourceCode,\n            remainingErrorMessages: remainingMessages\n        };\n    }",
+    "paraphrased": "Apply the available corrections to source code and retain unresolved errors.",
+    "conversational": "How can I automatically repair the errors that have a fix without applying conflicting edits?",
+    "low_lexical_overlap": "Patch a program using compatible diagnostic suggestions and keep the outstanding issues.",
+    "reviewed": true
+  },
+  {
+    "id": "a1ad040effe778577d4942b6573ecdb84fbbca0b340e50b3c48b340a4c9f32da",
+    "original": "Checks the type annotation of the parameters of a function/method or the constructor of a class as expressions",
+    "code": "function checkParameterTypeAnnotationsAsExpressions(node) {\n            // ensure all type annotations with a value declaration are checked as an expression\n            for (var _i = 0, _a = node.parameters; _i < _a.length; _i++) {\n                var parameter = _a[_i];\n                checkTypeAnnotationAsExpression(parameter);\n            }\n        }",
+    "paraphrased": "Validate parameter type annotations as expressions for functions, methods and constructors.",
+    "conversational": "Where do we check the declared types of callable parameters in an expression context?",
+    "low_lexical_overlap": "Treat the declared kinds of routine inputs as value references for compiler checking.",
+    "reviewed": true
+  },
+  {
+    "id": "3644f89eae3852298cbebe790e2842c22c437694f853fb74eb91adc787e163a4",
+    "original": "A breadcrumb is used to show hierarchy between content.",
+    "code": "function Breadcrumb(props) {\n  const { children, className, divider, icon, sections, size } = props\n\n  const classes = cx('ui', size, 'breadcrumb', className)\n  const rest = getUnhandledProps(Breadcrumb, props)\n  const ElementType = getElementType(Breadcrumb, props)\n\n  if (!childrenUtils.isNil(children)) {\n    return (\n      <ElementType {...rest} className={classes}>\n        {children}\n      </ElementType>\n    )\n  }\n\n  const childElements = []\n\n  _.each(sections, (section, index) => {\n    // section\n    const breadcrumbElement = BreadcrumbSection.create(section)\n    childElements.push(breadcrumbElement)\n\n    // divider\n    if (index !== sections.length - 1) {\n      const key = `${breadcrumbElement.key}_divider` || JSON.stringify(section)\n      childElements.push(BreadcrumbDivider.create({ content: divider, icon, key }))\n    }\n  })\n\n  return (\n    <ElementType {...rest} className={classes}>\n      {childElements}\n    </ElementType>\n  )\n}",
+    "paraphrased": "Render a breadcrumb showing the hierarchy of content.",
+    "conversational": "How do I display a navigation trail showing where a page sits in the site structure?",
+    "low_lexical_overlap": "Show the visitor a sequence of ancestor destinations separated by markers.",
+    "reviewed": true
+  },
+  {
+    "id": "913eeba500327a31878ec7d3c287a8b76576041c1c91165ef314f3b98a8f59a3",
+    "original": "Removes specified className from specified DOM element. @method removeClass @static @param {Object} obj DOM element like object to add handler to.",
+    "code": "function(obj, name) {\n\t\tif (obj.className) {\n\t\t\tvar regExp = new RegExp(\"(^|\\\\s+)\"+name+\"(\\\\s+|$)\");\n\t\t\tobj.className = obj.className.replace(regExp, function($0, $1, $2) {\n\t\t\t\treturn $1 === ' ' && $2 === ' ' ? ' ' : '';\n\t\t\t});\n\t\t}\n\t}",
+    "paraphrased": "Remove a named CSS class from a DOM element.",
+    "conversational": "How can I take a particular class off an HTML element without disturbing its other classes?",
+    "low_lexical_overlap": "Strip one whitespace-delimited styling label from a page node.",
+    "reviewed": true
+  },
+  {
+    "id": "6225431f95c4b0daed2d68825da546ae9922d7fbe22bebb7dadc31393f5cc7ae",
+    "original": "NOTE: per all properties on the Window object must be own-properties. That is why we assign everything inside of the constructor, instead of using a shared prototype. You can verify this in e.g. Firefox or Internet Explorer, which do a good job with Web IDL compliance.",
+    "code": "function Window(options) {\n  EventTarget.setup(this);\n\n  const rawPerformance = new RawPerformance();\n  const windowInitialized = rawPerformance.now();\n\n  const window = this;\n\n  mixin(window, WindowEventHandlersImpl.prototype);\n  mixin(window, GlobalEventHandlersImpl.prototype);\n\n  this._initGlobalEvents();\n\n  ///// INTERFACES FROM THE DOM\n  // TODO: consider a mode of some sort where these are not shared between all DOM instances\n  // It'd be very memory-expensive in most cases, though.\n  for (const name in dom) {\n    Object.defineProperty(window, name, {\n      enumerable: false,\n      configurable: true,\n      writable: true,\n      value: dom[name]\n    });\n  }\n\n  ///// PRIVATE DATA PROPERTIES\n\n  this._resourceLoader = options.resourceLoader;\n\n  // vm initialization is deferred until script processing is activated\n  this._globalProxy = this;\n  Object.defineProperty(idlUtils.implForWrapper(this), idlUtils.wrapperSymbol, { get: () => this._globalProxy });\n\n  let timers = Object.create(null);\n  let animationFrameCallbacks = Object.create(null);\n\n  // List options explicitly to be clear which are passed through\n  this._document = Document.create([], {\n    options: {\n      parsingMode: options.parsingMode,\n      contentType: options.contentType,\n      encoding: options.encoding,\n      cookieJar: options.cookieJar,\n      url: options.url,\n      lastModified: options.lastModified,\n      referrer: options.referrer,\n      concurrentNodeIterators: options.concurrentNodeIterators,\n      parseOptions: options.parseOptions,\n      defaultView: this._globalProxy,\n      global: this\n    }\n  });\n  // https://html.spec.whatwg.org/#session-history\n  this._sessionHistory = new SessionHistory({\n    document: idlUtils.implForWrapper(this._document),\n    url: idlUtils.implForWrapper(this._document)._URL,\n    stateObject: null\n  }, this);\n\n  this._virtualConsole = options.virtualConsole;\n\n  this._runScripts = options.runScripts;\n  if (this._runScripts === \"outside-only\" || this._runScripts === \"dangerously\") {\n    contextifyWindow(this);\n  }\n\n  // Set up the window as if it's a top level window.\n  // If it's not, then references will be corrected by frame/iframe code.\n  this._parent = this._top = this._globalProxy;\n  this._frameElement = null;\n\n  // This implements window.frames.length, since window.frames returns a\n  // self reference to the window object.  This value is incremented in the\n  // HTMLFrameElement implementation.\n  this._length = 0;\n\n  this._pretendToBeVisual = options.pretendToBeVisual;\n  this._storageQuota = options.storageQuota;\n\n  // Some properties (such as localStorage and sessionStorage) share data\n  // between windows in the same origin. This object is intended\n  // to contain such data.\n  if (options.commonForOrigin && options.commonForOrigin[this._document.origin]) {\n    this._commonForOrigin = options.commonForOrigin;\n  } else {\n    this._commonForOrigin = {\n      [this._document.origin]: {\n        localStorageArea: new Map(),\n        sessionStorageArea: new Map(),\n        windowsInSameOrigin: [this]\n      }\n    };\n  }\n\n  this._currentOriginData = this._commonForOrigin[this._document.origin];\n\n  ///// WEB STORAGE\n\n  this._localStorage = Storage.create([], {\n    associatedWindow: this,\n    storageArea: this._currentOriginData.localStorageArea,\n    type: \"localStorage\",\n    url: this._document.documentURI,\n    storageQuota: this._storageQuota\n  });\n  this._sessionStorage = Storage.create([], {\n    associatedWindow: this,\n    storageArea: this._currentOriginData.sessionStorageArea,\n    type: \"sessionStorage\",\n    url: this._document.documentURI,\n    storageQuota: this._storageQuota\n  });\n\n  ///// GETTERS\n\n  const locationbar = BarProp.create();\n  const menubar = BarProp.create();\n  const personalbar = BarProp.create();\n  const scrollbars = BarProp.create();\n  const statusbar = BarProp.create();\n  const toolbar = BarProp.create();\n  const external = External.create();\n  const navigator = Navigator.create([], { userAgent: this._resourceLoader._userAgent });\n  const performance = Performance.create([], { rawPerformance });\n  const screen = Screen.create();\n\n  define(this, {\n    get length() {\n      return window._length;\n    },\n    get window() {\n      return window._globalProxy;\n    },\n    get frameElement() {\n      return idlUtils.wrapperForImpl(window._frameElement);\n    },\n    get frames() {\n      return window._globalProxy;\n    },\n    get self() {\n      return window._globalProxy;\n    },\n    get parent() {\n      return window._parent;\n    },\n    get top() {\n      return window._top;\n    },\n    get document() {\n      return window._document;\n    },\n    get external() {\n      return external;\n    },\n    get location() {\n      return idlUtils.wrapperForImpl(idlUtils.implForWrapper(window._document)._location);\n    },\n    get history() {\n      return idlUtils.wrapperForImpl(idlUtils.implForWrapper(window._document)._history);\n    },\n    get navigator() {\n      return navigator;\n    },\n    get locationbar() {\n      return locationbar;\n    },\n    get menubar() {\n      return menubar;\n    },\n    get personalbar() {\n      return personalbar;\n    },\n    get scrollbars() {\n      return scrollbars;\n    },\n    get statusbar() {\n      return statusbar;\n    },\n    get toolbar() {\n      return toolbar;\n    },\n    get performance() {\n      return performance;\n    },\n    get screen() {\n      return screen;\n    },\n    get localStorage() {\n      if (this._document.origin === \"null\") {\n        throw new DOMException(\"localStorage is not available for opaque origins\", \"SecurityError\");\n      }\n\n      return this._localStorage;\n    },\n    get sessionStorage() {\n      if (this._document.origin === \"null\") {\n        throw new DOMException(\"sessionStorage is not available for opaque origins\", \"SecurityError\");\n      }\n\n      return this._sessionStorage;\n    }\n  });\n\n  namedPropertiesWindow.initializeWindow(this, this._globalProxy);\n\n  ///// METHODS for [ImplicitThis] hack\n  // See https://lists.w3.org/Archives/Public/public-script-coord/2015JanMar/0109.html\n  this.addEventListener = this.addEventListener.bind(this);\n  this.removeEventListener = this.removeEventListener.bind(this);\n  this.dispatchEvent = this.dispatchEvent.bind(this);\n\n  ///// METHODS\n\n  let latestTimerId = 0;\n  let latestAnimationFrameCallbackId = 0;\n\n  this.setTimeout = function (fn, ms) {\n    const args = [];\n    for (let i = 2; i < arguments.length; ++i) {\n      args[i - 2] = arguments[i];\n    }\n    return startTimer(window, setTimeout, clearTimeout, ++latestTimerId, fn, ms, timers, args);\n  };\n  this.setInterval = function (fn, ms) {\n    const args = [];\n    for (let i = 2; i < arguments.length; ++i) {\n      args[i - 2] = arguments[i];\n    }\n    return startTimer(window, setInterval, clearInterval, ++latestTimerId, fn, ms, timers, args);\n  };\n  this.clearInterval = stopTimer.bind(this, timers);\n  this.clearTimeout = stopTimer.bind(this, timers);\n\n  if (this._pretendToBeVisual) {\n    this.requestAnimationFrame = fn => {\n      const timestamp = rawPerformance.now() - windowInitialized;\n      const fps = 1000 / 60;\n\n      return startTimer(\n        window,\n        setTimeout,\n        clearTimeout,\n        ++latestAnimationFrameCallbackId,\n        fn,\n        fps,\n        animationFrameCallbacks,\n        [timestamp]\n      );\n    };\n    this.cancelAnimationFrame = stopTimer.bind(this, animationFrameCallbacks);\n  }\n\n  this.__stopAllTimers = function () {\n    stopAllTimers(timers);\n    stopAllTimers(animationFrameCallbacks);\n\n    latestTimerId = 0;\n    latestAnimationFrameCallbackId = 0;\n\n    timers = Object.create(null);\n    animationFrameCallbacks = Object.create(null);\n  };\n\n  function Option(text, value, defaultSelected, selected) {\n    if (text === undefined) {\n      text = \"\";\n    }\n    text = webIDLConversions.DOMString(text);\n\n    if (value !== undefined) {\n      value = webIDLConversions.DOMString(value);\n    }\n\n    defaultSelected = webIDLConversions.boolean(defaultSelected);\n    selected = webIDLConversions.boolean(selected);\n\n    const option = window._document.createElement(\"option\");\n    const impl = idlUtils.implForWrapper(option);\n\n    if (text !== \"\") {\n      impl.text = text;\n    }\n    if (value !== undefined) {\n      impl.setAttributeNS(null, \"value\", value);\n    }\n    if (defaultSelected) {\n      impl.setAttributeNS(null, \"selected\", \"\");\n    }\n    impl._selectedness = selected;\n\n    return option;\n  }\n  Object.defineProperty(Option, \"prototype\", {\n    value: this.HTMLOptionElement.prototype,\n    configurable: false,\n    enumerable: false,\n    writable: false\n  });\n  Object.defineProperty(window, \"Option\", {\n    value: Option,\n    configurable: true,\n    enumerable: false,\n    writable: true\n  });\n\n  function Image() {\n    const img = window._document.createElement(\"img\");\n    const impl = idlUtils.implForWrapper(img);\n\n    if (arguments.length > 0) {\n      impl.setAttributeNS(null, \"width\", String(arguments[0]));\n    }\n    if (arguments.length > 1) {\n      impl.setAttributeNS(null, \"height\", String(arguments[1]));\n    }\n\n    return img;\n  }\n  Object.defineProperty(Image, \"prototype\", {\n    value: this.HTMLImageElement.prototype,\n    configurable: false,\n    enumerable: false,\n    writable: false\n  });\n  Object.defineProperty(window, \"Image\", {\n    value: Image,\n    configurable: true,\n    enumerable: false,\n    writable: true\n  });\n\n  function Audio(src) {\n    const audio = window._document.createElement(\"audio\");\n    const impl = idlUtils.implForWrapper(audio);\n    impl.setAttributeNS(null, \"preload\", \"auto\");\n\n    if (src !== undefined) {\n      impl.setAttributeNS(null, \"src\", String(src));\n    }\n\n    return audio;\n  }\n  Object.defineProperty(Audio, \"prototype\", {\n    value: this.HTMLAudioElement.prototype,\n    configurable: false,\n    enumerable: false,\n    writable: false\n  });\n  Object.defineProperty(window, \"Audio\", {\n    value: Audio,\n    configurable: true,\n    enumerable: false,\n    writable: true\n  });\n\n  this.postMessage = postMessage;\n\n  this.atob = function (str) {\n    const result = atob(str);\n    if (result === null) {\n      throw new DOMException(\"The string to be decoded contains invalid characters.\", \"InvalidCharacterError\");\n    }\n    return result;\n  };\n\n  this.btoa = function (str) {\n    const result = btoa(str);\n    if (result === null) {\n      throw new DOMException(\"The string to be encoded contains invalid characters.\", \"InvalidCharacterError\");\n    }\n    return result;\n  };\n\n  this.FileReader = createFileReader({\n    window: this\n  }).interface;\n  this.WebSocket = createWebSocket({\n    window: this\n  }).interface;\n\n  const AbortSignalWrapper = createAbortSignal({\n    window: this\n  });\n  this.AbortSignal = AbortSignalWrapper.interface;\n  this.AbortController = createAbortController({\n    AbortSignal: AbortSignalWrapper\n  }).interface;\n\n  this.XMLHttpRequest = createXMLHttpRequest(this);\n\n  // TODO: necessary for Blob and FileReader due to different-globals weirdness; investigate how to avoid this.\n  this.ArrayBuffer = ArrayBuffer;\n  this.Int8Array = Int8Array;\n  this.Uint8Array = Uint8Array;\n  this.Uint8ClampedArray = Uint8ClampedArray;\n  this.Int16Array = Int16Array;\n  this.Uint16Array = Uint16Array;\n  this.Int32Array = Int32Array;\n  this.Uint32Array = Uint32Array;\n  this.Float32Array = Float32Array;\n  this.Float64Array = Float64Array;\n\n  this.stop = function () {\n    const manager = idlUtils.implForWrapper(this._document)._requestManager;\n    if (manager) {\n      manager.close();\n    }\n  };\n\n  this.close = function () {\n    // Recursively close child frame windows, then ourselves.\n    const currentWindow = this;\n    (function windowCleaner(windowToClean) {\n      for (let i = 0; i < windowToClean.length; i++) {\n        windowCleaner(windowToClean[i]);\n      }\n\n      // We\"re already in our own window.close().\n      if (windowToClean !== currentWindow) {\n        windowToClean.close();\n      }\n    }(this));\n\n    // Clear out all listeners. Any in-flight or upcoming events should not get delivered.\n    idlUtils.implForWrapper(this)._eventListeners = Object.create(null);\n\n    if (this._document) {\n      if (this._document.body) {\n        this._document.body.innerHTML = \"\";\n      }\n\n      if (this._document.close) {\n        // It's especially important to clear out the listeners here because document.close() causes a \"load\" event to\n        // fire.\n        idlUtils.implForWrapper(this._document)._eventListeners = Object.create(null);\n        this._document.close();\n      }\n      const doc = idlUtils.implForWrapper(this._document);\n      if (doc._requestManager) {\n        doc._requestManager.close();\n      }\n      delete this._document;\n    }\n\n    this.__stopAllTimers();\n    WebSocketImpl.cleanUpWindow(this);\n  };\n\n  this.getComputedStyle = function (elt) {\n    elt = Element.convert(elt);\n\n    const declaration = new CSSStyleDeclaration();\n    const { forEach, indexOf } = Array.prototype;\n    const { style } = elt;\n\n    function setPropertiesFromRule(rule) {\n      if (!rule.selectorText) {\n        return;\n      }\n\n      const cssSelectorSplitRe = /((?:[^,\"']|\"[^\"]*\"|'[^']*')+)/;\n      const selectors = rule.selectorText.split(cssSelectorSplitRe);\n      let matched = false;\n\n      for (const selectorText of selectors) {\n        if (selectorText !== \"\" && selectorText !== \",\" && !matched && matchesDontThrow(elt, selectorText)) {\n          matched = true;\n          forEach.call(rule.style, property => {\n            declaration.setProperty(\n              property,\n              rule.style.getPropertyValue(property),\n              rule.style.getPropertyPriority(property)\n            );\n          });\n        }\n      }\n    }\n\n    function readStylesFromStyleSheet(sheet) {\n      forEach.call(sheet.cssRules, rule => {\n        if (rule.media) {\n          if (indexOf.call(rule.media, \"screen\") !== -1) {\n            forEach.call(rule.cssRules, setPropertiesFromRule);\n          }\n        } else {\n          setPropertiesFromRule(rule);\n        }\n      });\n    }\n\n    if (!parsedDefaultStyleSheet) {\n      parsedDefaultStyleSheet = cssom.parse(defaultStyleSheet);\n    }\n    readStylesFromStyleSheet(parsedDefaultStyleSheet);\n    forEach.call(elt.ownerDocument.styleSheets, readStylesFromStyleSheet);\n\n    forEach.call(style, property => {\n      declaration.setProperty(property, style.getPropertyValue(property), style.getPropertyPriority(property));\n    });\n\n    return declaration;\n  };\n\n  // The captureEvents() and releaseEvents() methods must do nothing\n  this.captureEvents = function () {};\n\n  this.releaseEvents = function () {};\n\n  ///// PUBLIC DATA PROPERTIES (TODO: should be getters)\n\n  function wrapConsoleMethod(method) {\n    return (...args) => {\n      window._virtualConsole.emit(method, ...args);\n    };\n  }\n\n  this.console = {\n    assert: wrapConsoleMethod(\"assert\"),\n    clear: wrapConsoleMethod(\"clear\"),\n    count: wrapConsoleMethod(\"count\"),\n    countReset: wrapConsoleMethod(\"countReset\"),\n    debug: wrapConsoleMethod(\"debug\"),\n    dir: wrapConsoleMethod(\"dir\"),\n    dirxml: wrapConsoleMethod(\"dirxml\"),\n    error: wrapConsoleMethod(\"error\"),\n    group: wrapConsoleMethod(\"group\"),\n    groupCollapsed: wrapConsoleMethod(\"groupCollapsed\"),\n    groupEnd: wrapConsoleMethod(\"groupEnd\"),\n    info: wrapConsoleMethod(\"info\"),\n    log: wrapConsoleMethod(\"log\"),\n    table: wrapConsoleMethod(\"table\"),\n    time: wrapConsoleMethod(\"time\"),\n    timeEnd: wrapConsoleMethod(\"timeEnd\"),\n    trace: wrapConsoleMethod(\"trace\"),\n    warn: wrapConsoleMethod(\"warn\")\n  };\n\n  function notImplementedMethod(name) {\n    return function () {\n      notImplemented(name, window);\n    };\n  }\n\n  define(this, {\n    name: \"\",\n    status: \"\",\n    devicePixelRatio: 1,\n    innerWidth: 1024,\n    innerHeight: 768,\n    outerWidth: 1024,\n    outerHeight: 768,\n    pageXOffset: 0,\n    pageYOffset: 0,\n    screenX: 0,\n    screenLeft: 0,\n    screenY: 0,\n    screenTop: 0,\n    scrollX: 0,\n    scrollY: 0,\n\n    alert: notImplementedMethod(\"window.alert\"),\n    blur: notImplementedMethod(\"window.blur\"),\n    confirm: notImplementedMethod(\"window.confirm\"),\n    focus: notImplementedMethod(\"window.focus\"),\n    moveBy: notImplementedMethod(\"window.moveBy\"),\n    moveTo: notImplementedMethod(\"window.moveTo\"),\n    open: notImplementedMethod(\"window.open\"),\n    print: notImplementedMethod(\"window.print\"),\n    prompt: notImplementedMethod(\"window.prompt\"),\n    resizeBy: notImplementedMethod(\"window.resizeBy\"),\n    resizeTo: notImplementedMethod(\"window.resizeTo\"),\n    scroll: notImplementedMethod(\"window.scroll\"),\n    scrollBy: notImplementedMethod(\"window.scrollBy\"),\n    scrollTo: notImplementedMethod(\"window.scrollTo\")\n  });\n\n  ///// INITIALIZATION\n\n  process.nextTick(() => {\n    if (!window.document) {\n      return; // window might've been closed already\n    }\n\n    if (window.document.readyState === \"complete\") {\n      fireAnEvent(\"load\", window, undefined, {}, window.document);\n    } else {\n      window.document.addEventListener(\"load\", () => {\n        fireAnEvent(\"load\", window, undefined, {}, window.document);\n\n        if (!idlUtils.implForWrapper(window._document)._pageShowingFlag) {\n          idlUtils.implForWrapper(window._document)._pageShowingFlag = true;\n          fireAnEvent(\"pageshow\", window, PageTransitionEvent, { persisted: false }, window.document);\n        }\n      });\n    }\n  });\n}",
+    "paraphrased": "Initialize the Window API with properties defined directly on each instance rather than its prototype.",
+    "conversational": "Where is the browser window built so that its members belong to the instance itself?",
+    "low_lexical_overlap": "Set up a browser global with individually attached members instead of inherited ones.",
+    "reviewed": true
+  },
+  {
+    "id": "4c9882549774c7e5561f10a33d6f0b94a2e9a45f9e21f632376e0d73db74cfbd",
+    "original": "This is a local function that creates the new replacement representing the mutation. Used to save code further down.",
+    "code": "function createReplacement(manifestFile, originalChange) {\n    var replacement = {\n        target:         manifestFile,\n        parent:         originalChange.parent,\n        after:          originalChange.after,\n        xmls:           originalChange.xmls,\n        versions:       originalChange.versions,\n        deviceTarget:   originalChange.deviceTarget\n    };\n    return replacement;\n}",
+    "paraphrased": "Create a replacement object for an existing mutation targeting a manifest file.",
+    "conversational": "How do I reuse the details of a change while pointing it at another manifest?",
+    "low_lexical_overlap": "Build a fresh edit descriptor for a different configuration document using the previous payload.",
+    "reviewed": true
+  },
+  {
+    "id": "ba8ba0ec4cfcae4f3f43ffbe670d89fef3b1e1bee54d9adfaa1c8ed4f9a96725",
+    "original": "Inserts multiple rows in a table limiting the amount of parallel requests. Note that here is a built-in method in the driver <code>executeConcurrent()</code> that allows you to execute multiple simultaneous requests using an Array or a Stream. Check out execute-concurrent-array.js for more information. You can also use existing libraries to limit concurrency in a loop, for example: - -",
+    "code": "async function example() {\n  await client.connect();\n  await client.execute(`CREATE KEYSPACE IF NOT EXISTS examples\n                        WITH replication = {'class': 'SimpleStrategy', 'replication_factor': '1' }`);\n  await client.execute(`USE examples`);\n  await client.execute(`CREATE TABLE IF NOT EXISTS tbl_sample_kv (id uuid, value text, PRIMARY KEY (id))`);\n\n  // The maximum amount of async executions that are going to be launched in parallel\n  // at any given time\n  const concurrencyLevel = 32;\n  const promises = new Array(concurrencyLevel);\n\n  const info = {\n    totalLength: 10000,\n    counter: 0\n  };\n\n  // Launch in parallel n async operations (n being the concurrency level)\n  for (let i = 0; i < concurrencyLevel; i++) {\n    promises[i] = executeOneAtATime(info);\n  }\n\n  try {\n    // The n promises are going to be resolved when all the executions are completed.\n    await Promise.all(promises);\n\n    console.log(`Finished executing ${info.totalLength} queries with a concurrency level of ${concurrencyLevel}.`);\n\n  } finally {\n    client.shutdown();\n  }\n}",
+    "paraphrased": "Insert many database rows while restricting the number of concurrent requests.",
+    "conversational": "How can I write a large batch of records without sending too many requests at once?",
+    "low_lexical_overlap": "Populate a database in bulk with a bounded number of outstanding operations.",
+    "reviewed": true
+  },
+  {
+    "id": "7be07510e91d2ee306931b4a8e9eb1ee224e4bce196b90dcfe8c4dfb92065ca4",
+    "original": "Simple Promiseify function that takes a Node API and return a version that supports promises. We use promises instead of synchronized functions to make the process less I/O bound and faster. It also simplifies the code.",
+    "code": "function promiseify(fn) {\n  return function () {\n    const args = [].slice.call(arguments, 0);\n    return new Promise((resolve, reject) => {\n      fn.apply(this, args.concat([function (err, value) {\n        if (err) {\n          reject(err);\n        } else {\n          resolve(value);\n        }\n      }]));\n    });\n  };\n}",
+    "paraphrased": "Wrap a callback-based Node API so it returns a Promise.",
+    "conversational": "How can I use a Node-style error-first callback function with async and await?",
+    "low_lexical_overlap": "Adapt a routine that signals completion through a handler into an awaitable result.",
+    "reviewed": true
+  },
+  {
+    "id": "f130ea8c89888de5bf8d3ccbbf94dd0c3dea7596fdee41e6aff9ac850de239d1",
+    "original": "merge plugins from the DB with ones from strider.json. The latter overrides the former",
+    "code": "function mergePlugins(branch, sjson) {\n  if (!branch) return sjson;\n  if (!sjson) return branch;\n  // if strict_plugins is not turned on, we merge each plugin config instead of overwriting.\n  var plugins = [];\n  var pluginMap = {};\n\n  for (var pluginIndex = 0; pluginIndex < sjson.length; pluginIndex++) {\n    plugins.push(sjson[pluginIndex]);\n    pluginMap[sjson[pluginIndex].id] = true;\n  }\n  for (var branchIndex = 0; branchIndex < branch.length; branchIndex++) {\n    if (!pluginMap[branch[branchIndex].id]) plugins.push(branch[branchIndex]);\n  }\n  return plugins;\n}",
+    "paraphrased": "Combine database plugins with file-based plugins, giving the file configuration precedence.",
+    "conversational": "How do I merge the two plugin lists so that entries from strider.json win on duplicate IDs?",
+    "low_lexical_overlap": "Unify stored and locally declared extensions, preferring the latter when identifiers clash.",
+    "reviewed": true
+  },
+  {
+    "id": "b4c4eeea457dbab158a6f43051509c261d2f144c0c5a8fa7df9cfe62438c312a",
+    "original": "(public) test primality with certainty >= 1-.5^t",
+    "code": "function bnIsProbablePrime(t) {\n  var i, x = this.abs()\n  if (x.t == 1 && x[0] <= lowprimes[lowprimes.length - 1]) {\n    for (i = 0; i < lowprimes.length; ++i)\n      if (x[0] == lowprimes[i]) return true\n    return false\n  }\n  if (x.isEven()) return false\n  i = 1\n  while (i < lowprimes.length) {\n    var m = lowprimes[i],\n      j = i + 1\n    while (j < lowprimes.length && m < lplim) m *= lowprimes[j++]\n    m = x.modInt(m)\n    while (i < j) if (m % lowprimes[i++] == 0) return false\n  }\n  return x.millerRabin(t)\n}",
+    "paraphrased": "Determine whether a big integer is probably prime with the documented confidence bound.",
+    "conversational": "How can I check if a large number is likely to be prime using a configurable certainty level?",
+    "low_lexical_overlap": "Screen an integer for compositeness with an adjustable probabilistic guarantee.",
+    "reviewed": true
+  },
+  {
+    "id": "860ecf92b2da09a2c378ff73504638e34ed218698e9c73da45233aa333e42878",
+    "original": "Randomizes whatever colors are currently being used.",
+    "code": "function() {\n\t\tvar colors = []\n\t\tvar trs = _$sortableDataList.find(\"li\");\n\t\tfor (var i=0; i<trs.length; i++) {\n\t\t\tcolors.push(utils.rgb2hex($(trs[i]).find(\".segmentColor\").css(\"background-color\")));\n\t\t}\n\t\tcolors = utils.shuffleArray(colors);\n\t\t_setColors(colors);\n\t}",
+    "paraphrased": "Shuffle the colors already assigned to the current items.",
+    "conversational": "How can I rearrange the existing palette without introducing new colors?",
+    "low_lexical_overlap": "Permute the currently displayed hues among their slots.",
+    "reviewed": true
+  },
+  {
+    "id": "273d2f1f86ac97f7c842061563c28e44edbd9750f2e376a9e5e36637e6dc0aec",
+    "original": "Returns the effective arguments for an expression that works like a function invocation. If 'node' is a CallExpression or a NewExpression, then its argument list is returned. If 'node' is a TaggedTemplateExpression, a new argument list is constructed from the substitution expressions, where the first element of the list is `undefined`. If 'node' is a Decorator, the argument list will be `undefined`, and its arguments and types will be supplied from calls to `getEffectiveArgumentCount` and `getEffectiveArgumentType`.",
+    "code": "function getEffectiveCallArguments(node) {\n            var args;\n            if (node.kind === 170 /* TaggedTemplateExpression */) {\n                var template = node.template;\n                args = [undefined];\n                if (template.kind === 183 /* TemplateExpression */) {\n                    ts.forEach(template.templateSpans, function (span) {\n                        args.push(span.expression);\n                    });\n                }\n            }\n            else if (node.kind === 139 /* Decorator */) {\n                // For a decorator, we return undefined as we will determine\n                // the number and types of arguments for a decorator using\n                // `getEffectiveArgumentCount` and `getEffectiveArgumentType` below.\n                return undefined;\n            }\n            else {\n                args = node.arguments || emptyArray;\n            }\n            return args;\n        }",
+    "paraphrased": "Compute effective invocation arguments for ordinary calls, constructors and tagged templates, leaving decorators undefined.",
+    "conversational": "How can I obtain the arguments for different call-like syntax nodes, including template tags and decorators?",
+    "low_lexical_overlap": "Derive the inputs of callable syntax, synthesizing entries for interpolated literals and deferring annotation invocations.",
+    "reviewed": true
+  },
+  {
+    "id": "945189d93a5015622b232d45a1c7ae6ae86cb403d8b7f89fccaed4ce00b6279c",
+    "original": "Insert a jquery element at a specific position",
+    "code": "function insertAt(parent, selector, index, element) {\n    var lastIndex = parent.children(selector).length;\n    if (index < 0) {\n        index = Math.max(0, lastIndex + 1 + index);\n    }\n    parent.append(element);\n\n    if (index < lastIndex) {\n        parent.children(selector).eq(index).before(parent.children(selector).last());\n    }\n}",
+    "paraphrased": "Insert a jQuery element at a requested child index.",
+    "conversational": "How can I put an element at a chosen spot among matching children?",
+    "low_lexical_overlap": "Place a page node at an ordinal location within a parent's filtered offspring.",
+    "reviewed": true
+  },
+  {
+    "id": "666bf932a2bd7fee16c246958933940f2c36f99338681f7a40a031944d0d3f44",
+    "original": "Finds the highest element in the tree we can find that starts at the provided position. The element must be a direct child of some node list in the tree. This way after we return it, we can easily return its next sibling in the list.",
+    "code": "function findHighestListElementThatStartsAtPosition(position) {\n                // Clear out any cached state about the last node we found.\n                currentArray = undefined;\n                currentArrayIndex = -1 /* Value */;\n                current = undefined;\n                // Recurse into the source file to find the highest node at this position.\n                forEachChild(sourceFile, visitNode, visitArray);\n                return;\n                function visitNode(node) {\n                    if (position >= node.pos && position < node.end) {\n                        // Position was within this node.  Keep searching deeper to find the node.\n                        forEachChild(node, visitNode, visitArray);\n                        // don't procede any futher in the search.\n                        return true;\n                    }\n                    // position wasn't in this node, have to keep searching.\n                    return false;\n                }\n                function visitArray(array) {\n                    if (position >= array.pos && position < array.end) {\n                        // position was in this array.  Search through this array to see if we find a\n                        // viable element.\n                        for (var i = 0, n = array.length; i < n; i++) {\n                            var child = array[i];\n                            if (child) {\n                                if (child.pos === position) {\n                                    // Found the right node.  We're done.\n                                    currentArray = array;\n                                    currentArrayIndex = i;\n                                    current = child;\n                                    return true;\n                                }\n                                else {\n                                    if (child.pos < position && position < child.end) {\n                                        // Position in somewhere within this child.  Search in it and\n                                        // stop searching in this array.\n                                        forEachChild(child, visitNode, visitArray);\n                                        return true;\n                                    }\n                                }\n                            }\n                        }\n                    }\n                    // position wasn't in this array, have to keep searching.\n                    return false;\n                }\n            }",
+    "paraphrased": "Locate the outermost list element beginning at the supplied position in a syntax tree.",
+    "conversational": "How do I find the highest node at an offset that belongs directly to a list of siblings?",
+    "low_lexical_overlap": "Find the shallowest matching syntax entry at a given starting offset within an ordered collection.",
+    "reviewed": true
+  },
+  {
+    "id": "6c250855c4fffc5d1019d85c8adf1c63d867762bf1d2318164e67074bdf44ce7",
+    "original": "Gets all scripts defined in config.xml with the specified type and platforms.",
+    "code": "function getScriptsFromConfigXml (hook, opts) {\n    var configPath = cordovaUtil.projectConfig(opts.projectRoot);\n    var configXml = new ConfigParser(configPath);\n\n    return configXml.getHookScripts(hook, opts.cordova.platforms).map(function (scriptElement) {\n        return {\n            path: scriptElement.attrib.src,\n            fullPath: path.join(opts.projectRoot, scriptElement.attrib.src)\n        };\n    });\n}",
+    "paraphrased": "Read hook scripts of a given type and platform from config.xml.",
+    "conversational": "Where can I get the paths of scripts configured for a particular Cordova hook and platform?",
+    "low_lexical_overlap": "Resolve lifecycle executable locations declared in an XML project configuration for selected environments.",
+    "reviewed": true
+  },
+  {
+    "id": "e2a62390a94724af1bbfa2aba35cf1424ecdc25df0889d952a30bb019ea496f6",
+    "original": "Compiles the JavaScript target.",
+    "code": "function compileJs(options) {\n  runCommand(\"python\", [\n    path.join(emscriptenDirectory, \"em++\"),\n    \"shared.bc\"\n  ].concat(commonOptions).concat([\n    \"--post-js\", options.post,\n    \"--closure\", \"1\",\n    \"-s\", \"WASM=0\",\n    \"-s\", \"EXPORTED_FUNCTIONS=[\" + exportedFunctionsArg + \"]\",\n    \"-s\", \"ALLOW_MEMORY_GROWTH=1\",\n    \"-s\", \"ELIMINATE_DUPLICATE_FUNCTIONS=1\",\n    \"-s\", \"MODULARIZE_INSTANCE=1\",\n    \"-s\", \"EXPORT_NAME=\\\"Binaryen\\\"\",\n    \"-o\", options.out,\n    \"-Oz\"\n  ]));\n}",
+    "paraphrased": "Compile the JavaScript output target.",
+    "conversational": "Where is the build command that produces the JavaScript artifact?",
+    "low_lexical_overlap": "Invoke the toolchain to generate a browser script rather than WebAssembly.",
+    "reviewed": true
+  },
+  {
+    "id": "aac9e84140f1e4f258a9ee66728b1381ed2b22ff070d46ab6cbd314ebd6d7ddb",
+    "original": "Calculate the value of keyProvider @param {string | string[] | function} keyProvider",
+    "code": "async function __calcKeyProvider(keyProvider) {\n    if (!keyProvider) { return []; }\n\n    // if keyProvider is function\n    if (keyProvider.apply && keyProvider.call) {\n        keyProvider = keyProvider();\n    }\n\n    // resolve for Promise\n    keyProvider = await Promise.resolve(keyProvider);\n\n    if (!Array.isArray(keyProvider)) {\n        keyProvider = [ keyProvider ];\n    }\n\n    for (let key of keyProvider) {\n        if (!EvtKey.isValidPrivateKey(key)) {\n            throw new Error(\"Invalid private key\");\n        }\n    }\n\n    return keyProvider;\n}",
+    "paraphrased": "Resolve a key provider into an array of validated private keys.",
+    "conversational": "How do I handle a key supplied directly, through a function or a promise, and make sure it is valid?",
+    "low_lexical_overlap": "Normalize credential material from deferred or immediate sources into a checked collection.",
+    "reviewed": true
+  },
+  {
+    "id": "7469bb7549738644d7928340bc645a3e14b1403a3e4c84f3e6962b2a665c72f5",
+    "original": "A message can contain a list of items.",
+    "code": "function MessageList(props) {\n  const { children, className, items } = props\n  const classes = cx('list', className)\n  const rest = getUnhandledProps(MessageList, props)\n  const ElementType = getElementType(MessageList, props)\n\n  return (\n    <ElementType {...rest} className={classes}>\n      {childrenUtils.isNil(children) ? _.map(items, MessageItem.create) : children}\n    </ElementType>\n  )\n}",
+    "paraphrased": "Render a list of items within a message component.",
+    "conversational": "How can I display several entries inside a message rather than plain text?",
+    "low_lexical_overlap": "Present multiple records together within a notification body.",
+    "reviewed": true
+  },
+  {
+    "id": "e320b49393a8199573557ab420a936ace5aa0174022a6eea2461abe944ed2f96",
+    "original": "/--- API Constructs a new server that you can call .listen() on, in the various forms node supports. You need to first assign some handlers to the various LDAP operations however. The options object currently only takes a certificate/private key, and a bunyan logger handle. This object exposes the following events: - 'error' - 'close' @param {Object} options (optional) parameterization object.",
+    "code": "function Server(options) {\n  if (options) {\n    if (typeof (options) !== 'object')\n      throw new TypeError('options (object) required');\n    if (typeof (options.log) !== 'object')\n      throw new TypeError('options.log must be an object');\n\n    if (options.certificate || options.key) {\n      if (!(options.certificate && options.key) ||\n          (typeof (options.certificate) !== 'string' &&\n          !Buffer.isBuffer(options.certificate)) ||\n          (typeof (options.key) !== 'string' &&\n          !Buffer.isBuffer(options.key))) {\n        throw new TypeError('options.certificate and options.key ' +\n                            '(string or buffer) are both required for TLS');\n      }\n    }\n  } else {\n    options = {};\n  }\n  var self = this;\n\n  EventEmitter.call(this, options);\n\n  this._chain = [];\n  this.log = options.log;\n  this.strictDN = (options.strictDN !== undefined) ? options.strictDN : true;\n\n  var log = this.log;\n\n  function setupConnection(c) {\n    assert.ok(c);\n\n    if (c.type === 'unix') {\n      c.remoteAddress = self.server.path;\n      c.remotePort = c.fd;\n    } else if (c.socket) {\n      // TLS\n      c.remoteAddress = c.socket.remoteAddress;\n      c.remotePort = c.socket.remotePort;\n    }\n\n\n    var rdn = new dn.RDN({cn: 'anonymous'});\n\n    c.ldap = {\n      id: c.remoteAddress + ':' + c.remotePort,\n      config: options,\n      _bindDN: new DN([rdn])\n    };\n    c.addListener('timeout', function () {\n      log.trace('%s timed out', c.ldap.id);\n      c.destroy();\n    });\n    c.addListener('end', function () {\n      log.trace('%s shutdown', c.ldap.id);\n    });\n    c.addListener('error', function (err) {\n      log.warn('%s unexpected connection error', c.ldap.id, err);\n      self.emit('clientError', err);\n      c.destroy();\n    });\n    c.addListener('close', function (had_err) {\n      log.trace('%s close; had_err=%j', c.ldap.id, had_err);\n      c.end();\n    });\n\n    c.ldap.__defineGetter__('bindDN', function () {\n      return c.ldap._bindDN;\n    });\n    c.ldap.__defineSetter__('bindDN', function (val) {\n      if (!(val instanceof DN))\n        throw new TypeError('DN required');\n\n      c.ldap._bindDN = val;\n      return val;\n    });\n    return c;\n  }\n\n  function newConnection(c) {\n    setupConnection(c);\n    log.trace('new connection from %s', c.ldap.id);\n\n    dtrace.fire('server-connection', function () {\n      return [c.remoteAddress];\n    });\n\n    c.parser = new Parser({\n      log: options.log\n    });\n    c.parser.on('message', function (req) {\n      req.connection = c;\n      req.logId = c.ldap.id + '::' + req.messageID;\n      req.startTime = new Date().getTime();\n\n      if (log.debug())\n        log.debug('%s: message received: req=%j', c.ldap.id, req.json);\n\n      var res = getResponse(req);\n      if (!res) {\n        log.warn('Unimplemented server method: %s', req.type);\n        c.destroy();\n        return false;\n      }\n\n      // parse string DNs for routing/etc\n      try {\n        switch (req.protocolOp) {\n        case Protocol.LDAP_REQ_BIND:\n          req.name = dn.parse(req.name);\n          break;\n        case Protocol.LDAP_REQ_ADD:\n        case Protocol.LDAP_REQ_COMPARE:\n        case Protocol.LDAP_REQ_DELETE:\n          req.entry = dn.parse(req.entry);\n          break;\n        case Protocol.LDAP_REQ_MODIFY:\n          req.object = dn.parse(req.object);\n          break;\n        case Protocol.LDAP_REQ_MODRDN:\n          req.entry = dn.parse(req.entry);\n          // TODO: handle newRdn/Superior\n          break;\n        case Protocol.LDAP_REQ_SEARCH:\n          req.baseObject = dn.parse(req.baseObject);\n          break;\n        default:\n          break;\n        }\n      } catch (e) {\n        if (self.strictDN) {\n          return res.end(errors.LDAP_INVALID_DN_SYNTAX);\n        }\n      }\n\n      res.connection = c;\n      res.logId = req.logId;\n      res.requestDN = req.dn;\n\n      var chain = self._getHandlerChain(req, res);\n\n      var i = 0;\n      return function (err) {\n        function sendError(err) {\n          res.status = err.code || errors.LDAP_OPERATIONS_ERROR;\n          res.matchedDN = req.suffix ? req.suffix.toString() : '';\n          res.errorMessage = err.message || '';\n          return res.end();\n        }\n\n        function after() {\n          if (!self._postChain || !self._postChain.length)\n            return;\n\n          function next() {} // stub out next for the post chain\n\n          self._postChain.forEach(function (c) {\n            c.call(self, req, res, next);\n          });\n        }\n\n        if (err) {\n          log.trace('%s sending error: %s', req.logId, err.stack || err);\n          self.emit('clientError', err);\n          sendError(err);\n          return after();\n        }\n\n        try {\n          var next = arguments.callee;\n          if (chain.handlers[i])\n            return chain.handlers[i++].call(chain.backend, req, res, next);\n\n          if (req.protocolOp === Protocol.LDAP_REQ_BIND && res.status === 0)\n            c.ldap.bindDN = req.dn;\n\n          return after();\n        } catch (e) {\n          if (!e.stack)\n            e.stack = e.toString();\n          log.error('%s uncaught exception: %s', req.logId, e.stack);\n          return sendError(new errors.OperationsError(e.message));\n        }\n\n      }();\n    });\n\n    c.parser.on('error', function (err, message) {\n      self.emit('error', new VError(err, 'Parser error for %s', c.ldap.id));\n\n      if (!message)\n        return c.destroy();\n\n      var res = getResponse(message);\n      if (!res)\n        return c.destroy();\n\n      res.status = 0x02; // protocol error\n      res.errorMessage = err.toString();\n      return c.end(res.toBer());\n    });\n\n    c.on('data', function (data) {\n      if (log.trace())\n        log.trace('data on %s: %s', c.ldap.id, util.inspect(data));\n\n      c.parser.write(data);\n    });\n\n  } // end newConnection\n\n  this.routes = {};\n  if ((options.cert || options.certificate) && options.key) {\n    options.cert = options.cert || options.certificate;\n    this.server = tls.createServer(options, newConnection);\n  } else {\n    this.server = net.createServer(newConnection);\n  }\n  this.server.log = options.log;\n  this.server.ldap = {\n    config: options\n  };\n  this.server.on('close', function () {\n    self.emit('close');\n  });\n  this.server.on('error', function (err) {\n    self.emit('error', err);\n  });\n}",
+    "paraphrased": "Construct an LDAP server supporting ordinary or TLS connections and operation handlers.",
+    "conversational": "How do I initialize an LDAP service with optional certificates and logging before it starts listening?",
+    "low_lexical_overlap": "Set up a directory-protocol endpoint with optional encrypted transport and request dispatch.",
+    "reviewed": true
+  },
+  {
+    "id": "e9ab71427d8714f086a3259ba888bcbcc8b7b939ba00e63c54a478b9bb6500a7",
+    "original": "Creates a new Index instance. @classdesc Describes a CQL index. @param {String} name @param {String} target @param {Number|String} kind @param {Object} options @alias module:metadata~Index",
+    "code": "function Index(name, target, kind, options) {\n  /**\n   * Name of the index.\n   * @type {String}\n   */\n  this.name = name;\n  /**\n   * Target of the index.\n   * @type {String}\n   */\n  this.target = target;\n  /**\n   * A numeric value representing index kind (0: custom, 1: keys, 2: composite);\n   * @type {Number}\n   */\n  this.kind = typeof kind === 'string' ? getKindByName(kind) : kind;\n  /**\n   * An associative array containing the index options\n   * @type {Object}\n   */\n  this.options = options;\n}",
+    "paraphrased": "Initialize metadata for a CQL index with a name, target, kind and options.",
+    "conversational": "How do I create an object describing a Cassandra index and its configuration?",
+    "low_lexical_overlap": "Represent a database lookup structure with its designated field, category and settings.",
+    "reviewed": true
+  },
+  {
+    "id": "7809051d8331a0210d4462ec58b5c7e7d2374b2658862f67dfa02cf6ce301604",
+    "original": "Add an extra underscore to identifiers that start with two underscores to avoid issues with magic names like '__proto__'",
+    "code": "function escapeIdentifier(identifier) {\n        return identifier.length >= 2 && identifier.charCodeAt(0) === 95 /* _ */ && identifier.charCodeAt(1) === 95 /* _ */ ? \"_\" + identifier : identifier;\n    }",
+    "paraphrased": "Prefix identifiers beginning with two underscores with one more underscore.",
+    "conversational": "How do I escape names that start with double underscores to avoid special JavaScript properties?",
+    "low_lexical_overlap": "Prepend a third underline character to a name whose first two characters are already underlines.",
+    "reviewed": true
+  },
+  {
+    "id": "a6cdabc1dc4320fe6f38c5d50aeeb830222113a10583bc12208210aa788f290d",
+    "original": "Comparator function to pass to Array.sort @param {Object} firstCap first capability @param {Object} secondCap second capability",
+    "code": "function compareCapabilities(firstCap, secondCap) {\n    var firstCapName = getCapabilityName(firstCap);\n    var secondCapName = getCapabilityName(secondCap);\n\n    if (firstCapName < secondCapName) {\n        return -1;\n    }\n\n    if (firstCapName > secondCapName) {\n        return 1;\n    }\n\n    return 0;\n}",
+    "paraphrased": "Compare two capabilities for sorting.",
+    "conversational": "How do I order capability objects alphabetically by their names?",
+    "low_lexical_overlap": "Provide a three-way ordering for feature descriptors based on their labels.",
+    "reviewed": true
+  },
+  {
+    "id": "4b3a96ee3095375be289c671ecbd7985e18de946286e81c7712448e718af1812",
+    "original": "Add all required runtime events",
+    "code": "function addRuntimeEvents() {\n            cleanUpRuntimeEvents();\n\n            // @see https://developers.google.com/web/updates/2017/01/scrolling-intervention\n            document.addEventListener('touchmove', onMove, getPassiveSupported() ? { passive: false } : false);\n            document.addEventListener('touchend', onUp);\n            document.addEventListener('touchcancel', stopTracking);\n            document.addEventListener('mousemove', onMove, getPassiveSupported() ? { passive: false } : false);\n            document.addEventListener('mouseup', onUp);\n        }",
+    "paraphrased": "Register the required runtime input event listeners.",
+    "conversational": "Where do I attach the mouse and touch handlers needed during interaction?",
+    "low_lexical_overlap": "Subscribe the document to ongoing pointer movement, release and cancellation notifications.",
+    "reviewed": true
+  },
+  {
+    "id": "519be1843ef2dc85f718de63cb1717f5850477b21249633a0beae7ab2c984ced",
+    "original": "Records movement for the last 100ms @param {number} x",
+    "code": "function addTrackingPoint(x, y) {\n            var time = Date.now();\n            while (trackingPoints.length > 0) {\n                if (time - trackingPoints[0].time <= 100) {\n                    break;\n                }\n                trackingPoints.shift();\n            }\n\n            trackingPoints.push({ x: x, y: y, time: time });\n        }",
+    "paraphrased": "Maintain movement samples from the most recent 100 milliseconds.",
+    "conversational": "How can I keep only the last tenth of a second of pointer positions?",
+    "low_lexical_overlap": "Retain a short rolling history of coordinate readings, expiring stale entries.",
+    "reviewed": true
+  },
+  {
+    "id": "81152f19cbf2db29abf8ce298efa2d4030c79c8b2888902dc7a62a466ee1b973",
+    "original": "Stops and removes all web socket handlers that are listening in scope of the currect session. @param {Object} server - The instance of NodeJs HTTP server, which hosts Appium",
+    "code": "async function removeAllSessionWebSocketHandlers (server, sessionId) {\n  if (!server || !_.isFunction(server.getWebSocketHandlers)) {\n    return;\n  }\n\n  const activeHandlers = await server.getWebSocketHandlers(sessionId);\n  for (const pathname of _.keys(activeHandlers)) {\n    await server.removeWebSocketHandler(pathname);\n  }\n}",
+    "paraphrased": "Remove all WebSocket handlers associated with the current session.",
+    "conversational": "How can I clean up the socket routes that belong to an ended Appium session?",
+    "low_lexical_overlap": "Unregister every persistent connection endpoint tied to a particular interaction context.",
+    "reviewed": true
+  },
+  {
+    "id": "35d7f9baef0320dec3c3536b15d5e4efb8e35b40dbd552b24f2d0fe49e15e1d0",
+    "original": "Searching function @param {string} arguments[0] Name of the table to search for @param {string} arguments[1] [Location of the database file] (Optional) @param {string} arguments[2] Name of the column/key to match @param {object} arguments[3] The part of the value of the key that is being lookup @param {function} arguments[4] Callback function function search(tableName, field, keyword, callback) {",
+    "code": "function search() {\n\n    let tableName = arguments[0];\n    var fname = '';\n    var field;\n    var keyword;\n    var callback;\n\n    if (arguments.length === 4) {\n        fname = path.join(userData, tableName + '.json');\n        field = arguments[1];\n        keyword = arguments[2];\n        callback = arguments[3];\n    } else if (arguments.length === 5) {\n        fname = path.join(arguments[1], arguments[0] + '.json');\n        field = arguments[2];\n        keyword = arguments[3];\n        callback = arguments[4];\n    }\n\n    let exists = fs.existsSync(fname);\n\n    if (exists) {\n        let table = JSON.parse(fs.readFileSync(fname));\n        let rows = table[tableName];\n\n        if (rows.length > 0) {\n\n            // Declare an empty list\n            let foundRows = [];\n\n            for (var i = 0; i < rows.length; i++) {\n                // Check if key exists\n                if (rows[i].hasOwnProperty(field)) {\n                    // Make sure that an object is converted to string before\n                    // applying toLowerCase()\n                    let value = rows[i][field].toString().toLowerCase();\n                    let n = value.search(keyword.toString().toLowerCase());\n\n                    if (n !== -1) {\n                        // The substring is found, add object to the list.\n                        foundRows.push(rows[i]);\n                    }\n\n                } else {\n                    callback(false, 2);\n                    return;\n                }\n            }\n\n            callback(true, foundRows);\n            return;\n\n        } else {\n            callback(false, []);\n            return;\n        }\n    } else {\n        callback(false, 'Table file does not exist!');\n        return;\n    }\n}",
+    "paraphrased": "Search a JSON-backed table by a specified field and partial value.",
+    "conversational": "How do I find records matching a keyword in a column of my file-based database?",
+    "low_lexical_overlap": "Look up entries in a locally stored collection using a fragment of an attribute's contents.",
+    "reviewed": true
+  },
+  {
+    "id": "c9a5bf43b7d49edee791e0057d505d7a713b95fdc20099e59bc8434a65af4c35",
+    "original": "Allows to store prepared queries and retrieval by query or query id. @param {Number} maxPrepared @param {Function} logger @constructor",
+    "code": "function PreparedQueries(maxPrepared, logger) {\n  this.length = 0;\n  this._maxPrepared = maxPrepared;\n  this._mapByKey = {};\n  this._mapById = {};\n  this._logger = logger;\n}",
+    "paraphrased": "Initialize a store for prepared queries indexed by query text and ID.",
+    "conversational": "Where can I set up a bounded cache that can find prepared statements by either their text or identifier?",
+    "low_lexical_overlap": "Create storage for reusable database statements with two lookup mappings.",
+    "reviewed": true
+  },
+  {
+    "id": "27e7d5abe9e57399e9b9713233e5b3415b5e83be152c799b08cbd73bab68f2d5",
+    "original": "Translate native top level events into event types. @param {string} topLevelType",
+    "code": "function getCompositionEventType(topLevelType) {\n  switch (topLevelType) {\n    case TOP_COMPOSITION_START:\n      return eventTypes.compositionStart;\n    case TOP_COMPOSITION_END:\n      return eventTypes.compositionEnd;\n    case TOP_COMPOSITION_UPDATE:\n      return eventTypes.compositionUpdate;\n  }\n}",
+    "paraphrased": "Map native top-level composition events to their internal event types.",
+    "conversational": "How do I translate browser composition start, update and end notifications into framework events?",
+    "low_lexical_overlap": "Convert input-method lifecycle signals into the corresponding synthetic categories.",
+    "reviewed": true
+  },
+  {
+    "id": "ce65489d1b614de0f599cbb6b2480acb28e7a0c53b9032ce5d92eb889862092c",
+    "original": "Attempt to update code on the fly, fall back to a hard reload.",
+    "code": "async function tryApplyUpdates (onHotUpdateSuccess) {\n  if (!module.hot) {\n    // HotModuleReplacementPlugin is not in Webpack configuration.\n    console.error('HotModuleReplacementPlugin is not in Webpack configuration.')\n    // window.location.reload();\n    return\n  }\n\n  if (!isUpdateAvailable() || !canApplyUpdates()) {\n    return\n  }\n\n  function handleApplyUpdates (err, updatedModules) {\n    if (err || hadRuntimeError) {\n      if (err) {\n        console.warn('Error while applying updates, reloading page', err)\n      }\n      if (hadRuntimeError) {\n        console.warn('Had runtime error previously, reloading page')\n      }\n      window.location.reload()\n      return\n    }\n\n    if (typeof onHotUpdateSuccess === 'function') {\n      // Maybe we want to do something.\n      onHotUpdateSuccess()\n    }\n\n    if (isUpdateAvailable()) {\n      // While we were updating, there was a new update! Do it again.\n      tryApplyUpdates()\n    }\n  }\n\n  // https://webpack.github.io/docs/hot-module-replacement.html#check\n  try {\n    const updatedModules = await module.hot.check(/* autoApply */ {\n      ignoreUnaccepted: true\n    })\n    if (updatedModules) {\n      handleApplyUpdates(null, updatedModules)\n    }\n  } catch (err) {\n    handleApplyUpdates(err, null)\n  }\n}",
+    "paraphrased": "Try hot-updating the code and use a full reload if the update fails.",
+    "conversational": "How can I apply changes without refreshing the page unless hot replacement fails?",
+    "low_lexical_overlap": "Attempt to swap live modules in place, resorting to restarting the document when necessary.",
+    "reviewed": true
+  },
+  {
+    "id": "02ffa5db67a7b2bc34b3718d10dcc63834addacd3628e569df9fca8f61399da0",
+    "original": "Clear numeric filters. @method @private @param {string|SearchParameters.clearCallback} [attribute] optional string or function - If not given, means to clear all the filters. - If `string`, means to clear all refinements for the `attribute` named filter. - If `function`, means to clear all the refinements that return truthy values.",
+    "code": "function _clearNumericRefinements(attribute) {\n    if (isUndefined(attribute)) {\n      if (isEmpty(this.numericRefinements)) return this.numericRefinements;\n      return {};\n    } else if (isString(attribute)) {\n      if (isEmpty(this.numericRefinements[attribute])) return this.numericRefinements;\n      return omit(this.numericRefinements, attribute);\n    } else if (isFunction(attribute)) {\n      var hasChanged = false;\n      var newNumericRefinements = reduce(this.numericRefinements, function(memo, operators, key) {\n        var operatorList = {};\n\n        forEach(operators, function(values, operator) {\n          var outValues = [];\n          forEach(values, function(value) {\n            var predicateResult = attribute({val: value, op: operator}, key, 'numeric');\n            if (!predicateResult) outValues.push(value);\n          });\n          if (!isEmpty(outValues)) {\n            if (outValues.length !== values.length) hasChanged = true;\n            operatorList[operator] = outValues;\n          }\n          else hasChanged = true;\n        });\n\n        if (!isEmpty(operatorList)) memo[key] = operatorList;\n\n        return memo;\n      }, {});\n\n      if (hasChanged) return newNumericRefinements;\n      return this.numericRefinements;\n    }\n  }",
+    "paraphrased": "Clear numeric refinements globally, by attribute, or according to a predicate.",
+    "conversational": "How do I remove number-based search filters for a field or for entries matching a condition?",
+    "low_lexical_overlap": "Discard quantitative search constraints selectively or wipe the entire collection.",
+    "reviewed": true
+  },
+  {
+    "id": "03c5c06ef54456abc868c9fc013a466cc3bddbb8b988c5552cb1a882e1adf145",
+    "original": "Wraps an AndroidManifest file",
+    "code": "function AndroidManifest(path) {\n    this.path = path;\n    this.doc = xml.parseElementtreeSync(path);\n    if (this.doc.getroot().tag !== 'manifest') {\n        throw new Error('AndroidManifest at ' + path + ' has incorrect root node name (expected \"manifest\")');\n    }\n}",
+    "paraphrased": "Wrap an AndroidManifest XML file and validate its root element.",
+    "conversational": "How can I load an Android manifest into an object for further processing?",
+    "low_lexical_overlap": "Parse the mobile application's declaration document and reject an unexpected outer tag.",
+    "reviewed": true
+  },
+  {
+    "id": "0eea912141eb8d8bb0418626f742324e18312f1a77693161f4591db6b863d4e5",
+    "original": "███████╗ █████╗ ██╗██╗ ███████╗███████╗ ██████╗ ██████╗██╗ ██╗███████╗████████╗ ██╔════╝██╔══██╗██║██║ ██╔════╝██╔════╝██╔═══██╗██╔════╝██║ ██╔╝██╔════╝╚══██╔══╝ ███████╗███████║██║██║ ███████╗███████╗██║ ██║██║ █████╔╝ █████╗ ██║ ╚════██║██╔══██║██║██║ ╚════██║╚════██║██║ ██║██║ ██╔═██╗ ██╔══╝ ██║ ███████║██║ ██║██║███████╗███████║███████║╚██████╔╝╚██████╗██║ ██╗███████╗ ██║ ╚══════╝╚═╝ ╚═╝╚═╝╚══════╝╚══════╝╚══════╝ ╚═════╝ ╚═════╝╚═╝ ╚═╝╚══════╝ ╚═╝ SailsSocket A wrapper for an underlying Socket instance that communicates directly to the Socket.io server running inside of Sails. If no `socket` option is provied, SailsSocket will function as a mock. It will queue socket requests and event handler bindings, replaying them when the raw underlying socket actually connects. This is handy when we don't necessarily have the valid configuration to know WHICH SERVER to talk to yet, etc. It is also used by `io.socket` for your convenience. @constructor @api private ---------------------------------------------------------------------- Note: This constructor should not be used directly. To obtain a `SailsSocket` instance of your very own, run: ``` var mySocket = io.sails.connect(); ``` ----------------------------------------------------------------------",
+    "code": "function SailsSocket (opts){\n      var self = this;\n      opts = opts||{};\n\n      // Initialize private properties\n      self._isConnecting = false;\n      self._mightBeAboutToAutoConnect = false;\n\n      // Set up connection options so that they can only be changed when socket is disconnected.\n      var _opts = {};\n      SOCKET_OPTIONS.forEach(function(option) {\n        // Okay to change global headers while socket is connected\n        if (option == 'headers') {return;}\n        Object.defineProperty(self, option, {\n          get: function() {\n            if (option == 'url') {\n              return _opts[option] || (self._raw && self._raw.io && self._raw.io.uri);\n            }\n            return _opts[option];\n          },\n          set: function(value) {\n            // Don't allow value to be changed while socket is connected\n            if (self.isConnected() && io.sails.strict !== false && value != _opts[option]) {\n              throw new Error('Cannot change value of `' + option + '` while socket is connected.');\n            }\n            // If socket is attempting to reconnect, stop it.\n            if (self._raw && self._raw.io && self._raw.io.reconnecting && !self._raw.io.skipReconnect) {\n              self._raw.io.skipReconnect = true;\n              consolog('Stopping reconnect; use .reconnect() to connect socket after changing options.');\n            }\n            _opts[option] = value;\n          }\n        });\n      });\n\n      // Absorb opts into SailsSocket instance\n      // See http://sailsjs.com/documentation/reference/web-sockets/socket-client/sails-socket/properties\n      // for description of options\n      SOCKET_OPTIONS.forEach(function(option) {\n        self[option] = opts[option];\n      });\n\n      // Set up \"eventQueue\" to hold event handlers which have not been set on the actual raw socket yet.\n      self.eventQueue = {};\n\n      // Listen for special `parseError` event sent from sockets hook on the backend\n      // if an error occurs but a valid callback was not received from the client\n      // (i.e. so the server had no other way to send back the error information)\n      self.on('sails:parseError', function (err){\n        consolog('Sails encountered an error parsing a socket message sent from this client, and did not have access to a callback function to respond with.');\n        consolog('Error details:',err);\n      });\n\n      // FUTURE:\n      // Listen for a special private message on any connected that allows the server\n      // to set the environment (giving us 100% certainty that we guessed right)\n      // However, note that the `console.log`s called before and after connection\n      // are still forced to rely on our existing heuristics (to disable, tack #production\n      // onto the URL used to fetch this file.)\n\n    }",
+    "paraphrased": "Construct a Sails socket wrapper with deferred event registration and connection settings.",
+    "conversational": "How can I create a Sails client wrapper before the underlying socket is connected?",
+    "low_lexical_overlap": "Initialize a proxy for a real-time transport that can hold subscriptions until connectivity is available.",
+    "reviewed": true
+  },
+  {
+    "id": "29a0d210e97489ed1f2b342556ff79421d58035702b0fb4a11938ceb09970162",
+    "original": "Checks the type annotation of an accessor declaration or property declaration as an expression if it is a type reference to a type with a value declaration.",
+    "code": "function checkTypeAnnotationAsExpression(node) {\n            switch (node.kind) {\n                case 141 /* PropertyDeclaration */:\n                    checkTypeNodeAsExpression(node.type);\n                    break;\n                case 138 /* Parameter */:\n                    checkTypeNodeAsExpression(node.type);\n                    break;\n                case 143 /* MethodDeclaration */:\n                    checkTypeNodeAsExpression(node.type);\n                    break;\n                case 145 /* GetAccessor */:\n                    checkTypeNodeAsExpression(node.type);\n                    break;\n                case 146 /* SetAccessor */:\n                    checkTypeNodeAsExpression(ts.getSetAccessorTypeAnnotationNode(node));\n                    break;\n            }\n        }",
+    "paraphrased": "Check the type annotation of a property or accessor as an expression where applicable.",
+    "conversational": "Where does the compiler check declared member types in a value context?",
+    "low_lexical_overlap": "Inspect class member type syntax for references usable at runtime.",
+    "reviewed": true
+  },
+  {
+    "id": "a288880737d6ee32d7d53ebbafa60ae13ca88ea67f0008bb463b3c44096e555e",
+    "original": "Checks if specified DOM element has specified class. @method hasClass @static @param {Object} obj DOM element like object to add handler to.",
+    "code": "function(obj, name) {\n\t\tif (!obj.className) {\n\t\t\treturn false;\n\t\t}\n\n\t\tvar regExp = new RegExp(\"(^|\\\\s+)\"+name+\"(\\\\s+|$)\");\n\t\treturn regExp.test(obj.className);\n\t}",
+    "paraphrased": "Determine whether a DOM element has a particular CSS class.",
+    "conversational": "How do I check if a specific class is present on an HTML element?",
+    "low_lexical_overlap": "Test a page node's whitespace-separated styling labels for an exact entry.",
+    "reviewed": true
+  },
+  {
+    "id": "6992ed1b1cb780b960207c0f2c0750bfd95aff91b6ec0f21c1ba68458af210c3",
+    "original": "Fire listeners attached to specified event. @private",
+    "code": "function fireEvent(type) {\n    if (type in externalEventListeners) {\n        // Reverse iteration is useful, if event listener is removed inside its definition\n        for (var i = externalEventListeners[type].length; i > 0; i--) {\n            externalEventListeners[type][externalEventListeners[type].length - i].apply(null, [].slice.call(arguments, 1));\n        }\n    }\n}",
+    "paraphrased": "Invoke the listeners registered for a specified event.",
+    "conversational": "How can I dispatch an event to all callbacks subscribed to it?",
+    "low_lexical_overlap": "Notify the handlers associated with a named signal, forwarding its payload.",
+    "reviewed": true
+  },
+  {
+    "id": "088617be85a148adc62264e22c4e98819bc3a71eb7d02e5882232ff754a3407d",
+    "original": "/* Watch files and repeat drill Add a watcher, call main wrapper to repeat cycle",
+    "code": "function initializeWatchers() {\n    var watcher = chokidar.watch('**/*.js', {\n        ignored: 'node_modules'\n    });\n    watcher.on('change', main).on('unlink', main);\n\n    watchersInitialized = true;\n    console.log('Watchers initialized');\n}",
+    "paraphrased": "Watch JavaScript files and rerun the main routine when they change or are removed.",
+    "conversational": "How do I automatically repeat a task whenever a JS file changes or disappears?",
+    "low_lexical_overlap": "Monitor program files for edits or deletions and trigger another execution cycle.",
+    "reviewed": true
+  },
+  {
+    "id": "641735ea079e7d58ba866a03b71af365c06d8dab081c6457f9f08d495102f4e5",
+    "original": "Adds the listeners required when requesting data from the server.",
+    "code": "function() {\n                store.on('change:' + this.props.componentId, this.onDataReceived);\n                store.on('fail:' + this.props.componentId, this.onError);\n            }",
+    "paraphrased": "Register listeners for successful and failed server data requests.",
+    "conversational": "Where can I subscribe a component to data arrival and request failure notifications?",
+    "low_lexical_overlap": "Attach callbacks for response delivery and errors associated with a particular UI instance.",
+    "reviewed": true
+  },
+  {
+    "id": "f71693980ddfa57e0bb6435f5f9124e888ee2e3c8ce971e924c23f31444fdc41",
+    "original": "Transform token names to formats expected by Sassdoc for descriptions and aliases @param {Object} - token metadata",
+    "code": "function transformMetadata(metadata) {\n  const namesRegEx = new RegExp(\n    metadata.tokens.map(token => token.name).join('|'),\n    'g'\n  );\n\n  const replaceMap = {};\n  metadata.tokens.map(token => {\n    replaceMap[token.name] = formatTokenName(token.name);\n  });\n\n  metadata.tokens.forEach((token, i) => {\n    // interactive01 to `$interactive-01`\n    if (token.role) {\n      token.role.forEach((role, j) => {\n        metadata.tokens[i].role[j] = role.replace(namesRegEx, match => {\n          return '`$' + replaceMap[match] + '`';\n        });\n      });\n    }\n\n    // brand01 to brand-01\n    if (token.alias) {\n      token.alias = formatTokenName(token.alias);\n    }\n  });\n\n  return metadata;\n}",
+    "paraphrased": "Convert token names in descriptions and aliases into Sassdoc-compatible notation.",
+    "conversational": "How can I make design-token references use the naming format expected by Sassdoc?",
+    "low_lexical_overlap": "Rewrite symbolic design identifiers in documentation metadata into the required stylesheet notation.",
+    "reviewed": true
+  },
+  {
+    "id": "9a41215bc2268e95721a9fd2fe9f146dc8481a1939e29199e56c6f81772152c1",
+    "original": "processes a single child of the batch",
+    "code": "async function nextBatchChild(childAST, data, dbCall, context, options) {\n  if (childAST.type !== 'table' && childAST.type !== 'union') return\n\n  const fieldName = childAST.fieldName\n\n  // see if any begin a new batch\n  if (childAST.sqlBatch || idx(childAST, _ => _.junction.sqlBatch)) {\n    let thisKey\n    let parentKey\n    if (childAST.sqlBatch) {\n      // if so, we know we'll need to get the key for matching with the parent key\n      childAST.children.push(childAST.sqlBatch.thisKey)\n      thisKey = childAST.sqlBatch.thisKey.fieldName\n      parentKey = childAST.sqlBatch.parentKey.fieldName\n    } else if (idx(childAST, _ => _.junction.sqlBatch)) {\n      childAST.children.push(childAST.junction.sqlBatch.thisKey)\n      thisKey = childAST.junction.sqlBatch.thisKey.fieldName\n      parentKey = childAST.junction.sqlBatch.parentKey.fieldName\n    }\n\n    if (Array.isArray(data)) {\n      // the \"batch scope\" is teh set of values to match this key against from the previous batch\n      const batchScope = uniq(data.map(obj => maybeQuote(obj[parentKey])))\n      // generate the SQL, with the batch scope values incorporated in a WHERE IN clause\n      const { sql, shapeDefinition } = await compileSqlAST(childAST, context, { ...options, batchScope })\n      // grab the data\n      let newData = await handleUserDbCall(dbCall, sql, childAST, wrap(shapeDefinition))\n      // group the rows by the key so we can match them with the previous batch\n      newData = groupBy(newData, thisKey)\n      // but if we paginate, we must convert to connection type first\n      if (childAST.paginate) {\n        forIn(newData, (group, key, obj) => {\n          obj[key] = arrToConnection(group, childAST)\n        })\n      }\n      // if we they want many rows, give them an array\n      if (childAST.grabMany) {\n        for (let obj of data) {\n          obj[fieldName] = newData[obj[parentKey]] || (childAST.paginate ? { total: 0, edges: [] } : [])\n        }\n      } else {\n        let matchedData = []\n        for (let obj of data) {\n          const ob = newData[obj[parentKey]]\n          if (ob) {\n            obj[fieldName] = arrToConnection(newData[obj[parentKey]][0], childAST)\n            matchedData.push(obj)\n          } else {\n            obj[fieldName] = null\n          }\n        }\n        data = matchedData\n      }\n\n      // move down a level and recurse\n      const nextLevelData = chain(data)\n        .filter(obj => obj != null)\n        .flatMap(obj => obj[fieldName])\n        .filter(obj => obj != null)\n        .value()\n      return nextBatch(childAST, nextLevelData, dbCall, context, options)\n    }\n    const batchScope = [ maybeQuote(data[parentKey]) ]\n    const { sql, shapeDefinition } = await compileSqlAST(childAST, context, { ...options, batchScope })\n    let newData = await handleUserDbCall(dbCall, sql, childAST, wrap(shapeDefinition))\n    newData = groupBy(newData, thisKey)\n    if (childAST.paginate) {\n      const targets = newData[data[parentKey]]\n      data[fieldName] = arrToConnection(targets, childAST)\n    } else if (childAST.grabMany) {\n      data[fieldName] = newData[data[parentKey]] || []\n    } else {\n      const targets = newData[data[parentKey]] || []\n      data[fieldName] = targets[0]\n    }\n    if (data) {\n      return nextBatch(childAST, data[fieldName], dbCall, context, options)\n    }\n\n  // otherwise, just bypass this and recurse down to the next level\n  } else if (Array.isArray(data)) {\n    const nextLevelData = chain(data)\n      .filter(obj => obj != null)\n      .flatMap(obj => obj[fieldName])\n      .filter(obj => obj != null)\n      .value()\n    return nextBatch(childAST, nextLevelData, dbCall, context, options)\n  } else if (data) {\n    return nextBatch(childAST, data[fieldName], dbCall, context, options)\n  }\n}",
+    "paraphrased": "Process one child of a batched SQL query tree.",
+    "conversational": "How do I handle a child relationship when resolving batched database results?",
+    "low_lexical_overlap": "Traverse a nested relation and resolve its portion of grouped retrieval work.",
+    "reviewed": true
+  },
+  {
+    "id": "ce5bd7a341036470e917048acb05eb5cc06f662856bc9f7f3c374089989a91e7",
+    "original": "Based heavily on the abstract 'Quote'/'QuoteJSONString' operation from ECMA-262 (24.3.2.2), but augmented for a few select characters (e.g. lineSeparator, paragraphSeparator, nextLine) Note that this doesn't actually wrap the input in double quotes.",
+    "code": "function escapeString(s) {\n        s = escapedCharsRegExp.test(s) ? s.replace(escapedCharsRegExp, getReplacement) : s;\n        return s;\n        function getReplacement(c) {\n            return escapedCharsMap[c] || get16BitUnicodeEscapeSequence(c.charCodeAt(0));\n        }\n    }",
+    "paraphrased": "Escape a string according to JSON quoting rules with extra Unicode separators, without adding quotes.",
+    "conversational": "How can I make text safe for the inside of a JSON string without surrounding it with quotation marks?",
+    "low_lexical_overlap": "Replace special characters with their encoded representations while leaving off the enclosing delimiters.",
+    "reviewed": true
+  },
+  {
+    "id": "4dd23c947f7e9d1390423689b6c55456c3abf397d5c300b8f6ecd033ef297b6d",
+    "original": "Define new wrapper class. @param {Function} BaseEvent The base wrapper class. @param {Object} proto The prototype of the original event. @returns {Function} The defined wrapper class.",
+    "code": "function defineWrapper(BaseEvent, proto) {\n    const keys = Object.keys(proto);\n    if (keys.length === 0) {\n        return BaseEvent\n    }\n\n    /** CustomEvent */\n    function CustomEvent(eventTarget, event) {\n        BaseEvent.call(this, eventTarget, event);\n    }\n\n    CustomEvent.prototype = Object.create(BaseEvent.prototype, {\n        constructor: { value: CustomEvent, configurable: true, writable: true },\n    });\n\n    // Define accessors.\n    for (let i = 0; i < keys.length; ++i) {\n        const key = keys[i];\n        if (!(key in BaseEvent.prototype)) {\n            const descriptor = Object.getOwnPropertyDescriptor(proto, key);\n            const isFunc = typeof descriptor.value === \"function\";\n            Object.defineProperty(\n                CustomEvent.prototype,\n                key,\n                isFunc\n                    ? defineCallDescriptor(key)\n                    : defineRedirectDescriptor(key)\n            );\n        }\n    }\n\n    return CustomEvent\n}",
+    "paraphrased": "Define a new event wrapper class extending a base wrapper and exposing original event members.",
+    "conversational": "How do I create an event wrapper that inherits existing behavior and forwards additional properties?",
+    "low_lexical_overlap": "Build a derived adapter that exposes members from the underlying notification object.",
+    "reviewed": true
+  },
+  {
+    "id": "591ce088dad09681131f619ef69d7cbc608191b6eb441d04baf525bccaa59ee0",
+    "original": "Computes current device orientation quaternion from device orientation API Tait-Bryan angles. @private @param {Number} alpha - Alpha angle (in degrees) @param {Number} beta - Beta angle (in degrees) @param {Number} gamma - Gamma angle (in degrees)",
+    "code": "function computeQuaternion(alpha, beta, gamma) {\n    // Convert Tait-Bryan angles to quaternion\n    var quaternion = taitBryanToQuaternion(alpha, beta, gamma);\n    // Apply world transform\n    quaternion = quaternion.multiply(new Quaternion(Math.sqrt(0.5), -Math.sqrt(0.5), 0, 0));\n    // Apply screen transform\n    var angle = window.orientation ? -window.orientation * Math.PI / 180 / 2 : 0;\n    return quaternion.multiply(new Quaternion(Math.cos(angle), 0, -Math.sin(angle), 0));\n}",
+    "paraphrased": "Calculate the device orientation quaternion from Tait-Bryan angles with world and screen corrections.",
+    "conversational": "How can I turn the phone's alpha, beta and gamma readings into an orientation that accounts for screen rotation?",
+    "low_lexical_overlap": "Represent handset attitude as a four-component rotation adjusted for display and reference frame.",
+    "reviewed": true
+  },
+  {
+    "id": "bf0a01df810e170ed59b40932d7ed202ce0f8fb217d7cc81a85ee9875c102ec4",
+    "original": "Remove a button provided its id",
+    "code": "function removeButton(id) {\n    buttons = $.grep(buttons, function(button) {\n        return button.id != id;\n    });\n\n    updateAllButtons();\n}",
+    "paraphrased": "Remove a button with the specified identifier.",
+    "conversational": "How do I delete a particular button from the current collection using its ID?",
+    "low_lexical_overlap": "Discard one matching UI control and refresh the remaining controls.",
+    "reviewed": true
+  },
+  {
+    "id": "d96024408b96e7e2a6988eb63897905601779032be1bfa8e002f35a5b5283a80",
+    "original": "Exclude a value from a \"normal\" facet @method @param {string} facet attribute to apply the exclusion on @param {string} value value of the attribute (will be converted to string)",
+    "code": "function addExcludeRefinement(facet, value) {\n    if (!this.isConjunctiveFacet(facet)) {\n      throw new Error(facet + ' is not defined in the facets attribute of the helper configuration');\n    }\n    if (RefinementList.isRefined(this.facetsExcludes, facet, value)) return this;\n\n    return this.setQueryParameters({\n      facetsExcludes: RefinementList.addRefinement(this.facetsExcludes, facet, value)\n    });\n  }",
+    "paraphrased": "Exclude a specified value from a conjunctive search facet.",
+    "conversational": "How can I filter out a value from an ordinary faceted search attribute?",
+    "low_lexical_overlap": "Add a negative constraint for a selected category member in an AND-style filter.",
+    "reviewed": true
+  },
+  {
+    "id": "e53eacb629fa20e9a8b6b2466e0365e8eb5b09856dfbcfa9a77f40b0fdbb29f7",
+    "original": "(public) this^e % m (HAC 14.85)",
+    "code": "function bnModPow(e, m) {\n  var i = e.bitLength(),\n    k, r = nbv(1),\n    z\n  if (i <= 0) return r\n  else if (i < 18) k = 1\n  else if (i < 48) k = 3\n  else if (i < 144) k = 4\n  else if (i < 768) k = 5\n  else k = 6\n  if (i < 8)\n    z = new Classic(m)\n  else if (m.isEven())\n    z = new Barrett(m)\n  else\n    z = new Montgomery(m)\n\n  // precomputation\n  var g = new Array(),\n    n = 3,\n    k1 = k - 1,\n    km = (1 << k) - 1\n  g[1] = z.convert(this)\n  if (k > 1) {\n    var g2 = new BigInteger()\n    z.sqrTo(g[1], g2)\n    while (n <= km) {\n      g[n] = new BigInteger()\n      z.mulTo(g2, g[n - 2], g[n])\n      n += 2\n    }\n  }\n\n  var j = e.t - 1,\n    w, is1 = true,\n    r2 = new BigInteger(),\n    t\n  i = nbits(e[j]) - 1\n  while (j >= 0) {\n    if (i >= k1) w = (e[j] >> (i - k1)) & km\n    else {\n      w = (e[j] & ((1 << (i + 1)) - 1)) << (k1 - i)\n      if (j > 0) w |= e[j - 1] >> (this.DB + i - k1)\n    }\n\n    n = k\n    while ((w & 1) == 0) {\n      w >>= 1\n      --n\n    }\n    if ((i -= n) < 0) {\n      i += this.DB\n      --j\n    }\n    if (is1) { // ret == 1, don't bother squaring or multiplying it\n      g[w].copyTo(r)\n      is1 = false\n    } else {\n      while (n > 1) {\n        z.sqrTo(r, r2)\n        z.sqrTo(r2, r)\n        n -= 2\n      }\n      if (n > 0) z.sqrTo(r, r2)\n      else {\n        t = r\n        r = r2\n        r2 = t\n      }\n      z.mulTo(r2, g[w], r)\n    }\n\n    while (j >= 0 && (e[j] & (1 << i)) == 0) {\n      z.sqrTo(r, r2)\n      t = r\n      r = r2\n      r2 = t\n      if (--i < 0) {\n        i = this.DB - 1\n        --j\n      }\n    }\n  }\n  return z.revert(r)\n}",
+    "paraphrased": "Compute modular exponentiation for a big integer.",
+    "conversational": "How do I calculate a large number raised to a power modulo another number efficiently?",
+    "low_lexical_overlap": "Find the remainder of repeated multiplication by a base using an efficient exponentiation algorithm.",
+    "reviewed": true
+  },
+  {
+    "id": "e24fccb71fabb6b0bfa2ee3ae4fb01a287321e0fe10b43622dce661d21f009a7",
+    "original": "Helper function to compare two matches to determine which is better. Matches are first ordered by kind (so all prefix matches always beat all substring matches). Then, if the match is a camel case match, the relative weights of the match are used to determine which is better (with a greater weight being better). Then if the match is of the same type, then a case sensitive match is considered better than an insensitive one.",
+    "code": "function patternMatchCompareTo(match1, match2) {\n        return compareType(match1, match2) ||\n            compareCamelCase(match1, match2) ||\n            compareCase(match1, match2) ||\n            comparePunctuation(match1, match2);\n    }",
+    "paraphrased": "Rank two search matches by match kind, camel-case weight and case sensitivity.",
+    "conversational": "How do I decide which text match is better, preferring prefixes and exact capitalization?",
+    "low_lexical_overlap": "Order competing text hits by match category, naming-pattern strength and letter-case fidelity.",
+    "reviewed": true
+  },
+  {
+    "id": "3f8cc53f181005fe85bddc88836e9798ffc579afd2df453158d86f3acc54724b",
+    "original": "Checks a type reference node as an expression.",
+    "code": "function checkTypeNodeAsExpression(node) {\n            // When we are emitting type metadata for decorators, we need to try to check the type\n            // as if it were an expression so that we can emit the type in a value position when we\n            // serialize the type metadata.\n            if (node && node.kind === 151 /* TypeReference */) {\n                var root = getFirstIdentifier(node.typeName);\n                var meaning = root.parent.kind === 151 /* TypeReference */ ? 793056 /* Type */ : 1536 /* Namespace */;\n                // Resolve type so we know which symbol is referenced\n                var rootSymbol = resolveName(root, root.text, meaning | 8388608 /* Alias */, /*nameNotFoundMessage*/ undefined, /*nameArg*/ undefined);\n                // Resolved symbol is alias\n                if (rootSymbol && rootSymbol.flags & 8388608 /* Alias */) {\n                    var aliasTarget = resolveAlias(rootSymbol);\n                    // If alias has value symbol - mark alias as referenced\n                    if (aliasTarget.flags & 107455 /* Value */ && !isConstEnumOrConstEnumOnlyModule(resolveAlias(rootSymbol))) {\n                        markAliasSymbolAsReferenced(rootSymbol);\n                    }\n                }\n            }\n        }",
+    "paraphrased": "Check a type reference syntax node as an expression.",
+    "conversational": "Where does the compiler resolve a type reference for use as a runtime value?",
+    "low_lexical_overlap": "Identify compile-time type aliases that refer to actual runtime symbols.",
+    "reviewed": true
+  },
+  {
+    "id": "5ecb6e22e2963b1bc720e410ed51cef9cdbdc963f3e9979da7ded68933245d96",
+    "original": "Gets the requested texture (a PIXI.Texture) via its path @method _getTexture @private @param {RenderPixi} render @param {string} imagePath @return {PIXI.Texture} texture",
+    "code": "function(render, imagePath) {\n        var texture = render.textures[imagePath];\n\n        if (!texture)\n            texture = render.textures[imagePath] = PIXI.Texture.fromImage(imagePath);\n\n        return texture;\n    }",
+    "paraphrased": "Retrieve a PIXI texture by image path, creating and caching it if needed.",
+    "conversational": "How can I load an image texture only once and reuse it on later requests?",
+    "low_lexical_overlap": "Fetch a renderable bitmap asset from a resource location using a memoized lookup.",
+    "reviewed": true
+  },
+  {
+    "id": "0f195029a53f335ac5b1f55ccfca35740b45e8438f9859516f43fbe7b871019d",
+    "original": "Adds a refinement on a disjunctive facet. @method @param {string} facet attribute to apply the faceting on @param {string} value value of the attribute (will be converted to string)",
+    "code": "function addDisjunctiveFacetRefinement(facet, value) {\n    if (!this.isDisjunctiveFacet(facet)) {\n      throw new Error(\n        facet + ' is not defined in the disjunctiveFacets attribute of the helper configuration');\n    }\n\n    if (RefinementList.isRefined(this.disjunctiveFacetsRefinements, facet, value)) return this;\n\n    return this.setQueryParameters({\n      disjunctiveFacetsRefinements: RefinementList.addRefinement(\n        this.disjunctiveFacetsRefinements, facet, value)\n    });\n  }",
+    "paraphrased": "Add a refinement value to a disjunctive facet.",
+    "conversational": "How do I select another value in an OR-based search facet?",
+    "low_lexical_overlap": "Include an additional permitted category member in an alternative-based filter.",
+    "reviewed": true
+  },
+  {
+    "id": "b07c062a6dbd824001c1f48ef7f555460472b0cb4aad2053651717893340e0cd",
+    "original": "getSemanticDiagnostiscs return array of Diagnostics. If '-d' is not enabled, only report semantic errors If '-d' enabled, report both semantic and emitter errors",
+    "code": "function getSemanticDiagnostics(fileName) {\n            synchronizeHostData();\n            var targetSourceFile = getValidSourceFile(fileName);\n            // For JavaScript files, we don't want to report the normal typescript semantic errors.\n            // Instead, we just report errors for using TypeScript-only constructs from within a\n            // JavaScript file.\n            if (ts.isJavaScript(fileName)) {\n                return getJavaScriptSemanticDiagnostics(targetSourceFile);\n            }\n            // Only perform the action per file regardless of '-out' flag as LanguageServiceHost is expected to call this function per file.\n            // Therefore only get diagnostics for given file.\n            var semanticDiagnostics = program.getSemanticDiagnostics(targetSourceFile, cancellationToken);\n            if (!program.getCompilerOptions().declaration) {\n                return semanticDiagnostics;\n            }\n            // If '-d' is enabled, check for emitter error. One example of emitter error is export class implements non-export interface\n            var declarationDiagnostics = program.getDeclarationDiagnostics(targetSourceFile, cancellationToken);\n            return ts.concatenate(semanticDiagnostics, declarationDiagnostics);\n        }",
+    "paraphrased": "Return semantic diagnostics for a file, including declaration emit errors when enabled.",
+    "conversational": "How can I get the compiler's meaning-related errors for one source file rather than the entire project?",
+    "low_lexical_overlap": "Collect type-checking problems for a document and include declaration-generation issues when requested.",
+    "reviewed": true
+  },
+  {
+    "id": "190845c8967907f8410880fd12c5869a7a2c9b6ba15313a7519351e9c9b77a5e",
+    "original": "Parse the Accept-Charset header.",
+    "code": "function parseAcceptCharset(accept) {\n  var accepts = accept.split(',');\n\n  for (var i = 0, j = 0; i < accepts.length; i++) {\n    var charset = parseCharset(accepts[i].trim(), i);\n\n    if (charset) {\n      accepts[j++] = charset;\n    }\n  }\n\n  // trim accepts\n  accepts.length = j;\n\n  return accepts;\n}",
+    "paraphrased": "Parse an HTTP Accept-Charset header into valid charset entries.",
+    "conversational": "How do I read the character encodings a client says it accepts?",
+    "low_lexical_overlap": "Interpret the comma-separated list of acceptable text encodings in an HTTP request.",
+    "reviewed": true
+  },
+  {
+    "id": "bb1aeaf7be06301ef95b876e91f3d30192ef74520cc8fa71a4b6d58c34dfacad",
+    "original": "A rail is used to show accompanying content outside the boundaries of the main view of a site.",
+    "code": "function Rail(props) {\n  const {\n    attached,\n    children,\n    className,\n    close,\n    content,\n    dividing,\n    internal,\n    position,\n    size,\n  } = props\n\n  const classes = cx(\n    'ui',\n    position,\n    size,\n    useKeyOnly(attached, 'attached'),\n    useKeyOnly(dividing, 'dividing'),\n    useKeyOnly(internal, 'internal'),\n    useKeyOrValueAndKey(close, 'close'),\n    'rail',\n    className,\n  )\n  const rest = getUnhandledProps(Rail, props)\n  const ElementType = getElementType(Rail, props)\n\n  return (\n    <ElementType {...rest} className={classes}>\n      {childrenUtils.isNil(children) ? content : children}\n    </ElementType>\n  )\n}",
+    "paraphrased": "Render a rail for supplementary content beside the main site view.",
+    "conversational": "How do I display supporting material outside the main page column?",
+    "low_lexical_overlap": "Place auxiliary information in a lateral region of a web layout.",
+    "reviewed": true
+  },
+  {
+    "id": "4158695b77bc780e8046baa7e8e0e7b0afc7350bdc98443141e72fda6916fd28",
+    "original": "Operations are used to wrap changes in such a way that each change won't have to update the cursor and display (which would be awkward, slow, and error-prone), but instead updates are batched and then all combined and executed at once.",
+    "code": "function startOperation(cm) {\n    if (cm.curOp) ++cm.curOp.depth;\n    else cm.curOp = {\n      // Nested operations delay update until the outermost one\n      // finishes.\n      depth: 1,\n      // An array of ranges of lines that have to be updated. See\n      // updateDisplay.\n      changes: [],\n      delayedCallbacks: [],\n      updateInput: null,\n      userSelChange: null,\n      textChanged: null,\n      selectionChanged: false,\n      updateMaxLine: false,\n      id: ++cm.nextOpId\n    };\n  }",
+    "paraphrased": "Start an editor operation that batches changes and delays display updates.",
+    "conversational": "How can I group multiple editor changes so the cursor and screen are refreshed only once?",
+    "low_lexical_overlap": "Open a transaction-like scope that accumulates document modifications before repainting.",
+    "reviewed": true
+  },
+  {
+    "id": "fbda8ae624e1f5f3b589e329a969425f5d8f9e78e51b0d930b761f60e5253a18",
+    "original": "Returns a list of plugins which the given plugin depends on, for which it is the only dependent. In other words, if the given plugin were deleted, these dangling dependencies should be deleted too.",
+    "code": "function (plugin_id, plugins_dir, platformJson, pluginInfoProvider) {\n        var depsInfo;\n        if (typeof plugins_dir === 'object') { depsInfo = plugins_dir; } else { depsInfo = pkg.generateDependencyInfo(platformJson, plugins_dir, pluginInfoProvider); }\n\n        var graph = depsInfo.graph;\n        var dependencies = graph.getChain(plugin_id);\n\n        var tlps = depsInfo.top_level_plugins;\n        var diff_arr = [];\n        tlps.forEach(function (tlp) {\n            if (tlp !== plugin_id) {\n                diff_arr.push(graph.getChain(tlp));\n            }\n        });\n\n        // if this plugin has dependencies, do a set difference to determine which dependencies are not required by other existing plugins\n        diff_arr.unshift(dependencies);\n        var danglers = underscore.difference.apply(null, diff_arr);\n\n        // Ensure no top-level plugins are tagged as danglers.\n        danglers = danglers && danglers.filter(function (x) { return tlps.indexOf(x) < 0; });\n        return danglers;\n    }",
+    "paraphrased": "Find plugin dependencies that would become orphaned if the specified plugin were removed.",
+    "conversational": "How do I identify dependencies that no other installed plugin needs before uninstalling one?",
+    "low_lexical_overlap": "Determine which supporting extensions can be discarded because they have no remaining consumers.",
+    "reviewed": true
+  },
+  {
+    "id": "b3dd42023f9660c241ef0272287c9cb968c2666b17b77214b5a7b1383324959b",
+    "original": "Un-assign drop event from DOM nodes @function",
+    "code": "function (domNodes) {\n      if (typeof domNodes.length === 'undefined') {\n        domNodes = [domNodes];\n      }\n      each(domNodes, function (domNode) {\n        domNode.removeEventListener('dragover', this.preventEvent);\n        domNode.removeEventListener('dragenter', this.preventEvent);\n        domNode.removeEventListener('drop', this.onDrop);\n      }, this);\n    }",
+    "paraphrased": "Detach drag-and-drop event handlers from DOM nodes.",
+    "conversational": "How do I disable the drop handling previously attached to an element or a group of elements?",
+    "low_lexical_overlap": "Unsubscribe page nodes from drag arrival, hover and release notifications.",
+    "reviewed": true
+  },
+  {
+    "id": "b65b78a49ec1deb5c048fcadb9115851c2a05baf2ff8ab01e9388324b8f6bca4",
+    "original": "Return list of type parameters with duplicates removed (duplicate identifier errors are generated in the actual type checking functions).",
+    "code": "function getTypeParametersFromDeclaration(typeParameterDeclarations) {\n            var result = [];\n            ts.forEach(typeParameterDeclarations, function (node) {\n                var tp = getDeclaredTypeOfTypeParameter(node.symbol);\n                if (!ts.contains(result, tp)) {\n                    result.push(tp);\n                }\n            });\n            return result;\n        }",
+    "paraphrased": "Return the distinct declared type parameters without duplicates.",
+    "conversational": "How do I collect a declaration's generic parameters without repeating the same type?",
+    "low_lexical_overlap": "Build a unique collection of generic placeholders from declaration syntax.",
+    "reviewed": true
+  },
+  {
+    "id": "24a49e6f79811f50c67a350d58c4ea0006692bf68c8844a51069fc2c0fc6d798",
+    "original": "Get row or rows that matched the given condition(s) in WHERE argument @param {string} FirstArgument Table name @param {string} SecondArgument Location of the database file (Optional) @param {object} ThirdArgument Collection of conditions to be met ``` { key1: value1, key2: value2, ... } ```",
+    "code": "function getRows() {\n\n    let tableName = arguments[0];\n    var fname = '';\n    var callback;\n    var where;\n\n    if (arguments.length === 3) {\n        fname = path.join(userData, tableName + '.json');\n        where = arguments[1];\n        callback = arguments[2];\n    } else if (arguments.length === 4) {\n        fname = path.join(arguments[1], arguments[0] + '.json');\n        where = arguments[2];\n        callback = arguments[3];\n    }\n\n    let exists = fs.existsSync(fname);\n    let whereKeys;\n\n    // Check if where is an object\n    if (Object.prototype.toString.call(where) === \"[object Object]\") {\n        // Check for number of keys\n        whereKeys = Object.keys(where);\n        if (whereKeys === 0) {\n            callback(false, \"There are no conditions passed to the WHERE clause.\");\n            return;\n        }\n    } else {\n        callback(false, \"WHERE clause should be an object.\");\n        return;\n    }\n\n    // Check if the json file exists, if it is, parse it.\n    if (exists) {\n        try {\n            let table = JSON.parse(fs.readFileSync(fname));\n            let rows = table[tableName];\n\n            let objs = [];\n\n            for (let i = 0; i < rows.length; i++) {\n                let matched = 0; // Number of matched complete where clause\n                for (var j = 0; j < whereKeys.length; j++) {\n                    // Test if there is a matched key with where clause\n                    if (rows[i].hasOwnProperty(whereKeys[j])) {\n                        if (rows[i][whereKeys[j]] === where[whereKeys[j]]) {\n                            matched++;\n                        }\n                    }\n                }\n\n                // Check if all conditions in the WHERE clause are matched\n                if (matched === whereKeys.length) {\n                    objs.push(rows[i])\n                }\n            }\n\n            callback(true, objs);\n            return;\n        } catch (e) {\n            callback(false, e.toString());\n            return;\n        }\n    } else {\n        callback(false, 'Table file does not exist!');\n        return;\n    }\n}",
+    "paraphrased": "Retrieve table rows satisfying the supplied WHERE conditions.",
+    "conversational": "How can I fetch records from a JSON database using several field-value conditions?",
+    "low_lexical_overlap": "Select stored entries that satisfy a set of attribute equality constraints.",
+    "reviewed": true
+  },
+  {
+    "id": "47c2e1e80df032cb2e89d95054b9ecaadbf61523ce7656128f4d845347f40591",
+    "original": "A placeholder can contain have lines of text.",
+    "code": "function PlaceholderLine(props) {\n  const { className, length } = props\n  const classes = cx('line', length, className)\n  const rest = getUnhandledProps(PlaceholderLine, props)\n  const ElementType = getElementType(PlaceholderLine, props)\n\n  return <ElementType {...rest} className={classes} />\n}",
+    "paraphrased": "Render a text line inside a placeholder component.",
+    "conversational": "How can I show a skeleton loading line with a configurable length?",
+    "low_lexical_overlap": "Display a horizontal dummy text strip while actual content is unavailable.",
+    "reviewed": true
+  },
+  {
+    "id": "140dd62adcb29afa275f264886e84785a00448af5b43daab561466188125d018",
+    "original": "This executes only when we're leaving the Program node. At that time, we check whether the \"missing pragma on top\" error has already been reported or not. If not, we proceed to report it here. This happens when there are no pragma statements in the entire file. If there is one (but not on top of file), it gets reported by inspectPragmaStatement(). NOTE: A Pragma dir must exist at absolute top, even before pragma experimental.",
+    "code": "function inspectProgram(emitted) {\n            let node = emitted.node, body = node.body;\n\n            if (!emitted.exit || missingNodeOnTopErrorReported) {\n                return;\n            }\n\n            (body.length > 0) && (body [0].type !== \"PragmaStatement\") && context.report({\n                node: node,\n                message: \"No Pragma directive found at the top of file.\"\n            });\n        }",
+    "paraphrased": "Report a missing top-of-file pragma when leaving the Program node if it has not already been reported.",
+    "conversational": "How can a linter detect that a file lacks a required pragma at the very beginning?",
+    "low_lexical_overlap": "On exiting the syntax root, flag the absence of the mandatory leading compiler directive without duplicating a warning.",
+    "reviewed": true
+  },
+  {
+    "id": "7434b6a67d403c1a4cd89311899dec1dd059220b361559f49f5ff1158909fd0c",
+    "original": "A list item can contain an icon.",
+    "code": "function ListIcon(props) {\n  const { className, verticalAlign } = props\n  const classes = cx(useVerticalAlignProp(verticalAlign), className)\n  const rest = getUnhandledProps(ListIcon, props)\n\n  return <Icon {...rest} className={classes} />\n}",
+    "paraphrased": "Render an icon as part of a list item.",
+    "conversational": "How do I put a vertically aligned symbol next to an entry in a list?",
+    "low_lexical_overlap": "Display a pictogram alongside an enumerated UI entry.",
+    "reviewed": true
+  },
+  {
+    "id": "500a61dbcacd89582e8fd5bca73466445ba97c15e610e74357c6b62a861c4731",
+    "original": "/* Algo to calculate position 1. center position for popup content : the center of the trigger will be the center of the content content so the popup content position will be like this : top => the y of the center for the trigger element : trigger.top + trigger.height/2 left => the x of the center for the trigger element : trigger.left + trigger.width/2 2. translate position according to the first position attribute passed in the function argument for example : position = 'left top' we need to handle the first argument in the position: 'left' => that's mean we need to translate the popup content according to the X axis by - content.width/2 3.translate position according to the first position attribute passed in the function argument for example : position = 'left top' the second argument 'top' => translate popup content by + content.height*4/5 4. check if calculated position is going out of bounds of wrapper box or not. If yes repeat 1-3 for next position enum. By default wrapper box is window element",
+    "code": "function getCoordinatesForPosition(triggerBounding, ContentBounding, position, arrow, _ref) {\n    var offsetX = _ref.offsetX,\n        offsetY = _ref.offsetY;\n    var margin = arrow ? 8 : 0;\n    var args = position.split(\" \"); // the step N 1 : center the popup content => ok\n\n    var CenterTop = triggerBounding.top + triggerBounding.height / 2;\n    var CenterLeft = triggerBounding.left + triggerBounding.width / 2;\n    var height = ContentBounding.height,\n        width = ContentBounding.width;\n    var top = CenterTop - height / 2;\n    var left = CenterLeft - width / 2;\n    var transform = \"\";\n    var arrowTop = \"0%\";\n    var arrowLeft = \"0%\"; // the  step N 2 : => ok\n\n    switch (args[0]) {\n      case \"top\":\n        top -= height / 2 + triggerBounding.height / 2 + margin;\n        transform = \"rotate(45deg)\";\n        arrowTop = \"100%\";\n        arrowLeft = \"50%\";\n        break;\n\n      case \"bottom\":\n        top += height / 2 + triggerBounding.height / 2 + margin;\n        transform = \"rotate(225deg)\";\n        arrowLeft = \"50%\";\n        break;\n\n      case \"left\":\n        left -= width / 2 + triggerBounding.width / 2 + margin;\n        transform = \" rotate(-45deg)\";\n        arrowLeft = \"100%\";\n        arrowTop = \"50%\";\n        break;\n\n      case \"right\":\n        left += width / 2 + triggerBounding.width / 2 + margin;\n        transform = \"rotate(135deg)\";\n        arrowTop = \"50%\";\n        break;\n    }\n\n    switch (args[1]) {\n      case \"top\":\n        top = triggerBounding.top;\n        arrowTop = triggerBounding.height / 2 + \"px\";\n        break;\n\n      case \"bottom\":\n        top = triggerBounding.top - height + triggerBounding.height;\n        arrowTop = height - triggerBounding.height / 2 + \"px\";\n        break;\n\n      case \"left\":\n        left = triggerBounding.left;\n        arrowLeft = triggerBounding.width / 2 + \"px\";\n        break;\n\n      case \"right\":\n        left = triggerBounding.left - width + triggerBounding.width;\n        arrowLeft = width - triggerBounding.width / 2 + \"px\";\n        break;\n    }\n\n    top = args[0] === \"top\" ? top - offsetY : top + offsetY;\n    left = args[0] === \"left\" ? left - offsetX : left + offsetX;\n    return {\n      top: top,\n      left: left,\n      transform: transform,\n      arrowLeft: arrowLeft,\n      arrowTop: arrowTop\n    };\n  }",
+    "paraphrased": "Calculate popup coordinates from the trigger and content bounds, alignment and offsets.",
+    "conversational": "How do I figure out where a popup should appear relative to the element that opened it?",
+    "low_lexical_overlap": "Compute an overlay's screen location from anchor geometry, placement preference and spacing.",
+    "reviewed": true
+  },
+  {
+    "id": "a1332eacda0ca40a0d0710e71779098960cbceb2967e76bbdd96d2d896d5cd0f",
+    "original": "a function for data manipulation AFTER its nested. this is only necessary when using the SQL pagination we have to interpret the slice that comes back and generate the Connection Object type",
+    "code": "function arrToConnection(data, sqlAST) {\n  // use \"post-order\" tree traversal\n  for (let astChild of sqlAST.children || []) {\n    if (Array.isArray(data)) {\n      for (let dataItem of data) {\n        recurseOnObjInData(dataItem, astChild)\n      }\n    } else if (data) {\n      recurseOnObjInData(data, astChild)\n    }\n  }\n  const pageInfo = {\n    hasNextPage: false,\n    hasPreviousPage: false\n  }\n  if (!data) {\n    if (sqlAST.paginate) {\n      return {\n        pageInfo,\n        edges: []\n      }\n    }\n    return null\n  }\n  // is cases where pagination was done, take the data and convert to the connection object\n  // if any two fields happen to become a reference to the same object (when their `uniqueKey`s are the same),\n  // we must prevent the recursive processing from visting the same object twice, because mutating the object the first\n  // time changes it everywhere. we'll set the `_paginated` property to true to prevent this\n  if (sqlAST.paginate && !data._paginated) {\n    if (sqlAST.sortKey || idx(sqlAST, _ => _.junction.sortKey)) {\n      if (idx(sqlAST, _ => _.args.first)) {\n        // we fetched an extra one in order to determine if there is a next page, if there is one, pop off that extra\n        if (data.length > sqlAST.args.first) {\n          pageInfo.hasNextPage = true\n          data.pop()\n        }\n      } else if (sqlAST.args && sqlAST.args.last) {\n        // if backward paging, do the same, but also reverse it\n        if (data.length > sqlAST.args.last) {\n          pageInfo.hasPreviousPage = true\n          data.pop()\n        }\n        data.reverse()\n      }\n      // convert nodes to edges and compute the cursor for each\n      // TODO: only compute all the cursor if asked for them\n      const sortKey = sqlAST.sortKey || sqlAST.junction.sortKey\n      const edges = data.map(obj => {\n        const cursor = {}\n        const key = sortKey.key\n        for (let column of wrap(key)) {\n          cursor[column] = obj[column]\n        }\n        return { cursor: objToCursor(cursor), node: obj }\n      })\n      if (data.length) {\n        pageInfo.startCursor = edges[0].cursor\n        pageInfo.endCursor = last(edges).cursor\n      }\n      return { edges, pageInfo, _paginated: true }\n    }\n    if (sqlAST.orderBy || (sqlAST.junction && sqlAST.junction.orderBy)) {\n      let offset = 0\n      if (idx(sqlAST, _ => _.args.after)) {\n        offset = cursorToOffset(sqlAST.args.after) + 1\n      }\n      // $total was a special column for determining the total number of items\n      const arrayLength = data[0] && parseInt(data[0].$total, 10)\n      const connection = connectionFromArraySlice(data, sqlAST.args || {}, { sliceStart: offset, arrayLength })\n      connection.total = arrayLength || 0\n      connection._paginated = true\n      return connection\n    }\n  }\n  return data\n}",
+    "paraphrased": "Convert nested paginated SQL results into GraphQL connection objects.",
+    "conversational": "How can I transform the database slice into the connection structure expected by a paginated GraphQL field?",
+    "low_lexical_overlap": "Reshape nested result subsets into cursor-based API pagination records.",
+    "reviewed": true
+  },
+  {
+    "id": "09e6f55fc06cf99cc1d09d879a17764896b51ef4a017ab4e2f16ed99db33b44a",
+    "original": "Current character is known to be a backslash. Check for Unicode escape of the form '\\uXXXX' and return code point value if valid Unicode escape is found. Otherwise return -1.",
+    "code": "function peekUnicodeEscape() {\n            if (pos + 5 < end && text.charCodeAt(pos + 1) === 117 /* u */) {\n                var start_1 = pos;\n                pos += 2;\n                var value = scanExactNumberOfHexDigits(4);\n                pos = start_1;\n                return value;\n            }\n            return -1;\n        }",
+    "paraphrased": "Inspect a backslash-prefixed Unicode escape and return its value or minus one if invalid.",
+    "conversational": "How do I peek at a four-digit Unicode escape without advancing the scanner?",
+    "low_lexical_overlap": "Recognize a hexadecimal character escape non-destructively and return its decoded number or a failure sentinel.",
+    "reviewed": true
+  },
+  {
+    "id": "0069a0009b69ed4be8905cf0c59265e0711406aff3a3eebb5f243665a4539811",
+    "original": "Returns the list of all disjunctive facets refined @method @param {string} facet name of the attribute used for faceting @param {value} value value used for filtering",
+    "code": "function getRefinedDisjunctiveFacets() {\n    // attributes used for numeric filter can also be disjunctive\n    var disjunctiveNumericRefinedFacets = intersection(\n      keys(this.numericRefinements),\n      this.disjunctiveFacets\n    );\n\n    return keys(this.disjunctiveFacetsRefinements)\n      .concat(disjunctiveNumericRefinedFacets)\n      .concat(this.getRefinedHierarchicalFacets());\n  }",
+    "paraphrased": "List the disjunctive facets that currently have refinements.",
+    "conversational": "How do I find which OR-based search facets already have active filters?",
+    "low_lexical_overlap": "Collect the alternative-selection categories constrained by current search settings.",
+    "reviewed": true
+  },
+  {
+    "id": "dc808292420d6bec98d30a04c36383f5198025d070a1259a2f308190dc8ebe8e",
+    "original": "control active check & header check",
+    "code": "function checkIfActive(\n    targetControl,\n    targetHeaderControl,\n    containerTypeControl,\n    addButtonControl\n  ) {\n    $(targetControl).each(function(el) {\n      if ($(this).prop('checked')) {\n        if (!$(targetHeaderControl).hasClass('semi-checked')) {\n          $(targetHeaderControl).addClass('semi-checked')\n          $(targetHeaderControl).prop('checked', false)\n          if (containerTypeControl.hasClass('source')) {\n            $(addButtonControl).addClass('active')\n          }\n          if (containerTypeControl.hasClass('target')) {\n            $(inverseButton).addClass('active')\n          }\n        }\n        return false\n      } else {\n        $(targetHeaderControl).removeClass('semi-checked')\n        if (containerTypeControl.hasClass('source')) {\n          $(addButtonControl).removeClass('active')\n        }\n        if (containerTypeControl.hasClass('target')) {\n          $(inverseButton).removeClass('active')\n        }\n      }\n    })\n  }",
+    "paraphrased": "Check selected controls and update the header's partial-selection and related button state.",
+    "conversational": "How do I reflect checked items in the group header and enable the appropriate action button?",
+    "low_lexical_overlap": "Synchronize a group's mixed-selection indicator and action availability with its chosen entries.",
+    "reviewed": true
+  },
+  {
+    "id": "e536e4cedb4da3f97d420860e5df8c5e471b00652f1966079e551ea4887adc72",
+    "original": "Event handler for touch ends in IE / Edge. @private",
+    "code": "function onDocumentPointerUp(event) {\n    if (event.pointerType == 'touch') {\n        var defined = false;\n        for (var i = 0; i < pointerIDs.length; i++) {\n            if (event.pointerId == pointerIDs[i])\n                pointerIDs[i] = undefined;\n            if (pointerIDs[i])\n                defined = true;\n        }\n        if (!defined) {\n            pointerIDs = [];\n            pointerCoordinates = [];\n            onDocumentTouchEnd();\n        }\n        event.preventDefault();\n    }\n}",
+    "paraphrased": "Handle touch pointer release events in Internet Explorer or Edge.",
+    "conversational": "How do I clear tracked touch pointers when the last finger is lifted in older Microsoft browsers?",
+    "low_lexical_overlap": "Process the termination of a touchscreen contact and reset gesture state when none remain.",
+    "reviewed": true
+  },
+  {
+    "id": "bdde7455b95560564d07f39a197510f098a8b4bc30a41d911ffd9ae40286e365",
+    "original": "Set up the mixin before the initial rendering occurs. Import methods from `ListenerMethods` and then make the call to `listenTo` with the arguments provided to the factory function",
+    "code": "function() {\n            for(var m in ListenerMethods){\n                if (this[m] !== ListenerMethods[m]){\n                    if (this[m]){\n                        throw \"Can't have other property '\"+m+\"' when using Reflux.listenTo!\";\n                    }\n                    this[m] = ListenerMethods[m];\n                }\n            }\n            this.listenTo(listenable,callback,initial);\n        }",
+    "paraphrased": "Initialize a listener mixin before rendering by importing its methods and subscribing to the given source.",
+    "conversational": "How do I set up Reflux listening behavior before a component first renders?",
+    "low_lexical_overlap": "Install subscription helpers and attach an observer during UI initialization, rejecting conflicting members.",
+    "reviewed": true
+  },
+  {
+    "id": "09662a168e85b6dd663f65e6dccbe882e9ef4519ea056f3df67a8a235a1d8487",
+    "original": "Gets platform details from a directory",
+    "code": "function getPlatformDetailsFromDir (dir, platformIfKnown) {\n    var libDir = path.resolve(dir);\n    var platform;\n    var version;\n\n    // console.log(\"getPlatformDetailsFromDir : \", dir, platformIfKnown, libDir);\n\n    try {\n        var pkgPath = path.join(libDir, 'package.json');\n        var pkg = cordova_util.requireNoCache(pkgPath);\n        platform = module.exports.platformFromName(pkg.name);\n        version = pkg.version;\n    } catch (e) {\n        return Promise.reject(new CordovaError('The provided path does not seem to contain a valid package.json or a valid Cordova platform: ' + libDir));\n    }\n\n    // platform does NOT have to exist in 'platforms', but it should have a name, and a version\n    if (!version || !platform) {\n        return Promise.reject(new CordovaError('The provided path does not seem to contain a ' +\n            'Cordova platform: ' + libDir));\n    }\n\n    return Promise.resolve({\n        libDir: libDir,\n        platform: platform,\n        version: version\n    });\n}",
+    "paraphrased": "Retrieve Cordova platform details from a directory.",
+    "conversational": "How can I read a local platform package to determine its name and version?",
+    "low_lexical_overlap": "Identify a mobile build target and release from the package metadata at a filesystem location.",
+    "reviewed": true
+  },
+  {
+    "id": "f77034cc0e7c00025260c059173aa7b48e85095b4726610c895470808ce5aa91",
+    "original": "Succinct definitions of keyword token types",
+    "code": "function kw(name, options = {}) {\n  options.keyword = name\n  return keywords[name] = new TokenType(name, options)\n}",
+    "paraphrased": "Define and register a keyword token type.",
+    "conversational": "How do I create a token definition for a reserved word in a parser?",
+    "low_lexical_overlap": "Register a language's reserved lexeme as a distinct lexical category.",
+    "reviewed": true
+  },
+  {
+    "id": "9ed136ad9dc7f609f0acfb3f01b677257619deb21d10a68c5ed896bb6dd0088a",
+    "original": "Require a brocfile via either ESM or TypeScript @param {String} brocfilePath The path to the brocfile",
+    "code": "function requireBrocfile(brocfilePath) {\n  let brocfile;\n\n  if (brocfilePath.match(/\\.ts$/)) {\n    try {\n      require.resolve('ts-node');\n    } catch (e) {\n      throw new Error(`Cannot find module 'ts-node', please install`);\n    }\n\n    try {\n      require.resolve('typescript');\n    } catch (e) {\n      throw new Error(`Cannot find module 'typescript', please install`);\n    }\n\n    // Register ts-node typescript compiler\n    require('ts-node').register(); // eslint-disable-line node/no-unpublished-require\n\n    // Load brocfile via ts-node\n    brocfile = require(brocfilePath);\n  } else {\n    // Load brocfile via esm shim\n    brocfile = esmRequire(brocfilePath);\n  }\n\n  // ESM `export default X` is represented as module.exports = { default: X }\n  if (brocfile !== null && typeof brocfile === 'object' && brocfile.hasOwnProperty('default')) {\n    brocfile = brocfile.default;\n  }\n\n  return brocfile;\n}",
+    "paraphrased": "Load a Brocfile using ES modules or TypeScript support.",
+    "conversational": "How can I import a Broccoli build configuration that may be written in TypeScript?",
+    "low_lexical_overlap": "Load a build definition from either a typed source file or a modern module.",
+    "reviewed": true
+  },
+  {
+    "id": "2107f4cef7fecca5971fe23c1de99d9a87695ec7069beebaca1f7b9ef23fb28b",
+    "original": "/* Builds the project with gradle. Returns a promise.",
+    "code": "function(opts) {\n            var wrapper = path.join(ROOT, 'gradlew');\n            var args = this.getArgs(opts.buildType == 'debug' ? 'debug' : 'release', opts);\n            return Q().then(function() {\n                console.log('Running: ' + wrapper + ' ' + args.join(' '));\n                return spawn(wrapper, args);\n            });\n        }",
+    "paraphrased": "Build the project with Gradle and return a promise.",
+    "conversational": "How do I run the Gradle wrapper for a debug or release build asynchronously?",
+    "low_lexical_overlap": "Launch the project's build tool with the selected mode and expose an awaitable completion.",
+    "reviewed": true
+  },
+  {
+    "id": "22775fbb04b847c2c8bf0353fba44f9bbc11f9317437ab02377d9e808d19a8c8",
+    "original": "build sass content to css @param content {string} the css content @param sourceFile {string} the scss file sourceFile",
+    "code": "function buildSass(content, sourceFile) {\n  try {\n    const result = sass.renderSync({\n      data: content,\n      file: sourceFile,\n      importer: tildeImporter\n    });\n    return result.css.toString()\n  } catch (e) {\n    console.error('\\x1b[41m');\n    console.error('at ' + sourceFile + ':' + e.line + \":\" + e.column);\n    console.error(e.formatted);\n    console.error('\\x1b[0m');\n    return \"\";\n  }\n}",
+    "paraphrased": "Compile Sass source content into CSS.",
+    "conversational": "How can I turn SCSS text into stylesheet output using its source file for context?",
+    "low_lexical_overlap": "Translate preprocessor styling syntax into browser-ready rules, reporting compilation problems.",
+    "reviewed": true
+  },
+  {
+    "id": "fbe5efca83f0256feeed5083916fca4a2dafabdf4b9d91d934d0cbb3ffe9ea4c",
+    "original": "An item can contain content.",
+    "code": "function ItemContent(props) {\n  const { children, className, content, description, extra, header, meta, verticalAlign } = props\n\n  const classes = cx(useVerticalAlignProp(verticalAlign), 'content', className)\n  const rest = getUnhandledProps(ItemContent, props)\n  const ElementType = getElementType(ItemContent, props)\n\n  if (!childrenUtils.isNil(children)) {\n    return (\n      <ElementType {...rest} className={classes}>\n        {children}\n      </ElementType>\n    )\n  }\n\n  return (\n    <ElementType {...rest} className={classes}>\n      {ItemHeader.create(header, { autoGenerateKey: false })}\n      {ItemMeta.create(meta, { autoGenerateKey: false })}\n      {ItemDescription.create(description, { autoGenerateKey: false })}\n      {ItemExtra.create(extra, { autoGenerateKey: false })}\n      {content}\n    </ElementType>\n  )\n}",
+    "paraphrased": "Render the content area of an item component.",
+    "conversational": "How can I show an item's heading, metadata, description and extra information?",
+    "low_lexical_overlap": "Present the main descriptive region of a UI entry, using supplied child elements when available.",
+    "reviewed": true
+  },
+  {
+    "id": "dd62ae0b12cc84f80d06d2889acead53e27cf80c64e25a1a90edf99a986a8ed8",
+    "original": "Establish basic socket connection",
+    "code": "function connectSocket(cb) {\n    cb = once(cb);\n\n    function onResult(err, res) {\n      if (err) {\n        if (self.connectTimer) {\n          clearTimeout(self.connectTimer);\n          self.connectTimer = null;\n        }\n        self.emit('connectError', err);\n      }\n      cb(err, res);\n    }\n    function onConnect() {\n      if (self.connectTimer) {\n        clearTimeout(self.connectTimer);\n        self.connectTimer = null;\n      }\n      socket.removeAllListeners('error')\n        .removeAllListeners('connect')\n        .removeAllListeners('secureConnect');\n\n      tracker.id = nextClientId() + '__' + tracker.id;\n      self.log = self.log.child({ldap_id: tracker.id}, true);\n\n      // Move on to client setup\n      setupClient(cb);\n    }\n\n    var port = (self.port || self.socketPath);\n    if (self.secure) {\n      socket = tls.connect(port, self.host, self.tlsOptions);\n      socket.once('secureConnect', onConnect);\n    } else {\n      socket = net.connect(port, self.host);\n      socket.once('connect', onConnect);\n    }\n    socket.once('error', onResult);\n    initSocket();\n\n    // Setup connection timeout handling, if desired\n    if (self.connectTimeout) {\n      self.connectTimer = setTimeout(function onConnectTimeout() {\n        if (!socket || !socket.readable || !socket.writeable) {\n          socket.destroy();\n          self._socket = null;\n          onResult(new ConnectionError('connection timeout'));\n        }\n      }, self.connectTimeout);\n    }\n  }",
+    "paraphrased": "Establish a basic socket connection.",
+    "conversational": "How do I open a socket and report whether the connection succeeds or fails?",
+    "low_lexical_overlap": "Set up the underlying network channel and handle its initial outcome.",
+    "reviewed": true
+  },
+  {
+    "id": "6aa90c8f0b7924dbe81e39e31488376c8f61c52d7f670c99885562e4689d64c3",
+    "original": "Track that `count` items were removed at `index`. @method removeItems @param index",
+    "code": "function (index, count) {\n    if (count < 1) { return; }\n\n    var match = this._findArrayOperation(index),\n        arrayOperation = match.operation,\n        arrayOperationIndex = match.index,\n        arrayOperationRangeStart = match.rangeStart,\n        newArrayOperation,\n        composeIndex;\n\n    newArrayOperation = new ArrayOperation(DELETE, count);\n    if (!match.split) {\n      // insert left of arrayOperation\n      this._operations.splice(arrayOperationIndex, 0, newArrayOperation);\n      composeIndex = arrayOperationIndex;\n    } else {\n      this._split(arrayOperationIndex, index - arrayOperationRangeStart, newArrayOperation);\n      composeIndex = arrayOperationIndex + 1;\n    }\n\n    return this._composeDelete(composeIndex);\n  }",
+    "paraphrased": "Record the deletion of a specified number of array items at an index.",
+    "conversational": "How can I track that several entries were removed starting at a given position?",
+    "low_lexical_overlap": "Register a contiguous sequence deletion in an ordered edit history.",
+    "reviewed": true
+  },
+  {
+    "id": "ac6a6c6bc2f1687c52570f34cce47eec58c5132ba607f3edaf805355b7f6d202",
+    "original": "Add a CSS class name to an element @param {Element} element Element to add class name to. @param {string} classToAdd Class name to add. @return {Element} The dom element with the added class name.",
+    "code": "function addClass(element, classToAdd) {\n  if (element.classList) {\n    element.classList.add(classToAdd);\n\n    // Don't need to `throwIfWhitespace` here because `hasElClass` will do it\n    // in the case of classList not being supported.\n  } else if (!hasClass(element, classToAdd)) {\n    element.className = (element.className + ' ' + classToAdd).trim();\n  }\n\n  return element;\n}",
+    "paraphrased": "Add a CSS class to a DOM element and return the element.",
+    "conversational": "How do I assign a new class to an HTML element without duplicating an existing one?",
+    "low_lexical_overlap": "Attach a styling label to a page node and hand back the modified node.",
+    "reviewed": true
+  },
+  {
+    "id": "82f33b481fcaf89fe4ee2246da02d1d0f7d80b6fd03b50ca7a5699be18653822",
+    "original": "Remove a tag from the list of tag refinements @method @param {string} tag the tag to remove",
+    "code": "function removeTagRefinement(tag) {\n    if (!this.isTagRefined(tag)) return this;\n\n    var modification = {\n      tagRefinements: filter(this.tagRefinements, function(t) { return t !== tag; })\n    };\n\n    return this.setQueryParameters(modification);\n  }",
+    "paraphrased": "Remove a tag from the active tag refinements.",
+    "conversational": "How can I undo a tag-based search filter that is currently selected?",
+    "low_lexical_overlap": "Drop one chosen label from the search restriction settings.",
+    "reviewed": true
+  },
+  {
+    "id": "db50ae24e9fc89dbbf95f831167e082c461b7378ba45bb4a7d9a3f9c18c9f207",
+    "original": "Sort nodes of a hierarchical facet results @private",
+    "code": "function recSort(sortFn, node) {\n  if (!node.data || node.data.length === 0) {\n    return node;\n  }\n  var children = map(node.data, partial(recSort, sortFn));\n  var sortedChildren = sortFn(children);\n  var newNode = merge({}, node, {data: sortedChildren});\n  return newNode;\n}",
+    "paraphrased": "Recursively sort the nodes in hierarchical facet results.",
+    "conversational": "How can I apply a sorting function throughout every level of a nested search facet tree?",
+    "low_lexical_overlap": "Reorder descendants at each level of a categorized result hierarchy using a supplied ordering rule.",
+    "reviewed": true
+  },
+  {
+    "id": "ad4001509adec9d547709114f5f152bc80158cbc62051c2c20ba2cce0cdeeab8",
+    "original": "/* Function returns Value.Unknown if indentation cannot be determined",
+    "code": "function getActualIndentationForListItemBeforeComma(commaToken, sourceFile, options) {\n                // previous token is comma that separates items in list - find the previous item and try to derive indentation from it\n                var commaItemInfo = ts.findListItemInfo(commaToken);\n                if (commaItemInfo && commaItemInfo.listItemIndex > 0) {\n                    return deriveActualIndentationFromList(commaItemInfo.list.getChildren(), commaItemInfo.listItemIndex - 1, sourceFile, options);\n                }\n                else {\n                    // handle broken code gracefully\n                    return -1 /* Unknown */;\n                }\n            }",
+    "paraphrased": "Determine the actual indentation of the list item preceding a comma, or return Unknown.",
+    "conversational": "How can I infer indentation from the preceding entry when formatting a comma-separated list?",
+    "low_lexical_overlap": "Recover the whitespace alignment of the previous sequence member, using a sentinel if it cannot be inferred.",
+    "reviewed": true
+  },
+  {
+    "id": "108fb77d994cc6f41c1f3c6c009b9422c636e6f62e61dbeee406b1499381f155",
+    "original": "Remove all the numeric filter for a given (attribute, operator) @method @param {string} attribute attribute to set the filter on @param {string} [operator] operator of the filter (possible values: =, >, >=, <, <=, !=) @param {number} [number] the value to be removed",
+    "code": "function(attribute, operator, paramValue) {\n    if (paramValue !== undefined) {\n      var paramValueAsNumber = valToNumber(paramValue);\n      if (!this.isNumericRefined(attribute, operator, paramValueAsNumber)) return this;\n      return this.setQueryParameters({\n        numericRefinements: this._clearNumericRefinements(function(value, key) {\n          return key === attribute && value.op === operator && isEqual(value.val, paramValueAsNumber);\n        })\n      });\n    } else if (operator !== undefined) {\n      if (!this.isNumericRefined(attribute, operator)) return this;\n      return this.setQueryParameters({\n        numericRefinements: this._clearNumericRefinements(function(value, key) {\n          return key === attribute && value.op === operator;\n        })\n      });\n    }\n\n    if (!this.isNumericRefined(attribute)) return this;\n    return this.setQueryParameters({\n      numericRefinements: this._clearNumericRefinements(function(value, key) {\n        return key === attribute;\n      })\n    });\n  }",
+    "paraphrased": "Remove numeric search filters for an attribute, optionally restricted by operator and value.",
+    "conversational": "How can I clear a numeric filter for a field, either entirely or for a particular comparison?",
+    "low_lexical_overlap": "Discard quantitative constraints on a property, optionally narrowing the removal to a comparator and operand.",
+    "reviewed": true
+  },
+  {
+    "id": "6a31b5c338256562e6e5f9757d449be3e54ec4896c9974d63ed7df6e18e1140f",
+    "original": "/* _ _ | |__ ___ __ _(_)_ __ ___ ___ _ _ _ __ ___ ___ | '_ \\ / _ \\/ _` | | '_ \\ / __|/ _ \\| | | | '__/ __/ _ \\ | |_) | __/ (_| | | | | | \\__ \\ (_) | |_| | | | (_| __/ |_.__/ \\___|\\__, |_|_| |_| |___/\\___/ \\__,_|_| \\___\\___| |___/ Takes the GraphQL resolveInfo and returns a hydrated Object with the data. @param {Object} resolveInfo - Contains the parsed GraphQL query, schema definition, and more. Obtained from the fourth argument to the resolver. @param {Object} context - An arbitrary object that gets passed to the `where` function. Useful for contextual infomation that influeces the `WHERE` condition, e.g. session, logged in user, localization. @param {dbCall} dbCall - A function that is passed the compiled SQL that calls the database and returns a promise of the data. @param {Object} [options] @param {Boolean} options.minify - Generate minimum-length column names in the results table. @param {String} options.dialect - The dialect of SQL your Database uses. Currently `'pg'`, `'oracle'`, `'mariadb'`, `'mysql'`, and `'sqlite3'` are supported. @param {Object} options.dialectModule - An alternative to options.dialect. You can provide a custom implementation of one of the supported dialects.",
+    "code": "async function joinMonster(resolveInfo, context, dbCall, options = {}) {\n  // we need to read the query AST and build a new \"SQL AST\" from which the SQL and\n  const sqlAST = queryAST.queryASTToSqlAST(resolveInfo, options, context)\n  const { sql, shapeDefinition } = await compileSqlAST(sqlAST, context, options)\n  if (!sql) return {}\n\n  // call their function for querying the DB, handle the different cases, do some validation, return a promise of the object\n  let data = await handleUserDbCall(dbCall, sql, sqlAST, shapeDefinition)\n\n  // if they are paginating, we'll get back an array which is essentially a \"slice\" of the whole data.\n  // this function goes through the data tree and converts the arrays to Connection Objects\n  data = arrToConnection(data, sqlAST)\n\n  // so far we handled the first \"batch\". up until now, additional batches were ignored\n  // this function recursively scanss the sqlAST and runs remaining batches\n  await nextBatch(sqlAST, data, dbCall, context, options)\n\n  // check for batch data\n  if (Array.isArray(data)) {\n    const childrenToCheck = sqlAST.children.filter(child => child.sqlBatch)\n    return data.filter(d => {\n      for (const child of childrenToCheck) {\n        if (d[child.fieldName] == null) {\n          return false\n        }\n      }\n      return true\n    })\n  }\n\n  return data\n}",
+    "paraphrased": "Convert GraphQL resolver information into SQL, execute it and hydrate the returned data.",
+    "conversational": "How do I fetch nested database data corresponding to a GraphQL query in a resolver?",
+    "low_lexical_overlap": "Translate an API selection tree into relational retrieval and reconstruct the requested object structure.",
+    "reviewed": true
+  },
+  {
+    "id": "155e9fa43db8838be667dc05e03583b0ae5d3370aac6ab6fa7f131f5121a33ed",
+    "original": "Serializes the type of a declaration to an appropriate JS constructor value. Used by the __metadata decorator for a class member.",
+    "code": "function emitSerializedTypeOfNode(node) {\n                // serialization of the type of a declaration uses the following rules:\n                //\n                // * The serialized type of a ClassDeclaration is \"Function\"\n                // * The serialized type of a ParameterDeclaration is the serialized type of its type annotation.\n                // * The serialized type of a PropertyDeclaration is the serialized type of its type annotation.\n                // * The serialized type of an AccessorDeclaration is the serialized type of the return type annotation of its getter or parameter type annotation of its setter.\n                // * The serialized type of any other FunctionLikeDeclaration is \"Function\".\n                // * The serialized type of any other node is \"void 0\".\n                //\n                // For rules on serializing type annotations, see `serializeTypeNode`.\n                switch (node.kind) {\n                    case 214 /* ClassDeclaration */:\n                        write(\"Function\");\n                        return;\n                    case 141 /* PropertyDeclaration */:\n                        emitSerializedTypeNode(node.type);\n                        return;\n                    case 138 /* Parameter */:\n                        emitSerializedTypeNode(node.type);\n                        return;\n                    case 145 /* GetAccessor */:\n                        emitSerializedTypeNode(node.type);\n                        return;\n                    case 146 /* SetAccessor */:\n                        emitSerializedTypeNode(ts.getSetAccessorTypeAnnotationNode(node));\n                        return;\n                }\n                if (ts.isFunctionLike(node)) {\n                    write(\"Function\");\n                    return;\n                }\n                write(\"void 0\");\n            }",
+    "paraphrased": "Serialize a declaration's type to a JavaScript constructor value for decorator metadata.",
+    "conversational": "How can the compiler emit runtime type information for a decorated class member?",
+    "low_lexical_overlap": "Translate static declaration kinds into runtime constructor representations for reflection annotations.",
+    "reviewed": true
+  },
+  {
+    "id": "dcd529b5b03d45bbccaaa03112d4e1316fee18bc13059d527095fa286a4139ef",
+    "original": "Persistent host tree mode An unfortunate fork of appendAllChildren because we have two different parent types.",
+    "code": "function (containerChildSet, workInProgress) {\n    // We only have the top Fiber that was created but we need recurse down its\n    // children to find all the terminal nodes.\n    var node = workInProgress.child;\n    while (node !== null) {\n      if (node.tag === HostComponent || node.tag === HostText) {\n        appendChildToContainerChildSet(containerChildSet, node.stateNode);\n      } else if (node.tag === HostPortal) {\n        // If we have a portal child, then we don't want to traverse\n        // down its children. Instead, we'll get insertions from each child in\n        // the portal directly.\n      } else if (node.child !== null) {\n        node.child.return = node;\n        node = node.child;\n        continue;\n      }\n      if (node === workInProgress) {\n        return;\n      }\n      while (node.sibling === null) {\n        if (node.return === null || node.return === workInProgress) {\n          return;\n        }\n        node = node.return;\n      }\n      node.sibling.return = node.return;\n      node = node.sibling;\n    }\n  }",
+    "paraphrased": "Append terminal host nodes from a Fiber subtree to a persistent container child set.",
+    "conversational": "How do I collect the rendered host children into a container in React's persistent mode?",
+    "low_lexical_overlap": "Traverse the reconciliation tree, collecting native leaf output into a destination while skipping separate portal subtrees.",
+    "reviewed": true
+  }
+]

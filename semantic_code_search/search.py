@@ -2,15 +2,15 @@ from pathlib import Path
 
 import torch
 
-from .checkpoint import load_checkpoint
 from .device import get_device
+from .data import file_hash
 from .model import create_model
 from .parsing.typescript import extract_repository_functions
 from .tokenization import load_tokenizer, tokenize_batch
 
 
 class NeuralCodeSearch:
-    def __init__(self, model, tokenizer, functions, device, batch_size=32):
+    def __init__(self, model, tokenizer, functions, device, batch_size=32, query_length=64, code_length=256):
         if not functions:
             raise ValueError("No functions found in the repository")
         if batch_size <= 0:
@@ -21,6 +21,8 @@ class NeuralCodeSearch:
         self.tokenizer = tokenizer
         self.functions = list(functions)
         self.device = device
+        self.query_length = query_length
+        self.code_length = code_length
 
         batches = []
         with torch.no_grad():
@@ -29,7 +31,7 @@ class NeuralCodeSearch:
                 inputs = tokenize_batch(
                     tokenizer=self.tokenizer,
                     texts=[function["code"] for function in functions_batch],
-                    max_length=256,
+                    max_length=self.code_length,
                     device=self.device,
                 )
                 vectors = self.model(inputs["input_ids"], inputs["attention_mask"])
@@ -47,7 +49,7 @@ class NeuralCodeSearch:
         inputs = tokenize_batch(
             tokenizer=self.tokenizer,
             texts=[query],
-            max_length=64,
+            max_length=self.query_length,
             device=self.device,
         )
 
@@ -65,15 +67,20 @@ class NeuralCodeSearch:
 
 
 def load_function_search(root, functions, batch_size=32):
+    root = Path(root)
     device = get_device()
-    tokenizer = load_tokenizer(root / "artifacts/tokenizer.json")
-    model = create_model(tokenizer).to(device)
-    checkpoint = load_checkpoint(
-        checkpoint_path=root / "checkpoints/small_code_encoder_q2c_best.pt",
-        model=model,
-        device=device,
-    )
-    search = NeuralCodeSearch(model, tokenizer, functions, device, batch_size)
+    path = root / "checkpoints/best.pt"
+    tokenizer_path = root / "checkpoints/tokenizer.json"
+    if not path.exists() or not tokenizer_path.exists():
+        raise FileNotFoundError("Run tune/scaling/ablation to export checkpoints/best.pt and tokenizer.json, or copy both files from the training machine.")
+    checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+    if checkpoint.get("tokenizer_sha256") != file_hash(tokenizer_path):
+        raise ValueError("Checkpoint/tokenizer hash mismatch")
+    tokenizer = load_tokenizer(tokenizer_path)
+    config = checkpoint["config"]
+    model = create_model(tokenizer, config).to(device)
+    model.load_state_dict(checkpoint["model_state_dict"])
+    search = NeuralCodeSearch(model, tokenizer, functions, device, batch_size, config["query_length"], config["code_length"])
     return search, checkpoint
 
 

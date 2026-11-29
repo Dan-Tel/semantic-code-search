@@ -1,132 +1,57 @@
+"""One ranking protocol for neural and lexical models, including deterministic ties."""
+from time import perf_counter
+import numpy as np
 import torch
-
+import torch.nn.functional as F
 from .tokenization import tokenize_batch
 
 
-def evaluate_retrieval(
-    model,
-    data_loader,
-    tokenizer,
-    device,
-    query_length,
-    code_length
-):
+def synchronize(device):
+    if device.type == 'cuda': torch.cuda.synchronize(device)
+    elif device.type == 'mps': torch.mps.synchronize()
+
+
+@torch.inference_mode()
+def encode(model, tokenizer, texts, length, device, batch_size):
     model.eval()
+    if not texts: raise ValueError('Empty text collection')
+    out = []
+    for i in range(0,len(texts),batch_size):
+        x = tokenize_batch(tokenizer,texts[i:i+batch_size],length,device)
+        out.append(model(x['input_ids'],x['attention_mask']).float().cpu())
+    return torch.cat(out)
 
-    query_batches = []
-    code_batches = []
 
-    with torch.no_grad():
-        for batch in data_loader:
-            query_inputs = tokenize_batch(
-                tokenizer,
-                batch["query"],
-                query_length,
-                device
-            )
+def ranking(scores, relevant):
+    scores = np.asarray(scores)
+    if scores.ndim != 2 or len(scores) != len(relevant) or not np.isfinite(scores).all():
+        raise ValueError('Invalid ranking inputs')
+    # Stable ties resolved by candidate order, fixed by dataset snapshot.
+    order = np.argsort(-scores, axis=1, kind='stable')
+    ranks = []; recalls = {k: [] for k in (1,5,10)}
+    for row, ids in zip(order,relevant):
+        ids = set(ids)
+        if not ids or min(ids)<0 or max(ids)>=scores.shape[1]: raise ValueError('Invalid relevance labels')
+        hits = np.flatnonzero(np.isin(row,list(ids))) + 1
+        ranks.append(int(hits[0]))
+        for k in recalls: recalls[k].append(float((hits<=k).sum()/len(ids)))
+    metrics = {f'recall_at_{k}':float(np.mean(v)) for k,v in recalls.items()}
+    metrics.update(mrr=float(np.mean(1/np.array(ranks))),queries=len(ranks),candidates=scores.shape[1])
+    return metrics, ranks, order
 
-            code_inputs = tokenize_batch(
-                tokenizer,
-                batch["code"],
-                code_length,
-                device
-            )
 
-            query_vectors = model(
-                query_inputs["input_ids"],
-                query_inputs["attention_mask"]
-            )
-
-            code_vectors = model(
-                code_inputs["input_ids"],
-                code_inputs["attention_mask"]
-            )
-
-            query_batches.append(
-                query_vectors.cpu()
-            )
-
-            code_batches.append(
-                code_vectors.cpu()
-            )
-
-    if not query_batches:
-        raise ValueError("Evaluation dataset is empty")
-
-    all_query_vectors = torch.cat(
-        query_batches,
-        dim=0
-    )
-
-    all_code_vectors = torch.cat(
-        code_batches,
-        dim=0
-    )
-
-    similarity_matrix = (
-        all_query_vectors @ all_code_vectors.T
-    )
-
-    number_of_queries = all_query_vectors.size(0)
-    number_of_codes = all_code_vectors.size(0)
-
-    if number_of_queries != number_of_codes:
-        raise ValueError(
-            "Evaluation requires the same number "
-            "of queries and code snippets"
-        )
-
-    expected_indices = torch.arange(
-        number_of_queries
-    )
-
-    predicted_indices = similarity_matrix.argmax(
-        dim=1
-    )
-
-    correct = (
-        predicted_indices == expected_indices
-    ).sum().item()
-
-    top1_accuracy = correct / number_of_queries
-
-    top_k = min(5, number_of_codes)
-
-    top_indices = similarity_matrix.topk(
-        k=top_k,
-        dim=1
-    ).indices
-
-    hits_at_5 = (
-        top_indices
-        == expected_indices.unsqueeze(1)
-    ).any(dim=1)
-
-    recall_at_5 = (
-        hits_at_5.float().mean().item()
-    )
-
-    sorted_indices = similarity_matrix.argsort(
-        dim=1,
-        descending=True
-    )
-
-    matches = (
-        sorted_indices
-        == expected_indices.unsqueeze(1)
-    )
-
-    ranks = (
-        matches.float().argmax(dim=1) + 1
-    )
-
-    mrr = (
-        1.0 / ranks.float()
-    ).mean().item()
-
-    return {
-        "correct": correct,
-        "top1_accuracy": top1_accuracy,
-        "recall_at_5": recall_at_5,
-        "mrr": mrr,
-    }
+def evaluate_retrieval(model, pairs, tokenizer, device, cfg, protocol):
+    n = protocol['eval_batch_size']; temp = protocol['eval_temperature']
+    start = perf_counter()
+    q = encode(model,tokenizer,[p['query'] for p in pairs],cfg['query_length'],device,n)
+    c = encode(model,tokenizer,[p['code'] for p in pairs],cfg['code_length'],device,n)
+    scores = q @ c.T
+    if not torch.isfinite(scores).all(): raise FloatingPointError('Non-finite validation similarity scores')
+    metrics, _, _ = ranking(scores.numpy(),[[i] for i in range(len(pairs))])
+    # Common loss for cross-run comparison; native loss for within-run learning curves.
+    def loss_for(batch, temperature):
+        return sum(F.cross_entropy(scores[i:i+batch,i:i+batch]/temperature,torch.arange(min(batch,len(pairs)-i)),reduction='sum').item()
+                   for i in range(0,len(pairs),batch))/len(pairs)
+    loss=loss_for(n,temp)
+    native=loss_for(cfg['batch_size'],cfg['temperature'])
+    return {**metrics,'validation_loss':loss,'validation_loss_native':native,'validation_seconds':perf_counter()-start}

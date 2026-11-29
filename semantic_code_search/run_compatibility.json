@@ -1,0 +1,5 @@
+{
+  "original_code_sha256": "74ec14521007f85853458f76233fea35362499dfb9a1b389cb4bf64c91ed65ee",
+  "patched_code_sha256": "d27ebcee5b82fc1be3fb4538882cf7dae4534a663691f7d9745fae858c1e4a22",
+  "description": "Original archive to numerical failure-handling patch. Reuse requires exact matching metadata and source fingerprint."
+}

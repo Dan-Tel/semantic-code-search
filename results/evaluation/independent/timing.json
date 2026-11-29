@@ -1,0 +1,21 @@
+{
+  "generation": {
+    "new_generation_seconds": 263.30181470001116,
+    "uncached_queries": 984,
+    "expanded_queries": 962,
+    "alternatives": 1916,
+    "skipped_long_queries": 16,
+    "cache_file": "cache_544c515a7a70a5fe.json"
+  },
+  "neural_seconds": {
+    "bdd58ef4dd128c1b": 1.5951397999888286,
+    "9f0a3140f3fcb96c": 0.569218999997247,
+    "6f11c90ee641d2cc": 0.5613778000115417,
+    "df98c275d3e3e06e": 0.5486997000407428,
+    "ec9c365baf473b66": 0.5486495000077412,
+    "809306d6b322d770": 0.5571668000193313
+  },
+  "device": "cuda",
+  "tfidf_batch_index_and_score_seconds": 0.07330849999561906,
+  "scope": "Batched evaluation; not single-query latency"
+}

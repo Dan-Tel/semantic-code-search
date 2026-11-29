@@ -114,10 +114,16 @@ class SmallCodeEncoder(nn.Module):
             dim=1,
         )
 
-def create_model(tokenizer):
+def create_model(tokenizer, config=None):
+    config = config or {}
+    keys = ("embedding_size", "number_of_heads", "number_of_layers", "feedforward_size", "dropout")
+    options = {k: config[k] for k in keys if k in config}
+    if "code_length" in config:
+        options["max_sequence_length"] = max(config["code_length"], config["query_length"])
     return SmallCodeEncoder(
         vocab_size=len(tokenizer),
         pad_token_id=tokenizer.pad_token_id,
         cls_token_id=tokenizer.cls_token_id,
         sep_token_id=tokenizer.sep_token_id,
+        **options,
     )

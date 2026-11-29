@@ -1,0 +1,57 @@
+dataset:
+  name: code-search-net/code_search_net
+  language: javascript
+  revision: null
+  seed: 42
+  shuffle_buffer: 1000
+  train_size: 100000
+  validation_size: 1000
+  test_size: 1000
+  tokenizer_pairs: 5000
+  vocab_size: 8000
+base:
+  train_size: 30000
+  seed: 42
+  epochs: 5
+  batch_size: 32
+  learning_rate: 0.0001
+  optimizer: adamw
+  temperature: 0.05
+  embedding_size: 256
+  number_of_layers: 4
+  number_of_heads: 8
+  feedforward_size: 1024
+  dropout: 0.1
+  weight_decay: 0.01
+  query_length: 64
+  code_length: 256
+  scheduler: constant
+  warmup_fraction: 0.05
+  augmentation: 0
+  hard_negatives: false
+  patience: 0
+  capacity: medium
+protocol:
+  eval_batch_size: 32
+  eval_temperature: 0.05
+  seeds: [42, 43, 44]
+  confirmation_epochs: 10
+  research_epochs: 10
+  confirmation_candidates: 2
+  scaling_sizes: [10000, 30000, 100000]
+  augmentation_sizes: [0, 1000, 5000, 10000]
+  final_size: 100000
+  final_patience: 0
+  robustness_count: 100
+  optimizer_rates:
+    adamw: [0.00001, 0.0001, 0.001]
+    adam: [0.00001, 0.0001, 0.001]
+    sgd: [0.01, 0.05, 0.1]
+  batch_sizes: [32, 64, 128]
+  temperatures: [0.025, 0.05, 0.1]
+  capacities:
+    small: {embedding_size: 128, number_of_layers: 2, number_of_heads: 4, feedforward_size: 512}
+    medium: {embedding_size: 256, number_of_layers: 4, number_of_heads: 8, feedforward_size: 1024}
+    large: {embedding_size: 512, number_of_layers: 6, number_of_heads: 8, feedforward_size: 2048}
+  dropouts: [0.0, 0.1, 0.2]
+  schedulers: [constant, warmup_cosine]

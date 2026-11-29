@@ -2,7 +2,7 @@
   "name": "semantic-code-search-demo",
   "displayName": "Semantic Code Search",
   "description": "Search repository functions and ask local Qwen about code.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "publisher": "local-demo",
   "engines": {
     "vscode": "^1.85.0"
@@ -58,7 +58,17 @@
         "semanticCodeSearch.rewriteQuery": {
           "type": "boolean",
           "default": true,
-          "description": "Rewrite questions with Qwen before searching."
+          "description": "Optional Ask-mode rewrite for single/chunking modes. Final mode uses its frozen E15 expansion instead."
+        },
+        "semanticCodeSearch.retrievalMode": {
+          "type": "string",
+          "enum": [
+            "final",
+            "chunking",
+            "single"
+          ],
+          "default": "final",
+          "description": "final: E15 (six checkpoints and frozen Qwen); chunking: E14 without Ollama; single: original demo checkpoint."
         }
       }
     }

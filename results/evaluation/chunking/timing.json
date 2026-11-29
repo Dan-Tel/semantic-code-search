@@ -1,0 +1,41 @@
+{
+  "device": "cuda",
+  "batch_size": 32,
+  "validation_seconds": {
+    "bdd58ef4dd128c1b": 1.0497746000182815,
+    "9f0a3140f3fcb96c": 0.41121879999991506,
+    "6f11c90ee641d2cc": 0.38999579998198897,
+    "df98c275d3e3e06e": 0.40639349998673424,
+    "ec9c365baf473b66": 0.41110219998518005,
+    "809306d6b322d770": 0.4104558000108227
+  },
+  "test_seconds": {
+    "bdd58ef4dd128c1b": 0.41923810000298545,
+    "9f0a3140f3fcb96c": 0.4187829999718815,
+    "6f11c90ee641d2cc": 0.41531459998805076,
+    "df98c275d3e3e06e": 0.41587969998363405,
+    "ec9c365baf473b66": 0.42375339998397976,
+    "809306d6b322d770": 0.4125447000260465
+  },
+  "validation_layout": {
+    "256": {
+      "functions": 1000,
+      "chunks": 1992,
+      "multi_chunk_functions": 247,
+      "max_chunks_per_function": 132,
+      "content_window": 254,
+      "stride": 127
+    }
+  },
+  "test_layout": {
+    "256": {
+      "functions": 1000,
+      "chunks": 2194,
+      "multi_chunk_functions": 286,
+      "max_chunks_per_function": 83,
+      "content_window": 254,
+      "stride": 127
+    }
+  },
+  "scope": "batched encoding, similarities and pooling; excludes token window preparation and model loading; not single-query latency"
+}

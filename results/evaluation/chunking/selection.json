@@ -1,0 +1,23 @@
+{
+  "method": "prefix_max_50",
+  "validation_mrr": 0.6197648286464199,
+  "run_ids": [
+    "bdd58ef4dd128c1b",
+    "9f0a3140f3fcb96c",
+    "6f11c90ee641d2cc",
+    "df98c275d3e3e06e",
+    "ec9c365baf473b66",
+    "809306d6b322d770"
+  ],
+  "manifest_sha256": "9d7bba53e417af476d66187af91279f024fc447ca3f132ff242ae2846a645740",
+  "checkpoint_sha256": {
+    "bdd58ef4dd128c1b": "3599712dcb2ddb1f76ab1725a3a73bab4c3611dafcb28621b2bdc367cd9d7ac1",
+    "9f0a3140f3fcb96c": "2b7fd9e04b0c28f2174f841082179a26f22e916904f8d17bbf13c9e7e1f06632",
+    "6f11c90ee641d2cc": "bc58dc1a35435f049eac30824e20619faaf884fa694654f9ef96ef72ffa49fbf",
+    "df98c275d3e3e06e": "afdb626dee73b3d742a06695a3958d640bee54d1bd36765a92a2a3ed9360a85e",
+    "ec9c365baf473b66": "16c00ba45c32633321608c29b4de08b3a798dca1c29e27e08f4d8c0334cbf366",
+    "809306d6b322d770": "4578b30df9ce510009679f0cd061a855dd5c5c2df95a84989501813582600c23"
+  },
+  "protocol": "validation MRR selection; previously inspected E09/E13 test is exploratory",
+  "chunking": "original BPE IDs; 50% overlap; last window end-anchored; pool per model then mean across models"
+}
